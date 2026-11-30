@@ -5395,6 +5395,131 @@
   "editions": [
     {
       "version": 4,
+      "id": "f9bdd777d5366728153d1671",
+      "publication_kind": "weekly",
+      "generated_at": "2026-11-30T08:07:28+00:00",
+      "published_at": "2026-11-30T08:07:47+00:00",
+      "revised_at": null,
+      "window_start": "2026-11-23T08:00:00+00:00",
+      "window_end": "2026-11-30T08:00:00+00:00",
+      "input_digest": "6930f58068408d1ecd858cb7061d2ca34ec98dd7b593ed77a7502cbb2d7bd689",
+      "input": {
+        "generated_at": "2026-11-30T08:07:28+00:00",
+        "sources": [
+          {
+            "id": "cisa-kev",
+            "status": "ok",
+            "attempted_at": "2026-11-30T08:07:28+00:00",
+            "last_success_at": "2026-11-30T08:07:28+00:00"
+          },
+          {
+            "id": "circl-osint",
+            "status": "ok",
+            "attempted_at": "2026-11-30T08:07:28+00:00",
+            "last_success_at": "2026-11-30T08:07:28+00:00"
+          },
+          {
+            "id": "cisa-advisories",
+            "status": "ok",
+            "attempted_at": "2026-11-30T08:07:28+00:00",
+            "last_success_at": "2026-11-30T08:07:28+00:00"
+          },
+          {
+            "id": "sans-isc",
+            "status": "ok",
+            "attempted_at": "2026-11-30T08:07:28+00:00",
+            "last_success_at": "2026-11-30T08:07:28+00:00"
+          },
+          {
+            "id": "cisco-talos",
+            "status": "ok",
+            "attempted_at": "2026-11-30T08:07:28+00:00",
+            "last_success_at": "2026-11-30T08:07:28+00:00"
+          },
+          {
+            "id": "google-gti",
+            "status": "ok",
+            "attempted_at": "2026-11-30T08:07:28+00:00",
+            "last_success_at": "2026-11-30T08:07:28+00:00"
+          }
+        ],
+        "records": [],
+        "news": [
+          {
+            "id": "3f9daa7d306ec37d7f862505",
+            "source": "sans-isc",
+            "source_url": "https://isc.sans.edu/diary/rss/33556",
+            "title": "Backdoored PHP Obfuscator, (Sun, Nov 29th)",
+            "excerpt": "There are many reasons why someone would obfuscate backdoors. Few of them are \"good\". Many websites offer easy-to-use web-based tools to obfuscate PHP code. One of our readers, Patrick Scholing from DNSBunker.org, spotted an interesting one that does a bit more than simply obfuscate code: obfuscator[.]tools.",
+            "published_at": "2026-11-29T21:02:10+00:00",
+            "category": "Malware research",
+            "artwork": "advisory.svg",
+            "publisher": "SANS Technology Institute, Internet Storm Center",
+            "author": "",
+            "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+            "modified_at": null,
+            "first_seen": "2026-11-30T08:07:28+00:00",
+            "last_seen": "2026-11-30T08:07:28+00:00",
+            "content_changed_at": null,
+            "source_id": "https://isc.sans.edu/diary/rss/33556",
+            "references": [
+              "https://isc.sans.edu/diary/rss/33556"
+            ]
+          }
+        ],
+        "updates": [],
+        "context": [],
+        "publication_kind": "weekly",
+        "window_start": "2026-11-23T08:00:00+00:00",
+        "window_end": "2026-11-30T08:00:00+00:00",
+        "covered_story_ids": [],
+        "executive_version": 1
+      },
+      "topics": [
+        {
+          "id": "fb2257a4e02bb14e10932714",
+          "evidence_ids": [
+            "3f9daa7d306ec37d7f862505"
+          ],
+          "kind": "advisory",
+          "freshness": "newly-published",
+          "published_at": "2026-11-29T21:02:10+00:00",
+          "context_ids": [],
+          "headline": "Backdoored PHP Obfuscator"
+        }
+      ],
+      "headline": "Backdoored PHP Obfuscator",
+      "plan": {
+        "headline": "Backdoored PHP Obfuscator",
+        "overview": [
+          [
+            {
+              "text": "SANS ISC published a report titled “Backdoored PHP Obfuscator”.",
+              "evidence_ids": [
+                "3f9daa7d306ec37d7f862505"
+              ]
+            }
+          ]
+        ],
+        "topics": [
+          {
+            "topic_id": "fb2257a4e02bb14e10932714",
+            "headline": "Backdoored PHP Obfuscator",
+            "summary": {
+              "text": "SANS ISC published a report titled “Backdoored PHP Obfuscator”.",
+              "evidence_ids": [
+                "3f9daa7d306ec37d7f862505"
+              ]
+            }
+          }
+        ]
+      },
+      "mode": "deterministic-factual",
+      "approval_id": null,
+      "evidence_digest": "08617e40f5cc90289ba78c7e07d41d302a58b0110c72573e57161d209580cf03"
+    },
+    {
+      "version": 4,
       "id": "9cbe367cbaecd25395c091b8",
       "publication_kind": "weekly",
       "generated_at": "2026-11-23T08:07:22+00:00",
@@ -6314,8 +6439,8 @@
   ],
   "collection": {
     "checked_at": "2026-11-30T08:07:28+00:00",
-    "status": "ready",
-    "last_substantive_at": "2026-11-23T08:07:36+00:00",
+    "status": "published",
+    "last_substantive_at": "2026-11-30T08:07:47+00:00",
     "weekly_window_end": "2026-11-30T08:00:00+00:00"
   }
 }
