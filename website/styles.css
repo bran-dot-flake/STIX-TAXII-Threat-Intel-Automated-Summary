@@ -332,14 +332,14 @@ dialog dd { margin: 0; overflow-wrap: anywhere; }
 }
 
 @font-face {
-  font-family: "EMBER Newsreader";
+  font-family: "Brief Newsreader";
   src: url("./assets/fonts/newsreader-latin-700.woff2") format("woff2");
   font-style: normal;
   font-weight: 700;
   font-display: swap;
 }
 .editorial-lead h1 {
-  font-family: "EMBER Newsreader", Georgia, serif;
+  font-family: "Brief Newsreader", Georgia, serif;
   font-size: clamp(30px, 3.1vw, 40px);
   font-weight: 700;
   line-height: 1.08;
@@ -398,3 +398,7 @@ html.modal-open { overflow: hidden; }
 
 /* Feed cards must shrink around long research titles and technical terms. */
 .story { min-width: 0; overflow-wrap: anywhere; }
+
+/* A plain masthead and a single reading column, without decorative artwork. */
+.brand { font-size: 20px; font-weight: 600; letter-spacing: 0; }
+.lead-copy { max-width: 76ch; }

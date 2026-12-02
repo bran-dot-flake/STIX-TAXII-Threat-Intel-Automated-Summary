@@ -35,7 +35,38 @@ def compose_weekly(args, snapshot):
         return 0
     if result is None:
         try:
-            if Path("/proc/meminfo").exists():
+            provider = os.environ.get("TI_EDITORIAL_PROVIDER", "ollama")
+            if provider not in {"ollama", "openai"}:
+                raise ValueError("Unknown editorial writer provider")
+            if provider == "openai":
+                required("OPENAI_API_KEY")
+                attempt = (
+                    args.cache_dir
+                    / "attempts"
+                    / (key + "-openai.json")
+                )
+                if attempt.exists() and not args.retry_draft:
+                    print(
+                        json.dumps(
+                            {
+                                "status": "hosted-attempt-already-recorded",
+                                "edition": key,
+                            }
+                        )
+                    )
+                    return 0
+                atomic_write(
+                    attempt,
+                    json.dumps(
+                        {
+                            "edition": key,
+                            "evidence_digest": proof,
+                            "status": "attempted",
+                        }
+                    )
+                    + "\n",
+                )
+            if provider == "ollama" and Path("/proc/meminfo").exists():
                 mem = dict(
                     line.split(":", 1)
                     for line in Path("/proc/meminfo").read_text().splitlines()
@@ -47,8 +78,13 @@ def compose_weekly(args, snapshot):
             result = executive.compose(
                 Http(timeout=900, retries=0),
                 os.environ.get("OLLAMA_URL", "http://127.0.0.1:11434"),
-                required("OLLAMA_MODEL"),
+                (
+                    os.environ.get("OPENAI_MODEL", "gpt-6.2-sol")
+                    if provider == "openai"
+                    else required("OLLAMA_MODEL")
+                ),
                 package,
+                provider=provider,
             )
         except executive.NeedsReview as exc:
             atomic_write(

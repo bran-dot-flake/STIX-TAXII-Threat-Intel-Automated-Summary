@@ -835,7 +835,7 @@ def validate_collection(snapshot):
     return c
 
 
-def compose(http, url, model, package):
+def compose(http, url, model, package, provider="ollama", api_key=None):
     validate_input(package)
     ts = topics(package)
     selected = {uid for topic in ts for uid in topic["evidence_ids"]}
@@ -887,7 +887,10 @@ def compose(http, url, model, package):
             if r["source"] == "cisa-kev" and r["id"] in selected
         ],
     }
-    response = http.json(
+    from .writer import request as writer_request
+
+    response = writer_request(
+        http,
         url.rstrip("/") + "/api/chat",
         {
             "model": model,
@@ -912,6 +915,8 @@ def compose(http, url, model, package):
                 },
             ],
         },
+        provider=provider,
+        api_key=api_key,
     )
     if not response.get("done"):
         raise ValueError("Incomplete executive inference")
@@ -960,3 +965,22 @@ def compose(http, url, model, package):
         ),
     }
     raise pending
+
+
+def apply_reviewed_revisions(snapshot, revised_at):
+    """Explicit opt-in correction of accepted prose from identical frozen evidence."""
+    from .editorial import validate_edition as validate_any
+
+    changed = []
+    for index, old in enumerate(snapshot.get("editions", [])):
+        if old.get("publication_kind") != "weekly":
+            continue
+        replacement = fallback(old["input"])
+        if replacement is None or replacement["plan"] == old["plan"]:
+            continue
+        replacement["published_at"] = publication_time(old)
+        replacement["revised_at"] = revised_at
+        validate_any(replacement)
+        snapshot["editions"][index] = replacement
+        changed.append(old["id"])
+    return changed

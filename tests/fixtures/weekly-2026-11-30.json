@@ -1,0 +1,72 @@
+{
+  "generated_at": "2026-11-30T08:07:28+00:00",
+  "sources": [
+    {
+      "id": "cisa-kev",
+      "status": "ok",
+      "attempted_at": "2026-11-30T08:07:28+00:00",
+      "last_success_at": "2026-11-30T08:07:28+00:00"
+    },
+    {
+      "id": "circl-osint",
+      "status": "ok",
+      "attempted_at": "2026-11-30T08:07:28+00:00",
+      "last_success_at": "2026-11-30T08:07:28+00:00"
+    },
+    {
+      "id": "cisa-advisories",
+      "status": "ok",
+      "attempted_at": "2026-11-30T08:07:28+00:00",
+      "last_success_at": "2026-11-30T08:07:28+00:00"
+    },
+    {
+      "id": "sans-isc",
+      "status": "ok",
+      "attempted_at": "2026-11-30T08:07:28+00:00",
+      "last_success_at": "2026-11-30T08:07:28+00:00"
+    },
+    {
+      "id": "cisco-talos",
+      "status": "ok",
+      "attempted_at": "2026-11-30T08:07:28+00:00",
+      "last_success_at": "2026-11-30T08:07:28+00:00"
+    },
+    {
+      "id": "google-gti",
+      "status": "ok",
+      "attempted_at": "2026-11-30T08:07:28+00:00",
+      "last_success_at": "2026-11-30T08:07:28+00:00"
+    }
+  ],
+  "records": [],
+  "news": [
+    {
+      "id": "3f9daa7d306ec37d7f862505",
+      "source": "sans-isc",
+      "source_url": "https://isc.sans.edu/diary/rss/33556",
+      "title": "Backdoored PHP Obfuscator, (Sun, Nov 29th)",
+      "excerpt": "There are many reasons why someone would obfuscate backdoors. Few of them are \"good\". Many websites offer easy-to-use web-based tools to obfuscate PHP code. One of our readers, Patrick Scholing from DNSBunker.org, spotted an interesting one that does a bit more than simply obfuscate code: obfuscator[.]tools.",
+      "published_at": "2026-11-29T21:02:10+00:00",
+      "category": "Malware research",
+      "artwork": "advisory.svg",
+      "publisher": "SANS Technology Institute, Internet Storm Center",
+      "author": "",
+      "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "modified_at": null,
+      "first_seen": "2026-11-30T08:07:28+00:00",
+      "last_seen": "2026-11-30T08:07:28+00:00",
+      "content_changed_at": null,
+      "source_id": "https://isc.sans.edu/diary/rss/33556",
+      "references": [
+        "https://isc.sans.edu/diary/rss/33556"
+      ]
+    }
+  ],
+  "updates": [],
+  "context": [],
+  "publication_kind": "weekly",
+  "window_start": "2026-11-23T08:00:00+00:00",
+  "window_end": "2026-11-30T08:00:00+00:00",
+  "covered_story_ids": [],
+  "executive_version": 1
+}

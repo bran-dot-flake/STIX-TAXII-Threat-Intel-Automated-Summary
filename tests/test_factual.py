@@ -104,10 +104,7 @@ class FactualTests(unittest.TestCase):
 
     def test_automatic_publication_is_idempotent_and_preserves_history(self):
         s = snapshot()
-        with patch.object(
-            e, "fallback", return_value=None
-        ):
-            e.refresh(s, factual=True)
+        e.refresh(s, factual=True)
         validate_snapshot(s)
         self.assertEqual(len(s["editions"]), 1)
         before = copy.deepcopy(s["editions"])
