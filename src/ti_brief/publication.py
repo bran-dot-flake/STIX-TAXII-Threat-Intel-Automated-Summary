@@ -81,6 +81,8 @@ def source_url(value, source):
         raise ValueError("Unapproved news URL")
     if source in RESEARCH_FEEDS and not (p.hostname == RESEARCH_FEEDS[source]["host"] and p.path.startswith("/") and len(p.path) > 1 and not re.search(r"[\\\s]|%2[fF]|%5[cC]", p.path)):
         raise ValueError("Unapproved research URL")
+    if source in RESEARCH_FEEDS and RESEARCH_FEEDS[source].get("paths") and not any(p.path.startswith(prefix) for prefix in RESEARCH_FEEDS[source]["paths"]):
+        raise ValueError("Unapproved research publication path")
     if source=='google-gti' and not p.path.startswith('/blog/topics/threat-intelligence/'):
         raise ValueError('Unapproved Google research path')
     if source not in SOURCE_NAMES:

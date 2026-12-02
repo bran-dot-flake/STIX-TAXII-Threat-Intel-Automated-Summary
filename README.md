@@ -9,7 +9,7 @@
 <p align="center">Public threat signals become private, source-linked intelligence and local LLM briefings.<br>A separate validation boundary publishes weekly intelligence to GitHub Pages.</p>
 
 <p align="center">
-  <a href="https://brandonchaney.dev/STIX-TAXII-Threat-Intel-Automated-Summary/">Live Observatory ↗</a> ·
+  <a href="https://cti.brandonchaney.dev/">Live Observatory ↗</a> ·
   <a href="#overview">Overview</a> ·
   <a href="#architecture">Architecture</a> · <a href="#implementation">Implementation</a> ·
   <a href="#results">Results</a> · <a href="#documentation">Documentation</a>
@@ -19,7 +19,7 @@
 
 ## Overview
 
-This project collects intelligence daily and publishes one evidence-grounded weekly executive briefing. CISA, CIRCL and MITRE ATT&CK® support the private MISP/OpenCTI lab; official SANS ISC, Cisco Talos and Google Threat Intelligence RSS feeds broaden the public editorial coverage. Weekly briefs require a substantive, source-reviewed summary or supported bounded synthesis. Title-only notices cannot become finished briefs. The existing CPU-only Ollama model remains available for private drafts; novel prose requires independent review. Daily refreshes keep searchable intelligence and statistics current while the latest accepted weekly briefing stays visible.
+This project collects intelligence daily and publishes one evidence-grounded weekly executive briefing. CISA, CIRCL and MITRE ATT&CK® support the private MISP/OpenCTI lab; official SANS ISC, Cisco Talos, Google Threat Intelligence, CERT-EU and UK NCSC RSS feeds broaden the public editorial coverage. Weekly briefs require a substantive, source-reviewed summary or supported bounded synthesis. Title-only notices cannot become finished briefs. The existing CPU-only Ollama model remains available for private drafts; novel prose requires independent review. Daily refreshes keep searchable intelligence and statistics current while the latest accepted weekly briefing stays visible.
 
 The project explores the engineering needed to make that workflow dependable: interoperable STIX/TAXII ingestion, source-aware correlation, independent read-back, bounded local inference and a deliberate public/private boundary. The static site stays available when the lab is offline; fresh intelligence resumes when collection returns.
 
@@ -45,7 +45,7 @@ The exporter independently checks original sources and produces a validated publ
 
 ## Results
 
-[Read the threat intelligence brief ↗](https://brandonchaney.dev/STIX-TAXII-Threat-Intel-Automated-Summary/)
+[Read the threat intelligence brief ↗](https://cti.brandonchaney.dev/)
 
 ![Weekly intelligence briefing, source-linked evidence, additional reports and trends](docs/images/dashboard-desktop.png)
 

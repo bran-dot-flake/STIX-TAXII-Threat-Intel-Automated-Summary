@@ -1,8 +1,9 @@
+import {readerHeadline} from './headlines.js';
 import {metrics, dailyKev, kevRecords, kindCounts, matches, briefDigest, editionEvidence, evidenceGroups, readerTarget, isRawSource, additionalStories, usefulExcerpt, searchResults, catalogEntries, publicationTime, publicationView, visibleHistory, featuredPublication, weeklyPeriod} from './analytics.js';
 
 const main = document.querySelector('main');
 const dialog = document.querySelector('dialog');
-const names = {'cisa-kev':'CISA KEV','circl-osint':'CIRCL OSINT','cisa-advisories':'CISA','mitre-enterprise':'MITRE ATT&CK®','sans-isc':'SANS ISC','cisco-talos':'Cisco Talos','google-gti':'Google GTI'};
+const names = {'cert-eu':'CERT-EU','ncsc-uk':'UK NCSC','cisa-kev':'CISA KEV','circl-osint':'CIRCL OSINT','cisa-advisories':'CISA','mitre-enterprise':'MITRE ATT&CK®','sans-isc':'SANS ISC','cisco-talos':'Cisco Talos','google-gti':'Google GTI'};
 const kinds = {'vulnerability':'CVEs','ip-dst':'IP addresses',domain:'Domains',url:'URLs',md5:'MD5',sha1:'SHA-1',sha256:'SHA-256'};
 const types = {'attack-pattern':'Technique','intrusion-set':'Group',malware:'Malware',tool:'Tool'};
 const e = value => String(value ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -11,7 +12,7 @@ const time = value => value ? `${date(value)} · ${new Date(value).toLocaleTimeS
 const num = value => Number(value).toLocaleString('en-US');
 const shortHeadline = title => {const text=title.replace(/,\s*\([A-Za-z]{3},\s*[A-Za-z]{3}\s+\d+(?:st|nd|rd|th)?\)$/,'');return text.length>105?text.slice(0,102).replace(/\s+\S*$/,'')+'…':text;};
 const link = (url,text,cls='') => {
-  try {const p=new URL(url);if(p.protocol!=='https:'||!['www.cisa.gov','www.circl.lu','attack.mitre.org','isc.sans.edu','blog.talosintelligence.com','creativecommons.org','cloud.google.com'].includes(p.hostname)||p.username||p.password||!['','443'].includes(p.port))return e(text);}
+  try {const p=new URL(url);if(p.protocol!=='https:'||!['www.cisa.gov','www.circl.lu','attack.mitre.org','isc.sans.edu','blog.talosintelligence.com','creativecommons.org','cloud.google.com','cert.europa.eu','www.ncsc.gov.uk'].includes(p.hostname)||p.username||p.password||!['','443'].includes(p.port))return e(text);}
   catch {return e(text);}
   return `<a class="${e(cls)}" href="${e(url)}" target="_blank" rel="noopener noreferrer">${e(text)} ↗</a>`;
 };
@@ -47,6 +48,12 @@ function editorialTopics(edition) {
   const rows=editionRows(edition);
   return edition.topics.map(topic=>({...topic,records:rows.filter(r=>topic.evidence_ids.includes(r.id)),summary:edition.plan.topics.find(t=>t.topic_id===topic.id)?.summary.text||''}));
 }
+function illustration(edition) {
+  const art=(data.illustrations||[]).find(a=>a.edition_id===edition.id);
+  if(!art||!/^([a-f0-9]{24})$/.test(art.edition_id)||!/^([a-f0-9]{64})$/.test(art.digest))return '';
+  return `<figure class="weekly-illustration"><img src="./assets/briefs/${art.edition_id}-${art.digest.slice(0,16)}.svg" width="640" height="400" alt="${e(art.alt)}"><figcaption>Conceptual illustration</figcaption></figure>`;
+}
+
 function editionMarkup(edition) {
   const topics=editorialTopics(edition);
   const actions=[...new Set(topics.flatMap(t=>t.records.map(r=>r.action)).filter(Boolean))];
@@ -89,7 +96,7 @@ function opening(edition) {
   const radar=topics.slice(1,4);
   const pending=data.collection?.weekly_window_end&&Date.parse(data.collection.weekly_window_end)>Date.parse(edition.window_end);
   const sentence=text=>{if(edition.version===3)return text.split(/\s+/).length<=38?text:'';const first=text.match(/^.*?[.!?](?:[”"'])?(?=\s|$)/)?.[0]||text;return first.split(/\s+/).length<=38?first:'';};
-  return `<div class="section-head"><h2>Weekly Brief</h2><time class="edition-date">${e(weeklyPeriod(edition.window_start,edition.window_end))}</time></div><div class="editorial-lead"><h1>${e(edition.headline||topics[0]?.headline||'Weekly intelligence briefing')}</h1><div class="lead-body"><div class="lead-copy">${edition.plan.overview.map(p=>`<p class="brief-overview">${e(prose(p))}</p>`).join('')}</div></div></div>${supportingEvidence(edition)}${pending?'<p class="brief-status">The next weekly brief is not yet published. Daily intelligence continues below.</p>':''}${radar.length?`<section class="radar" aria-labelledby="radar-title"><h2 id="radar-title">On the radar</h2><div class="radar-items">${radar.map(topic=>`<article><h3>${e(topic.headline)}</h3>${sentence(topic.summary)?`<p>${e(sentence(topic.summary))}</p>`:''}<div class="topic-sources">${readerLinks(topic.records)}</div></article>`).join('')}</div></section>`:''}`;
+  return `<div class="section-head"><h2>Weekly Brief</h2><time class="edition-date">${e(weeklyPeriod(edition.window_start,edition.window_end))}</time></div><div class="editorial-lead"><h1>${e(edition.headline||topics[0]?.headline||'Weekly intelligence briefing')}</h1><div class="lead-body ${illustration(edition)?'illustrated':''}"><div class="lead-copy">${edition.plan.overview.map(p=>`<p class="brief-overview">${e(prose(p))}</p>`).join('')}</div>${illustration(edition)}</div></div>${supportingEvidence(edition)}${pending?'<p class="brief-status">The next weekly brief is not yet published. Daily intelligence continues below.</p>':''}${radar.length?`<section class="radar" aria-labelledby="radar-title"><h2 id="radar-title">On the radar</h2><div class="radar-items">${radar.map(topic=>`<article><h3>${e(topic.headline)}</h3>${sentence(topic.summary)?`<p>${e(sentence(topic.summary))}</p>`:''}<div class="topic-sources">${readerLinks(topic.records)}</div></article>`).join('')}</div></section>`:''}`;
 }
 
 function render() {
@@ -164,7 +171,7 @@ function news() {
   const stories=additionalStories(data.news,data.exported_at||new Date().toISOString(),featuredPublication(data));
   const markup=stories.map((row,index)=>{
     const excerpt=usefulExcerpt(row);
-    return `<article data-story-id="${e(row.id)}" class="story ${index===0?'story-featured':index>=3?'story-brief':'story-secondary'}"><div class="source-line">${e(names[row.source]||row.publisher)} · ${e(date(row.published_at))}${row.author&&row.author!==row.publisher?` · ${e(row.author)}`:''}</div><h3 title="${e(row.title)}">${readerReference(row,shortHeadline(row.title))}</h3>${excerpt?`<details class="story-excerpt"><summary title="Expand or collapse full source excerpt"><span class="story-preview">${e(excerpt)}</span><span class="excerpt-close">Collapse excerpt</span></summary><p>${e(excerpt)}</p></details>`:''}${row.related.length?`<details class="related-updates"><summary>${row.related.length} related source updates</summary><ul>${row.related.map(r=>`<li>${readerReference(r,date(r.published_at))} — ${e(r.title)}</li>`).join('')}</ul></details>`:''}<div class="story-meta"><span>${e(row.category)}</span>${readerReference(row,readerTarget(row).kind==='article'?'Read source':'View details')}</div></article>`;
+    return `<article data-story-id="${e(row.id)}" class="story ${index===0?'story-featured':index>=3?'story-brief':'story-secondary'}"><div class="source-line">${e(names[row.source]||row.publisher)} · ${e(date(row.published_at))}${row.author&&row.author!==row.publisher?` · ${e(row.author)}`:''}</div><h3 title="${e(row.title)}">${readerReference(row,shortHeadline(readerHeadline(row)))}</h3>${readerHeadline(row)!==row.title?`<details class="original-title"><summary>Original title</summary><p>${e(row.title)}</p></details>`:''}${excerpt?`<details class="story-excerpt"><summary title="Expand or collapse full source excerpt"><span class="story-preview">${e(excerpt)}</span><span class="excerpt-close">Collapse excerpt</span></summary><p>${e(excerpt)}</p></details>`:''}${row.related.length?`<details class="related-updates"><summary>${row.related.length} related source updates</summary><ul>${row.related.map(r=>`<li>${readerReference(r,date(r.published_at))} — ${e(r.title)}</li>`).join('')}</ul></details>`:''}<div class="story-meta"><span>${e(row.category)}</span>${readerReference(row,readerTarget(row).kind==='article'?'Read source':'View details')}</div></article>`;
   });
   const expanded=newsLimit>6;
   document.querySelector('#news-content').innerHTML=stories.length?`<div class="news-grid">${markup.slice(0,6).join('')}</div>${stories.length>6?`<button class="more" data-more-news aria-expanded="${expanded}" aria-controls="more-intelligence">${expanded?'Less intelligence ↑':'More intelligence ↓'}</button><div id="more-intelligence" ${expanded?'':'hidden'}>${expanded?`<div class="news-grid news-extra">${markup.slice(6).join('')}</div>`:''}</div>`:''}`:empty('No additional source reports are available for this edition.');

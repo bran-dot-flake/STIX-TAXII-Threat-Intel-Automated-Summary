@@ -10,6 +10,8 @@ from .topics import instant
 from . import executive as e
 
 NAMES = {
+    "cert-eu": "CERT-EU",
+    "ncsc-uk": "UK NCSC",
     "sans-isc": "SANS ISC",
     "cisco-talos": "Cisco Talos",
     "google-gti": "Google GTI",

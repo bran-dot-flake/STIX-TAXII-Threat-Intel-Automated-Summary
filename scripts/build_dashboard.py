@@ -17,6 +17,7 @@ ASSETS = (
     "styles.css",
     "app.js",
     "analytics.js",
+    "headlines.js",
     "assets/exploitation.svg",
     "assets/advisory.svg",
     "assets/favicon.svg",

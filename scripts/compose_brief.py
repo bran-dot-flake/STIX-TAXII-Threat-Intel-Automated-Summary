@@ -79,7 +79,7 @@ def compose_weekly(args, snapshot):
                 Http(timeout=900, retries=0),
                 os.environ.get("OLLAMA_URL", "http://127.0.0.1:11434"),
                 (
-                    os.environ.get("OPENAI_MODEL", "gpt-6.2-sol")
+                    os.environ.get("OPENAI_MODEL", "gpt-6.1-sol")
                     if provider == "openai"
                     else required("OLLAMA_MODEL")
                 ),

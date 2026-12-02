@@ -1,3 +1,4 @@
+import {isCommentary} from './headlines.js';
 // Deterministic display metrics. No model-generated numbers or inferred relations.
 export function uniqueIndicators(records) {
   return new Set(records.filter(r => r.kind !== 'vulnerability').map(r => `${r.kind}|${r.value}`)).size;
@@ -176,7 +177,7 @@ export function isRawSource(url) {
 export function readerTarget(row) {
   try {
     const url=new URL(row.source_url);
-    const approved=(row.source==='cisa-advisories'&&url.hostname==='www.cisa.gov'&&url.pathname.startsWith('/news-events/'))||(row.source==='sans-isc'&&url.hostname==='isc.sans.edu')||(row.source==='cisco-talos'&&url.hostname==='blog.talosintelligence.com')||(row.source==='google-gti'&&url.hostname==='cloud.google.com'&&url.pathname.startsWith('/blog/topics/threat-intelligence/'));
+    const approved=(row.source==='cert-eu'&&url.hostname==='cert.europa.eu'&&url.pathname.startsWith('/publications/security-advisories/'))||(row.source==='ncsc-uk'&&url.hostname==='www.ncsc.gov.uk'&&['/news/','/report/','/guidance/','/blog-post/'].some(prefix=>url.pathname.startsWith(prefix)))||(row.source==='cisa-advisories'&&url.hostname==='www.cisa.gov'&&url.pathname.startsWith('/news-events/'))||(row.source==='sans-isc'&&url.hostname==='isc.sans.edu')||(row.source==='cisco-talos'&&url.hostname==='blog.talosintelligence.com')||(row.source==='google-gti'&&url.hostname==='cloud.google.com'&&url.pathname.startsWith('/blog/topics/threat-intelligence/'));
     if(approved&&url.protocol==='https:'&&!url.username&&!url.password&&!url.search&&!url.hash&&['','443'].includes(url.port)&&!isRawSource(url.href))return {kind:'article',url:row.source_url,id:row.id};
   }catch{}
   return {kind:'detail',id:row.id};
@@ -220,7 +221,8 @@ export function balancedStories(stories,asOf) {
   const family=r=>r.source==='cisa-advisories'?(r.title||'').split(/\s+/)[0].toLowerCase():null;
   while(chosen.length<6&&remaining.length){
     const candidates=recent.filter(r=>remaining.includes(r));
-    const pool=candidates.length?candidates:remaining;
+    const availableNews=candidates.filter(r=>!isCommentary(r));
+    const pool=availableNews.length?availableNews:candidates.length?candidates:remaining;
     const available=pool.filter(r=>(counts.get(r.source)||0)<2);
     const diverse=available.filter(r=>!family(r)||!families.has(family(r)));
     let choices=diverse.length?diverse:available.length?available:pool;
