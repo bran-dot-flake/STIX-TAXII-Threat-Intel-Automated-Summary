@@ -293,7 +293,7 @@ test('red text accents and muted text retain readable contrast on dark panels',(
 
 test('green emphasis preserves text, caps highlights and escapes untrusted markup',async()=>{
  const {highlight}=await import('../website/presentation.js');
- assert.equal(highlight('PHP backdoor phishing ransomware').match(/class="keyword"/g).length,3);
+ assert.equal(highlight('PHP backdoor phishing ransomware').match(/data-glossary=/g).length,3);
  const result=highlight('<img src=x onerror=alert(1)>PHP & malware');
  assert(!result.includes('<img'));assert(result.includes('&lt;img'));assert(result.includes('&amp;'));
  assert.equal(highlight('No relevant terms.'),'No relevant terms.');
@@ -303,4 +303,14 @@ test('recent KEV focus uses dated, deduplicated catalog observations only',async
  const rows=[{id:'a',source:'cisa-kev',kind:'vulnerability',value:'CVE-2026-10000',published_at:'2026-12-02T00:00:00Z'},{id:'b',source:'cisa-kev',kind:'vulnerability',value:'CVE-2026-10000',published_at:'2026-12-02T00:00:00Z'},{id:'c',source:'circl-osint',kind:'vulnerability',value:'CVE-2026-10001',published_at:'2026-12-02T00:00:00Z'}];
  assert.deepEqual(recentKevAdditions(rows,7,'2026-12-02T12:00:00Z').map(r=>r.id),['a']);
  assert.deepEqual(recentKevAdditions(rows,7,'2027-01-01T12:00:00Z'),[]);
+});
+
+
+test('definition lookups are curated, bounded and never turn source text into a URL',async()=>{
+ const {definition,termKey}=await import('../website/glossary.js');
+ assert.equal(termKey('Backdoored'),'backdoor');assert.equal(termKey('CVE-2026-125160'),'cve');
+ assert.equal(definition('__proto__'),null);assert.equal(termKey('<script>'),null);
+ for(const term of ['PHP','PHP obfuscator','trust risk','code obfuscation','remote code execution','authentication bypass','malware','ransomware','phishing','botnet','LiteLLM','Starlette','post-quantum cryptography']){
+   const entry=definition(termKey(term));assert(entry&&entry.text.length>20);assert.equal(new URL(entry.url).protocol,'https:');
+ }
 });
