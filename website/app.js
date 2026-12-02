@@ -52,8 +52,8 @@ function editorialTopics(edition) {
 }
 function illustration(edition) {
   const art=(data.illustrations||[]).find(a=>a.edition_id===edition.id);
-  if(!art||!/^([a-f0-9]{24})$/.test(art.edition_id)||!/^([a-f0-9]{64})$/.test(art.digest))return '';
-  return `<figure class="weekly-illustration"><img src="./assets/briefs/${art.edition_id}-${art.digest.slice(0,16)}.svg" width="640" height="400" alt="${e(art.alt)}"></figure>`;
+  if(!art||!/^([a-f0-9]{24})$/.test(art.edition_id)||!/^([a-f0-9]{64})$/.test(art.digest)||!['code-integrity','llm','ransomware','phishing','exploitation','botnet'].includes(art.kind))return '';
+  return `<figure class="weekly-illustration"><img src="./assets/illustrations/${art.kind}.svg" width="640" height="400" alt="${e(art.alt)}"></figure>`;
 }
 
 function editionMarkup(edition) {
@@ -80,14 +80,14 @@ function readerLinks(rows,{lead=false}={}) {
 }
 function recordEvidence(row,index) {
   const title=row.kind==='vulnerability'?row.value:!row.kind?row.title:`${kinds[row.kind]||row.kind} · ${index+1}`;
-  return `<details class="evidence" data-record="${e(row.id)}"><summary>${e(title)}${row.kind==='vulnerability'?`<span>${e(row.title)}</span>`:''}</summary><div class="record-detail">${row.kind&&row.kind!=='vulnerability'?`${row.value?`<div class="indicator">${e(row.value)}</div>`:''}`:''}${description(row)?`<p>${e(description(row))}</p>`:''}${row.action?`<details class="source-actions"><summary>Source defensive guidance</summary><p>${e(row.action)}</p></details>`:''}<dl><dt>${row.source==='cisa-kev'?'Catalog added':'Source published'}</dt><dd>${e(date(row.published_at))}</dd>${row.modified_at?`<dt>Source modified</dt><dd>${e(time(row.modified_at))}</dd>`:''}${row.content_changed_at?`<dt>Content change recorded</dt><dd>${e(time(row.content_changed_at))}</dd>`:''}${row.first_seen?`<dt>First collected / last seen</dt><dd>${e(time(row.first_seen))} / ${e(time(row.last_seen))}</dd>`:''}</dl>${sourceLink(row)}</div></details>`;
+  return `<article class="evidence" data-record="${e(row.id)}"><h4 tabindex="-1">${e(title)}${row.kind==='vulnerability'?`<span>${e(row.title)}</span>`:''}</h4><div class="record-detail">${row.kind&&row.kind!=='vulnerability'?`${row.value?`<div class="indicator">${e(row.value)}</div>`:''}`:''}${description(row)?`<p>${e(description(row))}</p>`:''}${row.action?`<div class="source-actions"><strong>Source defensive guidance</strong><p>${e(row.action)}</p></div>`:''}<dl><dt>${row.source==='cisa-kev'?'Catalog added':'Source published'}</dt><dd>${e(date(row.published_at))}</dd>${row.modified_at?`<dt>Source modified</dt><dd>${e(time(row.modified_at))}</dd>`:''}${row.content_changed_at?`<dt>Content change recorded</dt><dd>${e(time(row.content_changed_at))}</dd>`:''}${row.first_seen?`<dt>First collected / last seen</dt><dd>${e(time(row.first_seen))} / ${e(time(row.last_seen))}</dd>`:''}</dl>${sourceLink(row)}</div></article>`;
 }
 function supportingEvidence(source) {
   const rows=source.input?editionRows(source):(source.observations||source.items);
   const topics=source.input?source.topics:briefDigest(source);
   const groups=evidenceGroups(rows,topics);
   if(!groups.length)return '';
-  return `<details class="supporting-evidence"><summary>Supporting evidence</summary><div class="evidence-groups">${groups.map(group=>`<details class="evidence-group" data-group="${e(group.key)}"><summary>${e(group.label)} <small>${group.records.length} ${e(group.unit)}${group.records.length===1?'':'s'}</small></summary><div class="group-records">${group.records.map(recordEvidence).join('')}${group.context_ids.map(id=>{const node=source.input?.context.find(r=>r.id===id);return node?`<p class="topic-sources">${link(node.url,`${node.external_id} · ${node.name}`)}</p>`:''}).join('')}</div></details>`).join('')}</div></details>`;
+  return `<details class="supporting-evidence"><summary>Supporting evidence</summary><div class="evidence-groups">${groups.map(group=>`<section class="evidence-group" data-group="${e(group.key)}"><h3>${e(group.label)} <small>${group.records.length} ${e(group.unit)}${group.records.length===1?'':'s'}</small></h3><div class="group-records">${group.records.map(recordEvidence).join('')}${group.context_ids.map(id=>{const node=source.input?.context.find(r=>r.id===id);return node?`<p class="topic-sources">${link(node.url,`${node.external_id} · ${node.name}`)}</p>`:''}).join('')}</div></section>`).join('')}</div></details>`;
 }
 
 const archives = () => visibleHistory(data);
@@ -136,38 +136,33 @@ function trend() {
   const rows=dailyKev(data.records,period,chartAsOf);
   const averages=kevMovingAverage(data.records,period,chartAsOf);
   const max=Math.max(...rows.map(r=>r.count),...averages.map(r=>r.average),1)*1.1;
-  const points=averages.map((r,i)=>`${(i+.5)*1000/period},${100-r.average/max*100}`).join(' ');
+  const points=averages.flatMap((r,i)=>{const x=(i+.5)*1000/period,y=100-r.average/max*100;return i?[`${x},${100-averages[i-1].average/max*100}`,`${x},${y}`]:[`${x},${y}`];}).join(' ');
   document.querySelector('#chart-total').textContent=`${rows.reduce((sum,r)=>sum+r.count,0)} / ${period} days`;
   const total=rows.reduce((sum,row)=>sum+row.count,0);
   const nonzero=rows.filter(row=>row.count);
   const description=`${period} UTC calendar days; ${total} KEV catalog additions. Counts describe catalog additions, not attack frequency. The line is a trailing seven-day mean, including zero-addition days and the current, incomplete UTC day. `+`Seven-day averages: ${averages.map(r=>r.date+': '+r.average.toFixed(2)).join('; ')}. `+(nonzero.length?nonzero.map(row=>`${row.date}: ${row.count}`).join('; ')+'. Other days: zero.':'All days: zero.');
-  document.querySelector('#trend').innerHTML=`<p class="sr-only" id="trend-description">${e(description)}</p><div class="bar-chart" role="group" aria-label="Daily KEV catalog additions" aria-describedby="trend-description">${rows.map(r=>`<div class="bar-slot"><button class="bar" data-height="${r.count/max*100}" data-kev-date="${r.date}" aria-controls="kev-popover" aria-expanded="false" aria-label="${r.date}: ${r.count} catalog additions"><span class="bar-tip">${e(date(r.date))}: ${r.count}</span></button></div>`).join('')}<svg class="kev-average" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><polyline class="kev-average-outline" points="${points}" vector-effect="non-scaling-stroke"/><polyline class="kev-average-line" points="${points}" vector-effect="non-scaling-stroke"/></svg></div><div class="chart-axis"><span>${e(date(rows[0].date))}</span><span>${e(date(rows.at(-1).date))}</span></div><div class="chart-legend"><span class="legend-daily">Daily additions</span><span class="legend-average">7-day average</span><small>${averages.at(-1).average.toFixed(1)} / day now</small></div><div id="kev-popover" class="chart-popover" role="dialog" aria-modal="false" aria-labelledby="kev-popover-title" hidden></div>`;
+  document.querySelector('#trend').innerHTML=`<p class="sr-only" id="trend-description">${e(description)}</p><div class="kev-chart-layout"><div class="kev-chart-plot"><div class="bar-chart" role="group" aria-label="Daily KEV catalog additions" aria-describedby="trend-description">${rows.map(r=>`<div class="bar-slot"><button class="bar" data-height="${r.count/max*100}" data-kev-date="${r.date}" aria-controls="kev-popover" aria-expanded="false" aria-label="${r.date}: ${r.count} catalog additions"><span class="bar-tip">${e(date(r.date))}: ${r.count}</span></button></div>`).join('')}<svg class="kev-average" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><polyline class="kev-average-outline" points="${points}" vector-effect="non-scaling-stroke"/><polyline class="kev-average-line" points="${points}" vector-effect="non-scaling-stroke"/></svg></div><div class="chart-axis"><span>${e(date(rows[0].date))}</span><span>${e(date(rows.at(-1).date))}</span></div><div class="chart-legend"><span class="legend-daily">Daily additions</span><span class="legend-average">7-day average</span><small>${averages.at(-1).average.toFixed(1)} / day now</small></div></div><section id="kev-popover" class="chart-popover" role="region" aria-labelledby="kev-popover-title">${chartIdle()}</section></div>`;
   document.querySelectorAll('[data-height]').forEach(el=>el.style.height=`${el.dataset.height}%`);
 }
 
-let chartAnchor=null,chartPinned=false,chartHideTimer;
-function hideChart(){clearTimeout(chartHideTimer);document.querySelector('#kev-popover')?.setAttribute('hidden','');chartAnchor?.setAttribute('aria-expanded','false');chartAnchor=null;chartPinned=false;}
+function chartIdle(){return '<h3 id="kev-popover-title">Daily catalog details</h3><p>Hover or select a bar to explore that day’s additions.</p><p class="source-line">CISA KEV · dates in UTC</p>';}
+let chartAnchor=null,chartPinned=false;
+function hideChart(){const panel=document.querySelector('#kev-popover');if(panel){panel.removeAttribute('data-active');panel.innerHTML=chartIdle();}chartAnchor?.setAttribute('aria-expanded','false');chartAnchor=null;chartPinned=false;}
+
 function showChart(bar,pin=false){
   if(!bar||!data)return;
-  clearTimeout(chartHideTimer);
   if(chartPinned&&!pin&&bar!==chartAnchor)return;
   chartAnchor?.setAttribute('aria-expanded','false');chartAnchor=bar;chartPinned=pin||chartPinned;bar.setAttribute('aria-expanded','true');
   const rows=kevRecords(data.records,period,chartAsOf,bar.dataset.kevDate);
   const panel=document.querySelector('#kev-popover');
   panel.innerHTML=`<h3 id="kev-popover-title">${e(date(bar.dataset.kevDate))} — ${rows.length} addition${rows.length===1?'':'s'}</h3>${rows.length?`<ul>${rows.slice(0,5).map(r=>`<li><button class="link" data-evidence="${e(r.id)}">${e(r.value)}</button><span>${e(r.title.replace(/ Vulnerability$/,''))}</span></li>`).join('')}</ul>`:'<p>No catalog additions.</p>'}${rows.length>5?`<button class="link" data-kev-all>View all ${rows.length} additions →</button>`:''}`;
-  panel.hidden=false;
-  const anchor=bar.getBoundingClientRect(),box=panel.getBoundingClientRect();
-  panel.style.left=Math.max(12,Math.min(innerWidth-box.width-12,anchor.left+anchor.width/2-box.width/2))+'px';
-  panel.style.top=Math.max(12,Math.min(innerHeight-box.height-12,anchor.top-box.height-10>12?anchor.top-box.height-10:anchor.bottom+10))+'px';
+  panel.dataset.active='true';
 }
-main.addEventListener('pointerover',event=>{const bar=event.target.closest('[data-kev-date]');if(bar&&event.pointerType!=='touch')showChart(bar);if(event.target.closest('#kev-popover'))clearTimeout(chartHideTimer);});
-main.addEventListener('pointerout',event=>{if(event.target.closest('[data-kev-date],#kev-popover')&&!chartPinned)chartHideTimer=setTimeout(hideChart,220);});
+main.addEventListener('pointerover',event=>{const bar=event.target.closest('[data-kev-date]');if(bar&&event.pointerType!=='touch')showChart(bar);});
 main.addEventListener('focusin',event=>{const bar=event.target.closest('[data-kev-date]');if(bar)showChart(bar);});
-main.addEventListener('focusout',event=>{if(event.target.closest('[data-kev-date],#kev-popover')&&!event.relatedTarget?.closest('[data-kev-date],#kev-popover')&&!chartPinned)hideChart();});
 main.addEventListener('keydown',event=>{const bar=event.target.closest('[data-kev-date]');if(bar&&event.key==='ArrowDown'){event.preventDefault();showChart(bar,true);document.querySelector('#kev-popover button')?.focus();}});
 document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!document.querySelector('dialog[open]')){const bar=chartAnchor;hideChart();if(bar){bar.focus({preventScroll:true});hideChart();}}});
 document.addEventListener('pointerdown',event=>{if(!event.target.closest('[data-kev-date],#kev-popover,dialog'))hideChart();});
-window.addEventListener('scroll',()=>{if(!chartPinned&&!document.querySelector('dialog[open]'))hideChart();},{passive:true});
 window.addEventListener('resize',hideChart);
 
 function typeChart() {
@@ -257,7 +252,7 @@ function click(event) {
     const archived=button.closest('#archived-report');
     const existing=archived?button.closest('.report-topic')?.querySelector('.topic-evidence'):null;
     const supporting=existing||(!archived?document.querySelector('#brief > .supporting-evidence'):null);
-    if(supporting){supporting.open=true;const record=[...supporting.querySelectorAll('[data-record]')].find(r=>r.dataset.record===button.dataset.supporting);const target=record?.closest('.evidence-group')||supporting;if(target!==supporting)target.open=true;target.querySelector('summary').focus();target.scrollIntoView({block:'nearest'});}
+    if(supporting){supporting.open=true;const record=[...supporting.querySelectorAll('[data-record]')].find(r=>r.dataset.record===button.dataset.supporting);const target=record||supporting;target.querySelector('h4,summary').focus({preventScroll:true});target.scrollIntoView({block:'nearest'});}
   }
   if(button.hasAttribute('data-search-hit')){const hit=searchHits[Number(button.dataset.searchHit)];const row=hit&&(button.dataset.searchRecord?hit.matching.find(r=>r.id===button.dataset.searchRecord):hit.record);if(row)evidence(row.id,null,row);}
   if(button.dataset.stix)stixDetail(button.dataset.stix);

@@ -50,7 +50,7 @@ const output = process.argv[3];
       assert.equal(await page.locator('header img').count(),0);
       const art=snapshot.illustrations?.find(a=>a.edition_id===edition.id);
       assert.equal(await page.locator('.editorial-lead img').count(),art?1:0);
-      if(art){const picture=page.locator('.editorial-lead img');await picture.evaluate(n=>n.decode());assert.equal(await picture.getAttribute('alt'),art.alt);assert(await picture.evaluate(n=>n.complete&&n.naturalWidth>0));}
+      if(art){const picture=page.locator('.editorial-lead img');await picture.evaluate(n=>n.decode());assert.equal(await picture.getAttribute('alt'),art.alt);assert(await picture.evaluate(n=>n.complete&&n.naturalWidth>0));const svg=await(await page.request.get(base+'/assets/illustrations/'+art.kind+'.svg')).text();assert(svg.includes('shape-rendering="crispEdges"'));assert(svg.includes('#ff586f'));assert.equal(await picture.evaluate(n=>getComputedStyle(n).imageRendering),'pixelated');}
       assert.equal(await page.locator('.brand').innerText(),'Threat Intelligence');
 
       assert.equal(await page.locator('.weekly-illustration figcaption').count(),0);
@@ -62,18 +62,13 @@ const output = process.argv[3];
         assert.equal(await supporting.locator('.brief-overview,.report-overview,.report-topic').count(),0);
         assert.equal(await supporting.locator('.evidence-group').count(),groups.length);
         assert.equal(await supporting.locator('.evidence').count(),groups.reduce((n,g)=>n+g.records.length,0));
+        assert.equal(await supporting.locator('details').count(),0,'One disclosure exposes all evidence');
+        assert.equal(await supporting.locator('.record-detail:visible').count(),groups.reduce((n,g)=>n+g.records.length,0));
         const first=supporting.locator('.evidence-group').first();
-        await first.locator(':scope > summary').click();
-        assert.equal(await first.locator('.record-detail:visible').count(),0);
-        await first.locator('.evidence > summary').first().click();
-        assert.equal(await first.locator('.record-detail:visible').count(),1);
         const original=groups[0].records[0];
         const source=first.locator('.record-detail a').first();
         assert.equal(await source.getAttribute('href'),original.source_url);
         if(analytics.isRawSource(original.source_url))assert((await source.innerText()).includes('Raw source data'));
-        await first.locator('.evidence > summary').first().click();
-        if(groups.length>1){await supporting.locator('.evidence-group > summary').nth(1).click();assert(await first.getAttribute('open')!==null);}
-        await supporting.locator('.evidence-group').evaluateAll(nodes=>nodes.forEach(n=>n.open=false));
         await supporting.locator(':scope > summary').click();
       }
       for(const href of await page.locator('.editorial-lead a,.radar a').evaluateAll(nodes=>nodes.map(n=>n.href)))assert(!analytics.isRawSource(href),'Reader link opens raw data');
@@ -96,14 +91,14 @@ const output = process.argv[3];
     assert.equal(Number(actual[3]), analytics.visibleHistory(snapshot).length);
     await page.getByRole('button', { name: '7D', exact: true }).click();
     assert.equal(await page.locator('#trend .bar').count(), 7);
-    assert.equal((await page.locator('.kev-average-line').getAttribute('points')).split(' ').length,7);
+    assert.equal((await page.locator('.kev-average-line').getAttribute('points')).split(' ').length,13);
     await page.getByRole('button', { name: '30D', exact: true }).click();
     assert.equal(await page.locator('#trend .bar').count(), 30);
     assert.equal(await page.locator('#reporting-trend,.reporting-trend,.reporting-data').count(),0);
     const series=analytics.dailyKev(snapshot.records,30,new Date().toISOString());
     const averages=analytics.kevMovingAverage(snapshot.records,30,new Date().toISOString());
     const scale=Math.max(...series.map(r=>r.count),...averages.map(r=>r.average),1)*1.1;
-    assert.deepEqual((await page.locator('.kev-average-line').getAttribute('points')).split(' ').map(p=>p.split(',').map(Number)),averages.map((r,i)=>[(i+.5)*1000/30,100-r.average/scale*100]));
+    assert.deepEqual((await page.locator('.kev-average-line').getAttribute('points')).split(' ').map(p=>p.split(',').map(Number)),averages.flatMap((r,i)=>i?[[(i+.5)*1000/30,100-averages[i-1].average/scale*100],[(i+.5)*1000/30,100-r.average/scale*100]]:[[(i+.5)*1000/30,100-r.average/scale*100]]));
     assert.equal(await page.locator('.kev-average').evaluate(n=>getComputedStyle(n).pointerEvents),'none');
     assert((await page.locator('.chart-legend').innerText()).includes('7-day average'));
     assert.equal(await page.locator('#brief').evaluate(n=>getComputedStyle(n).borderBottomWidth),'0px');
@@ -231,17 +226,20 @@ const output = process.argv[3];
     if(counted){
       const bar=page.locator(`[data-kev-date="${counted.date}"]`);
       await bar.scrollIntoViewIfNeeded();
-      // Let the scroll listener finish hiding the old unpinned popover before hover.
-      await page.waitForTimeout(250);
       await bar.hover();
-      await page.locator('#kev-popover:not([hidden])').waitFor();
+      await page.locator('#kev-popover[data-active]').waitFor();
       const members=analytics.kevRecords(snapshot.records,30,new Date().toISOString(),counted.date);
       assert.deepEqual(await page.locator('#kev-popover [data-evidence]').allTextContents(),members.slice(0,5).map(r=>r.value));
       const box=await page.locator('#kev-popover').boundingBox();assert(box.x>=0&&box.x+box.width<=1440);
+      assert.equal(await page.locator('#kev-popover').evaluate(n=>getComputedStyle(n).position),'static');
+      const stable=await page.locator('#kev-popover').evaluate(n=>({x:n.getBoundingClientRect().x,y:n.getBoundingClientRect().y+scrollY,height:n.getBoundingClientRect().height}));
+      await page.mouse.move(0,0);await page.evaluate(()=>scrollBy(0,80));
+      assert.deepEqual(await page.locator('#kev-popover').evaluate(n=>({x:n.getBoundingClientRect().x,y:n.getBoundingClientRect().y+scrollY,height:n.getBoundingClientRect().height})),stable);
+      assert.equal(await page.locator('#kev-popover').getAttribute('data-active'),'true');
       if(members.length>5){await page.locator('[data-kev-all]').click();await page.locator('#detail-dialog[open]').waitFor();assert.deepEqual(await page.locator('.kev-all [data-evidence]').allTextContents(),members.map(r=>r.value));await page.locator('#detail-dialog .dialog-close').click();}
       await bar.click();await page.keyboard.press('Escape');
-      assert(await page.locator('#kev-popover').getAttribute('hidden')!==null);
-      await bar.press('Enter');await page.locator('#kev-popover:not([hidden])').waitFor();
+      assert.equal(await page.locator('#kev-popover').getAttribute('data-active'),null);
+      await bar.press('Enter');await page.locator('#kev-popover[data-active]').waitFor();
       const item=page.locator('#kev-popover [data-evidence]').first();await item.click();
       await page.locator('#detail-dialog[open]').waitFor();
       await page.locator('#dialog-title').click();assert(await page.locator('#detail-dialog').getAttribute('open')!==null);
@@ -343,7 +341,7 @@ const output = process.argv[3];
     if(counted){
       const touch=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
       try{await touch.goto(base);await touch.getByRole('heading',{name:'Weekly Topic',exact:true}).waitFor();
-        await touch.locator(`[data-kev-date="${counted.date}"]`).tap();await touch.locator('#kev-popover:not([hidden])').waitFor();
+        await touch.locator(`[data-kev-date="${counted.date}"]`).tap();await touch.locator('#kev-popover[data-active]').waitFor();
         const box=await touch.locator('#kev-popover').boundingBox();assert(box.x>=0&&box.x+box.width<=390);
         await touch.locator('#kev-popover [data-evidence]').first().tap();await touch.locator('#detail-dialog[open]').waitFor();
         const beforeScroll=await touch.evaluate(()=>scrollY);await touch.mouse.wheel(0,500);assert.equal(await touch.evaluate(()=>scrollY),beforeScroll);
