@@ -1,3 +1,4 @@
+import {definition} from './glossary.js';
 import {highlight} from './presentation.js';
 import {readerHeadline} from './headlines.js';
 import {metrics, recentKevAdditions, dailyKev, kevRecords, kindCounts, matches, briefDigest, editionEvidence, evidenceGroups, readerTarget, isRawSource, additionalStories, usefulExcerpt, searchResults, catalogEntries, publicationTime, publicationView, visibleHistory, featuredPublication, weeklyPeriod} from './analytics.js';
@@ -12,10 +13,10 @@ const date = value => value ? new Date(value).toLocaleDateString('en-GB',{day:'n
 const time = value => value ? `${date(value)} · ${new Date(value).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'UTC'})} UTC` : 'Not available';
 const num = value => Number(value).toLocaleString('en-US');
 const shortHeadline = title => {const text=title.replace(/,\s*\([A-Za-z]{3},\s*[A-Za-z]{3}\s+\d+(?:st|nd|rd|th)?\)$/,'');return text.length>105?text.slice(0,102).replace(/\s+\S*$/,'')+'…':text;};
-const link = (url,text,cls='',emphasize=false) => {
+const link = (url,text,cls='') => {
   try {const p=new URL(url);if(p.protocol!=='https:'||!['www.cisa.gov','www.circl.lu','attack.mitre.org','isc.sans.edu','blog.talosintelligence.com','creativecommons.org','cloud.google.com','cert.europa.eu','www.ncsc.gov.uk'].includes(p.hostname)||p.username||p.password||!['','443'].includes(p.port))return e(text);}
   catch {return e(text);}
-  return `<a class="${e(cls)}" href="${e(url)}" target="_blank" rel="noopener noreferrer">${emphasize?highlight(text,2):e(text)} ↗</a>`;
+  return `<a class="${e(cls)}" href="${e(url)}" target="_blank" rel="noopener noreferrer">${e(text)} ↗</a>`;
 };
 let data, chartAsOf, period=30, searchHits=[], newsLimit=6, cveQuery='', cvePage=0, catalogQuery='', catalogType='all', catalogLimit=12;
 const empty = text => `<p class="empty">${e(text)}</p>`;
@@ -62,9 +63,9 @@ function editionMarkup(edition) {
 }
 const description = row => row.description==='Public CIRCL OSINT observation. Source attribution is not independent verification.'?'':row.description||row.excerpt||'';
 const sourceLink = row => link(row.source_url,isRawSource(row.source_url)?'Raw source data':'Original source','link');
-function readerReference(row,text,cls='',emphasize=false) {
+function readerReference(row,text,cls='') {
   const target=readerTarget(row);
-  return target.kind==='article'?link(target.url,text,cls,emphasize):`<button class="link ${e(cls)}" data-evidence="${e(row.id)}">${emphasize?highlight(text,2):e(text)} →</button>`;
+  return target.kind==='article'?link(target.url,text,cls):`<button class="link ${e(cls)}" data-evidence="${e(row.id)}">${e(text)} →</button>`;
 }
 
 function readerLinks(rows,{lead=false}={}) {
@@ -97,7 +98,7 @@ function opening(edition) {
   const radar=topics.slice(1,4);
   const pending=data.collection?.weekly_window_end&&Date.parse(data.collection.weekly_window_end)>Date.parse(edition.window_end);
   const sentence=text=>{if(edition.version===3)return text.split(/\s+/).length<=38?text:'';const first=text.match(/^.*?[.!?](?:[”"'])?(?=\s|$)/)?.[0]||text;return first.split(/\s+/).length<=38?first:'';};
-  return `<div class="section-head"><h2>Weekly Brief</h2><time class="edition-date">${e(weeklyPeriod(edition.window_start,edition.window_end))}</time></div><div class="editorial-lead"><h1>${highlight(edition.headline||topics[0]?.headline||'Weekly intelligence briefing',2)}</h1><div class="lead-body ${illustration(edition)?'illustrated':''}"><div class="lead-copy">${edition.plan.overview.map(p=>`<p class="brief-overview">${highlight(prose(p))}</p>`).join('')}</div>${illustration(edition)}</div></div>${supportingEvidence(edition)}${pending?'<p class="brief-status">The next weekly brief is not yet published. Daily intelligence continues below.</p>':''}${radar.length?`<section class="radar" aria-labelledby="radar-title"><h2 id="radar-title">On the radar</h2><div class="radar-items">${radar.map(topic=>`<article><h3>${e(topic.headline)}</h3>${sentence(topic.summary)?`<p>${e(sentence(topic.summary))}</p>`:''}<div class="topic-sources">${readerLinks(topic.records)}</div></article>`).join('')}</div></section>`:''}`;
+  return `<div class="section-head"><h2>Weekly Brief</h2><time class="edition-date">${e(weeklyPeriod(edition.window_start,edition.window_end))}</time></div><div class="editorial-lead"><h1>${e(edition.headline||topics[0]?.headline||'Weekly intelligence briefing')}</h1><div class="lead-body ${illustration(edition)?'illustrated':''}"><div class="lead-copy">${edition.plan.overview.map(p=>`<p class="brief-overview">${highlight(prose(p))}</p>`).join('')}</div>${illustration(edition)}</div></div>${supportingEvidence(edition)}${pending?'<p class="brief-status">The next weekly brief is not yet published. Daily intelligence continues below.</p>':''}${radar.length?`<section class="radar" aria-labelledby="radar-title"><h2 id="radar-title">On the radar</h2><div class="radar-items">${radar.map(topic=>`<article><h3>${e(topic.headline)}</h3>${sentence(topic.summary)?`<p>${e(sentence(topic.summary))}</p>`:''}<div class="topic-sources">${readerLinks(topic.records)}</div></article>`).join('')}</div></section>`:''}`;
 }
 
 function render() {
@@ -177,7 +178,7 @@ function news() {
   const stories=additionalStories(data.news,data.exported_at||new Date().toISOString(),featuredPublication(data));
   const markup=stories.map((row,index)=>{
     const excerpt=usefulExcerpt(row);
-    return `<article data-story-id="${e(row.id)}" class="story ${index===0?'story-featured':index>=3?'story-brief':'story-secondary'}"><div class="source-line">${e(names[row.source]||row.publisher)} · ${e(date(row.published_at))}${row.author&&row.author!==row.publisher?` · ${e(row.author)}`:''}</div><h3 title="${e(row.title)}">${readerReference(row,shortHeadline(readerHeadline(row)),'',true)}</h3>${readerHeadline(row)!==row.title?`<details class="original-title"><summary>Original title</summary><p>${e(row.title)}</p></details>`:''}${excerpt?`<details class="story-excerpt"><summary title="Expand or collapse full source excerpt"><span class="story-preview">${e(excerpt)}</span><span class="excerpt-close">Collapse excerpt</span></summary><p>${e(excerpt)}</p></details>`:''}${row.related.length?`<details class="related-updates"><summary>${row.related.length} related source updates</summary><ul>${row.related.map(r=>`<li>${readerReference(r,date(r.published_at))} — ${e(r.title)}</li>`).join('')}</ul></details>`:''}<div class="story-meta"><span>${e(row.category)}</span>${readerReference(row,readerTarget(row).kind==='article'?'Read source':'View details')}</div></article>`;
+    return `<article data-story-id="${e(row.id)}" class="story ${index===0?'story-featured':index>=3?'story-brief':'story-secondary'}"><div class="source-line">${e(names[row.source]||row.publisher)} · ${e(date(row.published_at))}${row.author&&row.author!==row.publisher?` · ${e(row.author)}`:''}</div><h3 title="${e(row.title)}">${readerReference(row,shortHeadline(readerHeadline(row)))}</h3>${readerHeadline(row)!==row.title?`<details class="original-title"><summary>Original title</summary><p>${e(row.title)}</p></details>`:''}${excerpt?`<details class="story-excerpt"><summary title="Expand or collapse full source excerpt"><span class="story-preview">${e(excerpt)}</span><span class="excerpt-close">Collapse excerpt</span></summary><p>${highlight(excerpt)}</p></details>`:''}${row.related.length?`<details class="related-updates"><summary>${row.related.length} related source updates</summary><ul>${row.related.map(r=>`<li>${readerReference(r,date(r.published_at))} — ${e(r.title)}</li>`).join('')}</ul></details>`:''}<div class="story-meta"><span>${e(row.category)}</span>${readerReference(row,readerTarget(row).kind==='article'?'Read source':'View details')}</div></article>`;
   });
   const expanded=newsLimit>6;
   document.querySelector('#news-content').innerHTML=stories.length?`<div class="news-grid">${markup.slice(0,6).join('')}</div>${stories.length>6?`<button class="more" data-more-news aria-expanded="${expanded}" aria-controls="more-intelligence">${expanded?'Less intelligence ↑':'More intelligence ↓'}</button><div id="more-intelligence" ${expanded?'':'hidden'}>${expanded?`<div class="news-grid news-extra">${markup.slice(6).join('')}</div>`:''}</div>`:''}`:empty('No additional source reports are available for this edition.');
@@ -243,6 +244,12 @@ function anchor() {
 
 function click(event) {
   const button=event.target.closest('button');if(!button||!data)return;
+  if(button.dataset.glossary){
+    const entry=definition(button.dataset.glossary);if(!entry)return;
+    document.querySelector('#dialog-content').innerHTML=`<div class="source-line">Term definition</div><h2 id="dialog-title">${e(entry.title)}</h2><p class="glossary-definition">${e(entry.text)}</p><a class="glossary-reference" href="${e(entry.url)}" target="_blank" rel="noopener noreferrer">${e(entry.source)} ↗</a>`;
+    openModal(dialog);dialog.returnTarget=button;return;
+  }
+
   if(button.dataset.evidence){const scope=button.closest('#archived-report')?archives().find(r=>r.id===document.querySelector('#archive-select').value):button.closest('#brief')?data.editions?.find(e=>e.id===button.closest('[data-edition]')?.dataset.edition)||data.reports.find(r=>r.mode!=='quiet-day'):null;evidence(button.dataset.evidence,scope);}
   if(button.hasAttribute('data-supporting')){
     const archived=button.closest('#archived-report');

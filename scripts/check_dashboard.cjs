@@ -24,6 +24,18 @@ const output = process.argv[3];
     assert.equal(await page.locator('link[rel=icon]').getAttribute('href'),'./assets/favicon.svg');
     assert.equal(await page.locator('.sidebar').count(), 0);
     assert.equal(await page.locator('[data-news-filter],.news-filters').count(),0);
+    assert.equal(await page.locator('h1 .keyword,h2 .keyword,h3 .keyword,h4 .keyword').count(),0);
+    for(const selector of ['#context > summary','#vulnerabilities > summary','#archive > summary','.metric strong']){
+      assert((await page.locator(selector).first().evaluate(n=>getComputedStyle(n).fontFamily)).includes('Silkscreen'));
+    }
+    const glossary=page.locator('.brief-overview [data-glossary]').first();
+    if(await glossary.count()){
+      await glossary.focus();await page.keyboard.press('Enter');await page.locator('#detail-dialog[open]').waitFor();
+      assert(await page.locator('.glossary-definition').count());
+      const reference=await page.locator('.glossary-reference').getAttribute('href');assert(reference.startsWith('https://'));
+      await page.keyboard.press('Escape');assert(await glossary.evaluate(n=>document.activeElement===n));
+    }
+
     if(selected){
       const edition=selected;
       assert.equal(await page.locator('.radar article').count(),Math.min(3,Math.max(0,edition.topics.length-1)));
