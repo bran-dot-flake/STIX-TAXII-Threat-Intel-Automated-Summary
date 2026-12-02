@@ -136,33 +136,45 @@ function trend() {
   const rows=dailyKev(data.records,period,chartAsOf);
   const averages=kevMovingAverage(data.records,period,chartAsOf);
   const max=Math.max(...rows.map(r=>r.count),...averages.map(r=>r.average),1)*1.1;
-  const points=averages.flatMap((r,i)=>{const x=(i+.5)*1000/period,y=100-r.average/max*100;return i?[`${x},${100-averages[i-1].average/max*100}`,`${x},${y}`]:[`${x},${y}`];}).join(' ');
+  const points=averages.map((r,i)=>`${(i+.5)*1000/period},${100-r.average/max*100}`).join(' ');
   document.querySelector('#chart-total').textContent=`${rows.reduce((sum,r)=>sum+r.count,0)} / ${period} days`;
   const total=rows.reduce((sum,row)=>sum+row.count,0);
   const nonzero=rows.filter(row=>row.count);
   const description=`${period} UTC calendar days; ${total} KEV catalog additions. Counts describe catalog additions, not attack frequency. The line is a trailing seven-day mean, including zero-addition days and the current, incomplete UTC day. `+`Seven-day averages: ${averages.map(r=>r.date+': '+r.average.toFixed(2)).join('; ')}. `+(nonzero.length?nonzero.map(row=>`${row.date}: ${row.count}`).join('; ')+'. Other days: zero.':'All days: zero.');
-  document.querySelector('#trend').innerHTML=`<p class="sr-only" id="trend-description">${e(description)}</p><div class="kev-chart-layout"><div class="kev-chart-plot"><div class="bar-chart" role="group" aria-label="Daily KEV catalog additions" aria-describedby="trend-description">${rows.map(r=>`<div class="bar-slot"><button class="bar" data-height="${r.count/max*100}" data-kev-date="${r.date}" aria-controls="kev-popover" aria-expanded="false" aria-label="${r.date}: ${r.count} catalog additions"><span class="bar-tip">${e(date(r.date))}: ${r.count}</span></button></div>`).join('')}<svg class="kev-average" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><polyline class="kev-average-outline" points="${points}" vector-effect="non-scaling-stroke"/><polyline class="kev-average-line" points="${points}" vector-effect="non-scaling-stroke"/></svg></div><div class="chart-axis"><span>${e(date(rows[0].date))}</span><span>${e(date(rows.at(-1).date))}</span></div><div class="chart-legend"><span class="legend-daily">Daily additions</span><span class="legend-average">7-day average</span><small>${averages.at(-1).average.toFixed(1)} / day now</small></div></div><section id="kev-popover" class="chart-popover" role="region" aria-labelledby="kev-popover-title">${chartIdle()}</section></div>`;
+  document.querySelector('#trend').innerHTML=`<p class="sr-only" id="trend-description">${e(description)}</p><div class="bar-chart" role="group" aria-label="Daily KEV catalog additions" aria-describedby="trend-description">${rows.map(r=>`<div class="bar-slot"><button class="bar" data-height="${r.count/max*100}" data-kev-date="${r.date}" aria-controls="kev-popover" aria-expanded="false" aria-label="${r.date}: ${r.count} catalog additions"><span class="bar-tip">${e(date(r.date))}: ${r.count}</span></button></div>`).join('')}<svg class="kev-average" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><polyline class="kev-average-outline" points="${points}" vector-effect="non-scaling-stroke"/><polyline class="kev-average-line" points="${points}" vector-effect="non-scaling-stroke"/></svg></div><div class="chart-axis"><span>${e(date(rows[0].date))}</span><span>${e(date(rows.at(-1).date))}</span></div><div class="chart-legend"><span class="legend-daily">Daily additions</span><span class="legend-average">7-day average</span><small>${averages.at(-1).average.toFixed(1)} / day now</small></div><section id="kev-popover" class="chart-popover" role="dialog" aria-modal="false" aria-labelledby="kev-popover-title" hidden></section>`;
   document.querySelectorAll('[data-height]').forEach(el=>el.style.height=`${el.dataset.height}%`);
 }
 
-function chartIdle(){return '<h3 id="kev-popover-title">Daily catalog details</h3><p>Hover or select a bar to explore that day’s additions.</p><p class="source-line">CISA KEV · dates in UTC</p>';}
-let chartAnchor=null,chartPinned=false;
-function hideChart(){const panel=document.querySelector('#kev-popover');if(panel){panel.removeAttribute('data-active');panel.innerHTML=chartIdle();}chartAnchor?.setAttribute('aria-expanded','false');chartAnchor=null;chartPinned=false;}
-
+let chartAnchor=null,chartPinned=false,chartPlacement=null,chartHideTimer,chartFrame;
+function hideChart(){clearTimeout(chartHideTimer);const panel=document.querySelector('#kev-popover');if(panel){panel.hidden=true;panel.removeAttribute('data-active');}chartAnchor?.setAttribute('aria-expanded','false');chartAnchor=null;chartPinned=false;chartPlacement=null;}
+function positionChart(){
+  const panel=document.querySelector('#kev-popover'),plot=document.querySelector('.bar-chart');
+  if(!chartAnchor||panel.hidden||!plot)return;
+  const anchor=plot.getBoundingClientRect(),box=panel.getBoundingClientRect();
+  if(anchor.bottom<0||anchor.top>innerHeight){hideChart();return;}
+  // Pick one side per hover session; every bar shares this chart-relative anchor.
+  chartPlacement ||= anchor.top>=box.height+24?'above':'below';
+  panel.style.left=Math.max(12,Math.min(innerWidth-box.width-12,anchor.right-box.width))+'px';
+  const top=chartPlacement==='above'?anchor.top-box.height-12:anchor.bottom+12;
+  panel.style.top=Math.max(12,Math.min(innerHeight-box.height-12,top))+'px';
+}
 function showChart(bar,pin=false){
   if(!bar||!data)return;
+  clearTimeout(chartHideTimer);
   if(chartPinned&&!pin&&bar!==chartAnchor)return;
   chartAnchor?.setAttribute('aria-expanded','false');chartAnchor=bar;chartPinned=pin||chartPinned;bar.setAttribute('aria-expanded','true');
   const rows=kevRecords(data.records,period,chartAsOf,bar.dataset.kevDate);
   const panel=document.querySelector('#kev-popover');
   panel.innerHTML=`<h3 id="kev-popover-title">${e(date(bar.dataset.kevDate))} — ${rows.length} addition${rows.length===1?'':'s'}</h3>${rows.length?`<ul>${rows.slice(0,5).map(r=>`<li><button class="link" data-evidence="${e(r.id)}">${e(r.value)}</button><span>${e(r.title.replace(/ Vulnerability$/,''))}</span></li>`).join('')}</ul>`:'<p>No catalog additions.</p>'}${rows.length>5?`<button class="link" data-kev-all>View all ${rows.length} additions →</button>`:''}`;
-  panel.dataset.active='true';
+  panel.hidden=false;panel.dataset.active='true';positionChart();
 }
-main.addEventListener('pointerover',event=>{const bar=event.target.closest('[data-kev-date]');if(bar&&event.pointerType!=='touch')showChart(bar);});
+main.addEventListener('pointerover',event=>{const bar=event.target.closest('[data-kev-date]');if(bar&&event.pointerType!=='touch')showChart(bar);if(event.target.closest('#kev-popover'))clearTimeout(chartHideTimer);});
+main.addEventListener('pointerout',event=>{if(event.target.closest('[data-kev-date],#kev-popover')&&!chartPinned)chartHideTimer=setTimeout(hideChart,240);});
 main.addEventListener('focusin',event=>{const bar=event.target.closest('[data-kev-date]');if(bar)showChart(bar);});
 main.addEventListener('keydown',event=>{const bar=event.target.closest('[data-kev-date]');if(bar&&event.key==='ArrowDown'){event.preventDefault();showChart(bar,true);document.querySelector('#kev-popover button')?.focus();}});
 document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!document.querySelector('dialog[open]')){const bar=chartAnchor;hideChart();if(bar){bar.focus({preventScroll:true});hideChart();}}});
 document.addEventListener('pointerdown',event=>{if(!event.target.closest('[data-kev-date],#kev-popover,dialog'))hideChart();});
+window.addEventListener('scroll',()=>{if(chartAnchor&&!document.querySelector('dialog[open]')){cancelAnimationFrame(chartFrame);chartFrame=requestAnimationFrame(positionChart);}},{passive:true});
 window.addEventListener('resize',hideChart);
 
 function typeChart() {

@@ -20,8 +20,6 @@ ASSETS = (
     "headlines.js",
     "presentation.js",
     "glossary.js",
-    "assets/fonts/silkscreen-regular.ttf",
-    "assets/fonts/OFL-Silkscreen.txt",
     "assets/exploitation.svg",
     "assets/advisory.svg",
     "assets/favicon.svg",
