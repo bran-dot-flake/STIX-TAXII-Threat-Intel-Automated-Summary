@@ -34,13 +34,14 @@ const output = process.argv[3];
       for(const words of await page.locator('.radar article p').allTextContents())assert(words.split(/\s+/).length<=38);
       if(edition.version===3)assert.deepEqual(await page.locator('.radar article p').allTextContents(),edition.topics.slice(1,4).map(t=>edition.plan.topics.find(r=>r.topic_id===t.id).summary.text));
       await page.evaluate(()=>document.fonts.ready);
-      assert((await page.locator('.editorial-lead h1').evaluate(n=>getComputedStyle(n).fontFamily)).includes('Brief Newsreader'));
+      assert((await page.locator('.editorial-lead h1').evaluate(n=>getComputedStyle(n).fontFamily)).includes('Silkscreen'));
       assert.equal(await page.locator('header img').count(),0);
       const art=snapshot.illustrations?.find(a=>a.edition_id===edition.id);
       assert.equal(await page.locator('.editorial-lead img').count(),art?1:0);
       if(art){const picture=page.locator('.editorial-lead img');await picture.evaluate(n=>n.decode());assert.equal(await picture.getAttribute('alt'),art.alt);assert(await picture.evaluate(n=>n.complete&&n.naturalWidth>0));}
       assert.equal(await page.locator('.brand').innerText(),'Threat Intelligence');
 
+      assert.equal(await page.locator('.weekly-illustration figcaption').count(),0);
       const supporting=page.locator('#brief > .supporting-evidence');
       const groups=analytics.evidenceGroups(analytics.editionEvidence(edition),edition.topics);
       assert.equal(await supporting.count(),groups.length?1:0);
@@ -75,6 +76,9 @@ const output = process.argv[3];
       }
 
     }else assert.equal(await page.locator('.editorial-lead').count(),0);
+    const focused=analytics.recentKevAdditions(snapshot.records,7,new Date().toISOString());
+    assert.deepEqual(await page.locator('.kev-focus h4 [data-evidence]').allTextContents(),focused.map(r=>r.value+' →'));
+    if(focused.length){await page.locator('.kev-focus [data-evidence]').first().click();await page.locator('#detail-dialog[open]').waitFor();assert((await page.locator('#dialog-content').innerText()).includes(focused[0].value));await page.keyboard.press('Escape');}
     const actual = await page.locator('.metric strong').allTextContents();
     assert.equal(Number(actual[1].replaceAll(',', '')), new Set(snapshot.records.filter(r => r.kind !== 'vulnerability').map(r => r.kind + '|' + r.value)).size);
     assert.equal(Number(actual[3]), analytics.visibleHistory(snapshot).length);

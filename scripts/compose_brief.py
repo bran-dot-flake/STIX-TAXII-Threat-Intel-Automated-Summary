@@ -17,14 +17,18 @@ def compose_weekly(args, snapshot):
     from ti_brief import executive
     from ti_brief.editorial import digest
 
-    package = executive.candidate(snapshot, revision=args.revise_latest)
+    package = executive.candidate(
+        snapshot, revision=args.revise_latest or getattr(args, "draft_only", False)
+    )
     if package is None:
         print(json.dumps({"status": "weekly-not-due"}))
         return 0
     key = digest("editorial:weekly:" + package["window_end"])[:24]
     proof = executive.evidence_digest(package)
     proposal = args.cache_dir / "review" / (key + "-" + proof[:16] + ".json")
-    if os.environ.get("TI_WEEKLY_COMPOSITION", "factual") == "factual":
+    if getattr(args, "draft_only", False):
+        result = None
+    elif os.environ.get("TI_WEEKLY_COMPOSITION", "factual") == "factual":
         from ti_brief.synthesis import automatic as factual_edition
 
         result = factual_edition(package)
@@ -40,11 +44,7 @@ def compose_weekly(args, snapshot):
                 raise ValueError("Unknown editorial writer provider")
             if provider == "openai":
                 required("OPENAI_API_KEY")
-                attempt = (
-                    args.cache_dir
-                    / "attempts"
-                    / (key + "-openai.json")
-                )
+                attempt = args.cache_dir / "attempts" / (key + "-openai.json")
                 if attempt.exists() and not args.retry_draft:
                     print(
                         json.dumps(
@@ -119,6 +119,8 @@ def compose_weekly(args, snapshot):
                 )
             )
             return 0
+    if getattr(args, "draft_only", False):
+        raise ValueError("Private draft cannot update an accepted edition cache")
     atomic_write(
         args.cache_dir / (key + ".json"),
         json.dumps(result, ensure_ascii=False, indent=2) + "\n",
@@ -142,6 +144,11 @@ def main():
     )
     parser.add_argument("--cache-dir", type=Path)
     parser.add_argument(
+        "--draft-only",
+        action="store_true",
+        help="Generate a private draft from the latest accepted weekly evidence; never publishes or updates its accepted cache",
+    )
+    parser.add_argument(
         "--editorial",
         action="store_true",
         help="Compose the publication-wide edition, independent of the private batch",
@@ -157,6 +164,8 @@ def main():
         help="Explicitly replace a pending unreviewed proposal",
     )
     args = parser.parse_args()
+    if args.draft_only and not args.editorial:
+        parser.error("--draft-only requires --editorial")
     if (args.revise_latest or args.retry_draft) and not args.editorial:
         parser.error("Revision/retry applies only to --editorial")
     args.cache_dir = args.cache_dir or Path(

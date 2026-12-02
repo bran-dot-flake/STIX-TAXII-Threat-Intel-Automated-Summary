@@ -17,6 +17,19 @@ def packet():
 
 
 class EditorialQualityTests(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        env = patch.dict(
+            os.environ,
+            {
+                "OPENAI_BUDGET_FILE": str(Path(tmp.name) / "budget.json"),
+                "OPENAI_DAILY_TOKEN_LIMIT": "20000",
+            },
+        )
+        env.start()
+        self.addCleanup(env.stop)
+
     def test_unreviewed_title_only_notice_cannot_advance_a_weekly(self):
         p = packet()
         with patch.object(e, "registry", return_value=[]):
@@ -65,15 +78,18 @@ class EditorialQualityTests(unittest.TestCase):
 
     def test_hosted_writer_is_bounded_fixed_endpoint_and_not_an_approval(self):
         http = Mock()
-        http.json.return_value = {
+        generated = {
             "status": "completed",
             "output": [
                 {"type": "message", "content": [{"type": "output_text", "text": "{}"}]}
             ],
             "usage": {"output_tokens": 5},
         }
+        http.json.side_effect = lambda url, *a, **kw: (
+            {"input_tokens": 50} if url.endswith("/input_tokens") else generated
+        )
         payload = {
-            "model": "gpt-6.2-sol",
+            "model": "gpt-6.1-sol",
             "messages": [{"role": "user", "content": "public evidence"}],
             "format": {"type": "object"},
         }
@@ -100,7 +116,8 @@ class EditorialQualityTests(unittest.TestCase):
                 provider="openai",
                 api_key="test-only",
             )
-        http.json.return_value = {"status": "incomplete"}
+        generated.clear()
+        generated.update(status="incomplete")
         with self.assertRaises(RemoteError):
             request(http, "", payload, provider="openai", api_key="test-only")
 

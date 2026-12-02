@@ -407,3 +407,30 @@ html.modal-open { overflow: hidden; }
 
 .original-title { font: 10px var(--mono); color: var(--muted); margin: 5px 0; }
 .original-title p { font-size: 12px; margin-top: 5px; }
+
+/* Compact retro headings; continuous prose keeps a readable system font. */
+@font-face { font-family: "Silkscreen"; src: url("./assets/fonts/silkscreen-regular.ttf") format("truetype"); font-style: normal; font-weight: 400; font-display: swap; }
+:root { --pixel: "Silkscreen", Consolas, monospace; --green: #9de5ad; }
+.brand,h1,h2,h3,h4 { font-family: var(--pixel); font-weight: 400; letter-spacing: -.035em; }
+.brand { font-size: 18px; letter-spacing: -.05em; }
+h2 { font-size: 18px; line-height: 1.3; }
+h3 { font-size: 17px; line-height: 1.35; }
+.editorial-lead h1 { font-family: var(--pixel); font-size: clamp(22px,2vw,28px); max-width: none; line-height: 1.22; letter-spacing: -.045em; margin: 0 0 10px; }
+.lead-body.illustrated { grid-template-columns: minmax(0,1fr) 230px; gap: 18px; align-items: start; }
+.lead-copy,.editorial-lead .brief-overview { max-width: none; }
+.editorial-lead .brief-overview { line-height: 1.5; margin-bottom: 8px; }
+.weekly-illustration { max-width: 230px; align-self: start; }
+.brief>.supporting-evidence { margin-top: 6px; }
+.story h3,.story-featured h3 { font-family: var(--pixel); font-size: 17px; line-height: 1.35; letter-spacing: -.035em; }
+.story-featured h3 { font-size: 20px; }
+.keyword { color: var(--green); font-weight: inherit; }
+.kev-focus { border-top: 1px solid var(--line); margin-top: 14px; padding-top: 12px; }
+.kev-focus .section-head { margin-bottom: 10px; }
+.kev-focus-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 18px; }
+.kev-focus-grid article { min-width: 0; }
+.kev-focus h4 { margin: 5px 0; font-size: 15px; }
+.kev-focus h4 .link { color: var(--green); }
+.kev-product { font-size: 13px; margin-bottom: 5px; }
+.kev-description { font-size: 12px; line-height: 1.5; color: #cac6c3; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+@media(max-width:760px) { .brand { font-size: 16px; } .lead-body.illustrated { grid-template-columns: minmax(0,1fr) 170px; gap: 12px; } }
+@media(max-width:650px) { .editorial-lead h1 { font-size: 22px; } .story-featured h3 { font-size: 18px; } .kev-focus-grid { grid-template-columns: 1fr; gap: 12px; } .kev-focus-grid article+article { border-top: 1px solid var(--line); padding-top: 10px; } }

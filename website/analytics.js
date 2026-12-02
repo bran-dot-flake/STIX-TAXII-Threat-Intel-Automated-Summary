@@ -267,3 +267,9 @@ export function briefDigest(report) {
   }
   return [...groups.values()].slice(0,4);
 }
+
+
+export function recentKevAdditions(records,days,now,limit=3) {
+  return kevBuckets(records,days,now).flatMap(row=>row.records)
+    .sort((a,b)=>(b.published_at||'').localeCompare(a.published_at||'')||a.value.localeCompare(b.value)).slice(0,limit);
+}

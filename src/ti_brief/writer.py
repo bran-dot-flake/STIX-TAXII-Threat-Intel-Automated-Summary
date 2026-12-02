@@ -3,6 +3,7 @@
 import json
 import os
 from .http import RemoteError
+from .token_budget import reserve_tokens
 
 
 def request(http, url, payload, provider="ollama", api_key=None):
@@ -18,24 +19,30 @@ def request(http, url, payload, provider="ollama", api_key=None):
     # user-configurable endpoint. Only already sanitized public evidence enters.
     if len(json.dumps(messages, ensure_ascii=False).encode("utf-8")) > 32000:
         raise ValueError("Editorial input exceeds hosted writer limit")
-    response = http.json(
-        "https://api.openai.com/v1/responses",
-        {
-            "model": payload["model"],
-            "input": messages,
-            "store": False,
-            "max_output_tokens": 2000,
-            "text": {
-                "format": {
-                    "type": "json_schema",
-                    "name": "weekly_draft",
-                    "strict": True,
-                    "schema": payload["format"],
-                }
-            },
+    body = {
+        "model": payload["model"],
+        "input": messages,
+        "store": False,
+        "max_output_tokens": 2000,
+        "text": {
+            "format": {
+                "type": "json_schema",
+                "name": "weekly_draft",
+                "strict": True,
+                "schema": payload["format"],
+            }
         },
-        headers={"Authorization": "Bearer " + key},
+    }
+    if payload["model"] == "gpt-6.1-sol":
+        body["reasoning"] = {"effort": "low"}
+    headers = {"Authorization": "Bearer " + key}
+    counted = http.json(
+        "https://api.openai.com/v1/responses/input_tokens",
+        {k: body[k] for k in ("model", "input", "text", "reasoning") if k in body},
+        headers=headers,
     )
+    reserve_tokens(counted.get("input_tokens"), body["max_output_tokens"])
+    response = http.json("https://api.openai.com/v1/responses", body, headers=headers)
     if response.get("status") != "completed":
         raise RemoteError("Hosted editorial draft incomplete")
     parts = [
@@ -57,4 +64,5 @@ def request(http, url, payload, provider="ollama", api_key=None):
         "done_reason": "stop",
         "message": {"content": text},
         "eval_count": usage.get("output_tokens"),
+        "input_tokens": usage.get("input_tokens"),
     }
