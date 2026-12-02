@@ -287,5 +287,20 @@ test('new sources open only their approved canonical publication paths',()=>{
 });
 test('red text accents and muted text retain readable contrast on dark panels',()=>{
  const luminance=hex=>{const rgb=hex.match(/[a-f0-9]{2}/gi).map(h=>parseInt(h,16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);return rgb[0]*.2126+rgb[1]*.7152+rgb[2]*.0722;};
- for(const foreground of ['f07878','bbb7b4','f4f1ec'])for(const background of ['101113','191a1e'])assert((luminance(foreground)+.05)/(luminance(background)+.05)>=4.5);
+ for(const foreground of ['f07878','bbb7b4','f4f1ec','9de5ad'])for(const background of ['101113','191a1e'])assert((luminance(foreground)+.05)/(luminance(background)+.05)>=4.5);
+});
+
+
+test('green emphasis preserves text, caps highlights and escapes untrusted markup',async()=>{
+ const {highlight}=await import('../website/presentation.js');
+ assert.equal(highlight('PHP backdoor phishing ransomware').match(/class="keyword"/g).length,3);
+ const result=highlight('<img src=x onerror=alert(1)>PHP & malware');
+ assert(!result.includes('<img'));assert(result.includes('&lt;img'));assert(result.includes('&amp;'));
+ assert.equal(highlight('No relevant terms.'),'No relevant terms.');
+});
+test('recent KEV focus uses dated, deduplicated catalog observations only',async()=>{
+ const {recentKevAdditions}=await import('../website/analytics.js');
+ const rows=[{id:'a',source:'cisa-kev',kind:'vulnerability',value:'CVE-2026-10000',published_at:'2026-12-02T00:00:00Z'},{id:'b',source:'cisa-kev',kind:'vulnerability',value:'CVE-2026-10000',published_at:'2026-12-02T00:00:00Z'},{id:'c',source:'circl-osint',kind:'vulnerability',value:'CVE-2026-10001',published_at:'2026-12-02T00:00:00Z'}];
+ assert.deepEqual(recentKevAdditions(rows,7,'2026-12-02T12:00:00Z').map(r=>r.id),['a']);
+ assert.deepEqual(recentKevAdditions(rows,7,'2027-01-01T12:00:00Z'),[]);
 });

@@ -1,5 +1,6 @@
+import {highlight} from './presentation.js';
 import {readerHeadline} from './headlines.js';
-import {metrics, dailyKev, kevRecords, kindCounts, matches, briefDigest, editionEvidence, evidenceGroups, readerTarget, isRawSource, additionalStories, usefulExcerpt, searchResults, catalogEntries, publicationTime, publicationView, visibleHistory, featuredPublication, weeklyPeriod} from './analytics.js';
+import {metrics, recentKevAdditions, dailyKev, kevRecords, kindCounts, matches, briefDigest, editionEvidence, evidenceGroups, readerTarget, isRawSource, additionalStories, usefulExcerpt, searchResults, catalogEntries, publicationTime, publicationView, visibleHistory, featuredPublication, weeklyPeriod} from './analytics.js';
 
 const main = document.querySelector('main');
 const dialog = document.querySelector('dialog');
@@ -11,10 +12,10 @@ const date = value => value ? new Date(value).toLocaleDateString('en-GB',{day:'n
 const time = value => value ? `${date(value)} · ${new Date(value).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'UTC'})} UTC` : 'Not available';
 const num = value => Number(value).toLocaleString('en-US');
 const shortHeadline = title => {const text=title.replace(/,\s*\([A-Za-z]{3},\s*[A-Za-z]{3}\s+\d+(?:st|nd|rd|th)?\)$/,'');return text.length>105?text.slice(0,102).replace(/\s+\S*$/,'')+'…':text;};
-const link = (url,text,cls='') => {
+const link = (url,text,cls='',emphasize=false) => {
   try {const p=new URL(url);if(p.protocol!=='https:'||!['www.cisa.gov','www.circl.lu','attack.mitre.org','isc.sans.edu','blog.talosintelligence.com','creativecommons.org','cloud.google.com','cert.europa.eu','www.ncsc.gov.uk'].includes(p.hostname)||p.username||p.password||!['','443'].includes(p.port))return e(text);}
   catch {return e(text);}
-  return `<a class="${e(cls)}" href="${e(url)}" target="_blank" rel="noopener noreferrer">${e(text)} ↗</a>`;
+  return `<a class="${e(cls)}" href="${e(url)}" target="_blank" rel="noopener noreferrer">${emphasize?highlight(text,2):e(text)} ↗</a>`;
 };
 let data, chartAsOf, period=30, searchHits=[], newsLimit=6, cveQuery='', cvePage=0, catalogQuery='', catalogType='all', catalogLimit=12;
 const empty = text => `<p class="empty">${e(text)}</p>`;
@@ -51,7 +52,7 @@ function editorialTopics(edition) {
 function illustration(edition) {
   const art=(data.illustrations||[]).find(a=>a.edition_id===edition.id);
   if(!art||!/^([a-f0-9]{24})$/.test(art.edition_id)||!/^([a-f0-9]{64})$/.test(art.digest))return '';
-  return `<figure class="weekly-illustration"><img src="./assets/briefs/${art.edition_id}-${art.digest.slice(0,16)}.svg" width="640" height="400" alt="${e(art.alt)}"><figcaption>Conceptual illustration</figcaption></figure>`;
+  return `<figure class="weekly-illustration"><img src="./assets/briefs/${art.edition_id}-${art.digest.slice(0,16)}.svg" width="640" height="400" alt="${e(art.alt)}"></figure>`;
 }
 
 function editionMarkup(edition) {
@@ -61,9 +62,9 @@ function editionMarkup(edition) {
 }
 const description = row => row.description==='Public CIRCL OSINT observation. Source attribution is not independent verification.'?'':row.description||row.excerpt||'';
 const sourceLink = row => link(row.source_url,isRawSource(row.source_url)?'Raw source data':'Original source','link');
-function readerReference(row,text,cls='') {
+function readerReference(row,text,cls='',emphasize=false) {
   const target=readerTarget(row);
-  return target.kind==='article'?link(target.url,text,cls):`<button class="link ${e(cls)}" data-evidence="${e(row.id)}">${e(text)} →</button>`;
+  return target.kind==='article'?link(target.url,text,cls,emphasize):`<button class="link ${e(cls)}" data-evidence="${e(row.id)}">${emphasize?highlight(text,2):e(text)} →</button>`;
 }
 
 function readerLinks(rows,{lead=false}={}) {
@@ -96,7 +97,7 @@ function opening(edition) {
   const radar=topics.slice(1,4);
   const pending=data.collection?.weekly_window_end&&Date.parse(data.collection.weekly_window_end)>Date.parse(edition.window_end);
   const sentence=text=>{if(edition.version===3)return text.split(/\s+/).length<=38?text:'';const first=text.match(/^.*?[.!?](?:[”"'])?(?=\s|$)/)?.[0]||text;return first.split(/\s+/).length<=38?first:'';};
-  return `<div class="section-head"><h2>Weekly Brief</h2><time class="edition-date">${e(weeklyPeriod(edition.window_start,edition.window_end))}</time></div><div class="editorial-lead"><h1>${e(edition.headline||topics[0]?.headline||'Weekly intelligence briefing')}</h1><div class="lead-body ${illustration(edition)?'illustrated':''}"><div class="lead-copy">${edition.plan.overview.map(p=>`<p class="brief-overview">${e(prose(p))}</p>`).join('')}</div>${illustration(edition)}</div></div>${supportingEvidence(edition)}${pending?'<p class="brief-status">The next weekly brief is not yet published. Daily intelligence continues below.</p>':''}${radar.length?`<section class="radar" aria-labelledby="radar-title"><h2 id="radar-title">On the radar</h2><div class="radar-items">${radar.map(topic=>`<article><h3>${e(topic.headline)}</h3>${sentence(topic.summary)?`<p>${e(sentence(topic.summary))}</p>`:''}<div class="topic-sources">${readerLinks(topic.records)}</div></article>`).join('')}</div></section>`:''}`;
+  return `<div class="section-head"><h2>Weekly Brief</h2><time class="edition-date">${e(weeklyPeriod(edition.window_start,edition.window_end))}</time></div><div class="editorial-lead"><h1>${highlight(edition.headline||topics[0]?.headline||'Weekly intelligence briefing',2)}</h1><div class="lead-body ${illustration(edition)?'illustrated':''}"><div class="lead-copy">${edition.plan.overview.map(p=>`<p class="brief-overview">${highlight(prose(p))}</p>`).join('')}</div>${illustration(edition)}</div></div>${supportingEvidence(edition)}${pending?'<p class="brief-status">The next weekly brief is not yet published. Daily intelligence continues below.</p>':''}${radar.length?`<section class="radar" aria-labelledby="radar-title"><h2 id="radar-title">On the radar</h2><div class="radar-items">${radar.map(topic=>`<article><h3>${e(topic.headline)}</h3>${sentence(topic.summary)?`<p>${e(sentence(topic.summary))}</p>`:''}<div class="topic-sources">${readerLinks(topic.records)}</div></article>`).join('')}</div></section>`:''}`;
 }
 
 function render() {
@@ -106,7 +107,7 @@ function render() {
   const week=dailyKev(data.records,7,new Date().toISOString()).reduce((sum,row)=>sum+row.count,0);
   main.innerHTML=`${warnings()}<section id="search-results" class="search-results" hidden></section>
     <section class="brief" id="brief" data-edition="${e(edition?.id||'')}">${opening(edition)}</section>
-    <section id="intelligence"><div class="section-head"><h2>Latest Intelligence</h2></div><div id="news-content"></div></section>
+    <section id="intelligence"><div class="section-head"><h2>Latest Intelligence</h2></div><div id="news-content"></div><aside id="kev-focus" class="kev-focus" aria-labelledby="kev-focus-title"></aside></section>
     <section class="metrics" aria-label="Collection statistics">${[[week,'KEV additions · 7d'],[m.iocs,'Unique public IOCs'],[m.advisories,'Source reports'],[history.length,'Archived briefs']].map(([count,label])=>`<div class="metric"><strong>${num(count)}</strong><span>${label}</span></div>`).join('')}</section>
     <section id="trends"><div class="section-head"><h2>Trends</h2><div class="segmented" aria-label="Chart period"><button data-period="7" aria-pressed="${period===7}">7D</button><button data-period="30" aria-pressed="${period===30}">30D</button></div></div>
       <div class="trend-grid"><div><div class="chart-head"><h3>KEV catalog additions</h3><span id="chart-total"></span></div><div id="trend"></div></div>
@@ -121,7 +122,12 @@ function render() {
     if(row.source==='sans-isc'&&(!sans.has(row.source_url)||(!sans.get(row.source_url).author&&row.author)))sans.set(row.source_url,row);
   }
   document.querySelector('#sans-credits').innerHTML=[...sans.values()].map(row=>`<li>${row.author?e(row.author)+' · ':''}${link(row.source_url,row.title)}</li>`).join('')||'<li>No SANS diary material in this dataset.</li>';
-  trend();typeChart();news();cveRows();catalog();
+  trend();typeChart();news();cveRows();catalog();kevFocus();
+}
+
+function kevFocus() {
+  const rows=recentKevAdditions(data.records,7,new Date().toISOString());
+  document.querySelector('#kev-focus').innerHTML=`<div class="section-head"><h3 id="kev-focus-title">Recent exploited-vulnerability additions</h3><span class="source-line">CISA KEV · 7 days</span></div>${rows.length?`<div class="kev-focus-grid">${rows.map(row=>`<article><div class="source-line">Added ${e(date(row.published_at))}</div><h4>${readerReference(row,row.value)}</h4><p class="kev-product">${e(row.title)}</p><p class="kev-description">${highlight(row.description||'')}</p></article>`).join('')}</div>`:empty('No additions in the current seven-day window.')}`;
 }
 
 function trend() {
@@ -171,7 +177,7 @@ function news() {
   const stories=additionalStories(data.news,data.exported_at||new Date().toISOString(),featuredPublication(data));
   const markup=stories.map((row,index)=>{
     const excerpt=usefulExcerpt(row);
-    return `<article data-story-id="${e(row.id)}" class="story ${index===0?'story-featured':index>=3?'story-brief':'story-secondary'}"><div class="source-line">${e(names[row.source]||row.publisher)} · ${e(date(row.published_at))}${row.author&&row.author!==row.publisher?` · ${e(row.author)}`:''}</div><h3 title="${e(row.title)}">${readerReference(row,shortHeadline(readerHeadline(row)))}</h3>${readerHeadline(row)!==row.title?`<details class="original-title"><summary>Original title</summary><p>${e(row.title)}</p></details>`:''}${excerpt?`<details class="story-excerpt"><summary title="Expand or collapse full source excerpt"><span class="story-preview">${e(excerpt)}</span><span class="excerpt-close">Collapse excerpt</span></summary><p>${e(excerpt)}</p></details>`:''}${row.related.length?`<details class="related-updates"><summary>${row.related.length} related source updates</summary><ul>${row.related.map(r=>`<li>${readerReference(r,date(r.published_at))} — ${e(r.title)}</li>`).join('')}</ul></details>`:''}<div class="story-meta"><span>${e(row.category)}</span>${readerReference(row,readerTarget(row).kind==='article'?'Read source':'View details')}</div></article>`;
+    return `<article data-story-id="${e(row.id)}" class="story ${index===0?'story-featured':index>=3?'story-brief':'story-secondary'}"><div class="source-line">${e(names[row.source]||row.publisher)} · ${e(date(row.published_at))}${row.author&&row.author!==row.publisher?` · ${e(row.author)}`:''}</div><h3 title="${e(row.title)}">${readerReference(row,shortHeadline(readerHeadline(row)),'',true)}</h3>${readerHeadline(row)!==row.title?`<details class="original-title"><summary>Original title</summary><p>${e(row.title)}</p></details>`:''}${excerpt?`<details class="story-excerpt"><summary title="Expand or collapse full source excerpt"><span class="story-preview">${e(excerpt)}</span><span class="excerpt-close">Collapse excerpt</span></summary><p>${e(excerpt)}</p></details>`:''}${row.related.length?`<details class="related-updates"><summary>${row.related.length} related source updates</summary><ul>${row.related.map(r=>`<li>${readerReference(r,date(r.published_at))} — ${e(r.title)}</li>`).join('')}</ul></details>`:''}<div class="story-meta"><span>${e(row.category)}</span>${readerReference(row,readerTarget(row).kind==='article'?'Read source':'View details')}</div></article>`;
   });
   const expanded=newsLimit>6;
   document.querySelector('#news-content').innerHTML=stories.length?`<div class="news-grid">${markup.slice(0,6).join('')}</div>${stories.length>6?`<button class="more" data-more-news aria-expanded="${expanded}" aria-controls="more-intelligence">${expanded?'Less intelligence ↑':'More intelligence ↓'}</button><div id="more-intelligence" ${expanded?'':'hidden'}>${expanded?`<div class="news-grid news-extra">${markup.slice(6).join('')}</div>`:''}</div>`:''}`:empty('No additional source reports are available for this edition.');
