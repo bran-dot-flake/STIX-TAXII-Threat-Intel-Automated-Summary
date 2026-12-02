@@ -34,6 +34,11 @@ function kevBuckets(records,days,now) {
 export function dailyKev(records,days,now) {
   return kevBuckets(records,days,now).map(r=>({date:r.date,count:r.records.length}));
 }
+// Include six prior UTC days so switching chart periods preserves the same average.
+export function kevMovingAverage(records,days,now) {
+  const rows=dailyKev(records,days+6,now);
+  return rows.slice(6).map((row,i)=>({date:row.date,average:rows.slice(i,i+7).reduce((sum,r)=>sum+r.count,0)/7}));
+}
 export function kevRecords(records,days,now,date) {
   return [...(kevBuckets(records,days,now).find(r=>r.date===date)?.records||[])].sort((a,b)=>a.value.localeCompare(b.value));
 }

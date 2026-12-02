@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {publicationView,visibleHistory,featuredPublication,weeklyPeriod,reportingTrends,weeklyEditions,kevRecords} from '../website/analytics.js';
+import {publicationView,visibleHistory,featuredPublication,weeklyPeriod,reportingTrends,weeklyEditions,kevRecords,kevMovingAverage} from '../website/analytics.js';
 import {metrics,dailyKev,kindCounts,matches,groupStories,briefDigest,editorialStories,editionEvidence,evidenceGroups,readerTarget,isRawSource,additionalStories,usefulExcerpt,searchResults,catalogEntries,chartRows} from '../website/analytics.js';
 
 const records=[
@@ -16,6 +16,14 @@ test('daily catalog chart uses UTC dates, zero fills, and deduplicates CVEs',()=
   const rows=dailyKev(records,7,'2026-11-11T12:00:00Z');
   assert.equal(rows.length,7);assert.equal(rows[0].date,'2026-11-05');assert.equal(rows.at(-1).date,'2026-11-11');
   assert.equal(rows.reduce((sum,r)=>sum+r.count,0),1);assert.equal(rows.at(-2).count,1);
+});
+test('KEV averages include zero days, prior-window observations, and deduplicate CVEs',()=>{
+  const rows=kevMovingAverage(records,7,'2026-11-11T12:00:00Z');
+  assert.equal(rows.length,7);assert.equal(rows.at(-1).average,1/7);assert.equal(rows[0].average,0);
+  const prior=[{source:'cisa-kev',value:'CVE-2026-0002',published_at:'2026-11-04'},...records];
+  assert.equal(kevMovingAverage(prior,7,'2026-11-11')[0].average,1/7);
+  assert.deepEqual(kevMovingAverage(prior,7,'2026-11-11'),kevMovingAverage(prior,30,'2026-11-11').slice(-7));
+  assert(kevMovingAverage([],7,'2026-01-02').every(r=>r.average===0));
 });
 test('type chart totals are deterministic and not inflated by repeated observations',()=>{
   assert.deepEqual(kindCounts(records),[['vulnerability',1],['domain',1]]);
