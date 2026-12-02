@@ -8,6 +8,22 @@ from datetime import timedelta, timezone
 from email.utils import parsedate_to_datetime
 
 FEEDS = {
+    "cert-eu": {
+        "url": "https://www.cert.europa.eu/publications/security-advisories-rss",
+        "host": "cert.europa.eu",
+        "publisher": "CERT-EU",
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "terms": "https://www.cert.europa.eu/legal-notice",
+        "paths": ["/publications/security-advisories/"],
+    },
+    "ncsc-uk": {
+        "url": "https://www.ncsc.gov.uk/api/1/services/v1/news-rss-feed.xml",
+        "host": "www.ncsc.gov.uk",
+        "publisher": "UK National Cyber Security Centre",
+        "license": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+        "terms": "https://www.ncsc.gov.uk/section/about-this-website/terms-and-conditions",
+        "paths": ["/news/", "/report/", "/guidance/", "/blog-post/"],
+    },
     "sans-isc": {
         "url": "https://isc.sans.edu/rssfeed.xml",
         "host": "isc.sans.edu",
@@ -75,7 +91,7 @@ def relevant(title, excerpt):
         return False
     return bool(
         re.search(
-            r"malware|ransomware|campaign|phish|exploit|CVE-\d|credential|vulnerabilit|backdoor|intrusion|threat actor|botnet|webshell|supply.chain|security research|patch|command.and.control|compromised",
+            r"cryptograph|post.quantum|cyber.attack|malware|ransomware|campaign|phish|exploit|CVE-\d|credential|vulnerabilit|backdoor|intrusion|threat actor|botnet|webshell|supply.chain|security research|patch|command.and.control|compromised",
             title + " " + excerpt,
             re.I,
         )
@@ -123,7 +139,11 @@ def items(raw, source, now, previous=()):
     collected = now.isoformat(timespec="seconds")
     for node in root.findall("./channel/item")[:40]:
         try:
-            published = parsedate_to_datetime(node.findtext("pubDate", ""))
+            date_text = node.findtext("pubDate", "")
+            if source == "cert-eu":
+                date_text = re.sub(r"\s+CET$", " +0100", date_text.strip())
+                date_text = re.sub(r"\s+CEST$", " +0200", date_text)
+            published = parsedate_to_datetime(date_text)
             if published.tzinfo is None:
                 raise ValueError("RSS publication timezone is required")
             published = published.astimezone(timezone.utc)

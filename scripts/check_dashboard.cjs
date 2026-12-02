@@ -21,6 +21,7 @@ const output = process.argv[3];
     const analytics=await import('../website/analytics.js');
     const selected=analytics.publicationView(snapshot).primary;
     const expectedStories=analytics.additionalStories(snapshot.news,snapshot.exported_at,analytics.featuredPublication(snapshot));
+    assert.equal(await page.locator('link[rel=icon]').getAttribute('href'),'./assets/favicon.svg');
     assert.equal(await page.locator('.sidebar').count(), 0);
     assert.equal(await page.locator('[data-news-filter],.news-filters').count(),0);
     if(selected){
@@ -34,7 +35,10 @@ const output = process.argv[3];
       if(edition.version===3)assert.deepEqual(await page.locator('.radar article p').allTextContents(),edition.topics.slice(1,4).map(t=>edition.plan.topics.find(r=>r.topic_id===t.id).summary.text));
       await page.evaluate(()=>document.fonts.ready);
       assert((await page.locator('.editorial-lead h1').evaluate(n=>getComputedStyle(n).fontFamily)).includes('Brief Newsreader'));
-      assert.equal(await page.locator('header img,.weekly-illustration').count(),0);
+      assert.equal(await page.locator('header img').count(),0);
+      const art=snapshot.illustrations?.find(a=>a.edition_id===edition.id);
+      assert.equal(await page.locator('.editorial-lead img').count(),art?1:0);
+      if(art){const picture=page.locator('.editorial-lead img');await picture.evaluate(n=>n.decode());assert.equal(await picture.getAttribute('alt'),art.alt);assert(await picture.evaluate(n=>n.complete&&n.naturalWidth>0));}
       assert.equal(await page.locator('.brand').innerText(),'Threat Intelligence');
 
       const supporting=page.locator('#brief > .supporting-evidence');
@@ -289,7 +293,7 @@ const output = process.argv[3];
       assert.equal(await page.locator('#archive-select option').innerText(),analytics.weeklyPeriod(old.window_start,old.window_end));
       assert.equal(await page.locator('.archive-headline').innerText(),old.headline);
       assert.deepEqual(await page.locator('#archived-report .report-overview').allTextContents(),old.plan.overview.map(p=>p.map(c=>c.text).join(' ')));
-      if(art)assert((await page.locator('#archived-report img').getAttribute('src')).includes(duplicate.id));
+      assert.equal(await page.locator('#archived-report img').count(),0);
       await page.unroute('**/snapshot.json');if(art)await page.unroute('**/assets/briefs/*');
     }
     if(selected){

@@ -716,7 +716,7 @@ def validate_input(package):
 
     exact_fields(package, INPUT_FIELDS)
     stamp(package["generated_at"])
-    bounds = {"records": 36, "news": 4, "updates": 8, "context": 8, "sources": 6}
+    bounds = {"records": 36, "news": 4, "updates": 8, "context": 8, "sources": 8}
     for field, limit in bounds.items():
         if not isinstance(package[field], list) or len(package[field]) > limit:
             raise ValueError("Oversized editorial input")

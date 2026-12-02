@@ -16,6 +16,7 @@ CREAM = "#e9e7dd"
 ORANGE = "#ee9468"
 FIELDS = {"version", "edition_id", "lead_digest", "kind", "alt", "svg", "digest"}
 ALTS = {
+    "code-integrity": "Conceptual illustration of code passing through a transformation tool with unexpected inserted instructions.",
     "llm": "Conceptual illustration of cloud AI, an access key and rising costs.",
     "ransomware": "Conceptual illustration of files behind a lock.",
     "phishing": "Conceptual illustration of a message and a credential hook.",
@@ -49,6 +50,10 @@ def subject(edition):
                 "llm",
                 r"llmjacking|llm hijack|language.model.*hijack|hijack.*language.model",
             ),
+            (
+                "code-integrity",
+                r"PHP obfuscator|backdoored.*obfuscat|code.processing service",
+            ),
             ("ransomware", r"ransomware"),
             ("phishing", r"phishing"),
             ("botnet", r"botnet"),
@@ -68,7 +73,20 @@ def render(kind):
     def rect(x, y, w, h):
         return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="9"/>'
 
-    if kind == "llm":
+    if kind == "code-integrity":
+        red = "#f07878"
+        shapes = [
+            rect(65, 110, 160, 185),
+            rect(395, 110, 180, 185),
+            path("M 85 140 H 205 M 415 140 H 555"),
+            path("M 110 180 L 95 195 L 110 210 M 180 180 L 195 195 L 180 210"),
+            path("M 245 205 H 375 M 355 185 L 375 205 L 355 225", red),
+            path("M 430 180 H 540 M 430 205 H 495 M 430 255 H 540"),
+            path("M 425 230 H 545", red),
+            '<circle cx="320" cy="130" r="28" stroke="' + red + '"/>',
+            path("M 320 115 V 131 M 320 143 V 145", red),
+        ]
+    elif kind == "llm":
         shapes = [
             path(
                 "M 125 300 C 50 300 45 195 110 175 C 110 110 175 90 220 120 C 275 25 420 60 425 170 C 510 180 505 300 430 300"
@@ -201,7 +219,7 @@ def sanitize(svg):
             if key not in attrs[tag] | common:
                 raise ValueError("Unsafe SVG attribute")
             if key in {"fill", "stroke"}:
-                if value not in {CREAM, ORANGE, "none", "#141413"}:
+                if value not in {CREAM, ORANGE, "#f07878", "none", "#141413"}:
                     raise ValueError("Unsafe SVG paint")
             elif key in {"stroke-linecap", "stroke-linejoin"}:
                 if value not in {"round", "butt", "square", "miter", "bevel"}:
@@ -234,7 +252,7 @@ def make(edition):
         return None
     svg = sanitize(render(kind))
     return {
-        "version": 1,
+        "version": 2 if kind == "code-integrity" else 1,
         "edition_id": edition["id"],
         "lead_digest": lead_digest(edition),
         "kind": kind,
@@ -278,7 +296,7 @@ def validate(snapshot):
         if (
             art["edition_id"] not in editions
             or art["edition_id"] in seen
-            or art["version"] != 1
+            or art["version"] not in {1, 2}
         ):
             raise ValueError("Invalid illustration association")
         sanitize(art["svg"])

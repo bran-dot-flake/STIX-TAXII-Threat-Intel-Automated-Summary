@@ -270,3 +270,22 @@ test('old research cannot displace fresh advisories merely for diversity',()=>{
   const rows=[{id:'fresh',source:'cisa-advisories',title:'Current advisory',source_url:'https://example.com/a',published_at:'2026-11-17T12:00:00Z'}, {id:'old',source:'google-gti',title:'Old research',source_url:'https://example.com/b',published_at:'2026-09-01T12:00:00Z'}];
   assert.equal(additionalStories(rows,'2026-11-17T18:00:00Z')[0].id,'fresh');
 });
+
+
+test('reviewed reader headings are descriptive without changing original evidence',async()=>{
+ const {readerHeadline}=await import('../website/headlines.js');
+ const row={id:'272b2db1a27b5630ff556b2b',title:'The times, they are a-changing: A look at evolving third-party testing in the agentic AI era',excerpt:'Third-party security product testing matters now more than ever. As capabilities develop and exploitation windows shrink, Talos proposes a future model for continuous independent assurance.'};
+ const before=JSON.stringify(row);
+ assert.equal(readerHeadline(row),'How agentic AI changes third-party security testing');assert.equal(JSON.stringify(row),before);
+ assert.equal(readerHeadline({...row,excerpt:'Correction: earlier claims are not established.'}),row.title);
+ assert.equal(readerHeadline({...row,id:'unknown'}),row.title);
+});
+test('new sources open only their approved canonical publication paths',()=>{
+ assert.equal(readerTarget({id:'a',source:'cert-eu',source_url:'https://cert.europa.eu/publications/security-advisories/2026-022/'}).kind,'article');
+ assert.equal(readerTarget({id:'b',source:'ncsc-uk',source_url:'https://www.ncsc.gov.uk/news/quantum-update'}).kind,'article');
+ assert.equal(readerTarget({id:'c',source:'cert-eu',source_url:'https://cert.europa.eu/login'}).kind,'detail');
+});
+test('red text accents and muted text retain readable contrast on dark panels',()=>{
+ const luminance=hex=>{const rgb=hex.match(/[a-f0-9]{2}/gi).map(h=>parseInt(h,16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);return rgb[0]*.2126+rgb[1]*.7152+rgb[2]*.0722;};
+ for(const foreground of ['f07878','bbb7b4','f4f1ec'])for(const background of ['101113','191a1e'])assert((luminance(foreground)+.05)/(luminance(background)+.05)>=4.5);
+});
