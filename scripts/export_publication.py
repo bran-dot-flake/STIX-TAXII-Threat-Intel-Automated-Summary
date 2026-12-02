@@ -38,6 +38,11 @@ def main():
     parser.add_argument(
         "--output", type=Path, default=Path("data/publication/snapshot.json")
     )
+    parser.add_argument(
+        "--apply-reviewed-revisions",
+        action="store_true",
+        help="Explicitly revise stored weekly prose using evidence-identical review receipts",
+    )
     parser.add_argument("--reports-dir", type=Path, default=Path("reports/live"))
     parser.add_argument(
         "--revise-latest",
@@ -55,6 +60,8 @@ def main():
         help="Skip prepared publication if no weekly edition changed",
     )
     args = parser.parse_args()
+    if args.apply_reviewed_revisions and not args.publish_prepared:
+        parser.error("--apply-reviewed-revisions requires --publish-prepared")
     if args.data_only and not args.publish:
         parser.error("--data-only requires --publish")
     if args.only_new_weekly and not args.publish_prepared:
@@ -96,6 +103,13 @@ def main():
                     factual=os.environ.get("TI_WEEKLY_COMPOSITION", "factual")
                     == "factual",
                 )
+                if args.apply_reviewed_revisions:
+                    from ti_brief.executive import apply_reviewed_revisions
+
+                    apply_reviewed_revisions(
+                        previous,
+                        datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                    )
                 # Accepted editorial state advances only after the public data
                 # commit succeeds. A failed upload leaves the collected file intact.
                 enrich_artwork(previous)

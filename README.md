@@ -1,16 +1,10 @@
-<h1 align="center">Autonomous Threat Intelligence Pipeline, EMBER</h1>
+<h1 align="center">Threat Intelligence Pipeline</h1>
 
 <hr>
 
 <p align="center"><strong>MISP · OpenCTI · STIX/TAXII · Ollama · GitHub Pages</strong></p>
 
-<p align="center">
-  <img alt="MISP" src="https://img.shields.io/badge/Intelligence-MISP-a85432?style=flat-square&amp;labelColor=252522">
-  <img alt="OpenCTI" src="https://img.shields.io/badge/Correlation-OpenCTI-96583f?style=flat-square&amp;labelColor=252522">
-  <img alt="Local Ollama" src="https://img.shields.io/badge/Inference-Ollama-9b6b36?style=flat-square&amp;labelColor=252522">
-  <img alt="STIX and TAXII 2.1" src="https://img.shields.io/badge/STIX_%2F_TAXII-2.1-aa6236?style=flat-square&amp;labelColor=252522">
-  <img alt="GitHub Pages" src="https://img.shields.io/badge/Publication-GitHub_Pages-805746?style=flat-square&amp;labelColor=252522">
-</p>
+
 
 <p align="center">Public threat signals become private, source-linked intelligence and local LLM briefings.<br>A separate validation boundary publishes weekly intelligence to GitHub Pages.</p>
 
@@ -25,7 +19,7 @@
 
 ## Overview
 
-EMBER collects intelligence daily and publishes one evidence-grounded weekly executive briefing. CISA, CIRCL and MITRE ATT&CK® support the private MISP/OpenCTI lab; official SANS ISC, Cisco Talos and Google Threat Intelligence RSS feeds broaden the public editorial coverage. Weekly briefs combine source facts with bounded executive synthesis; independently reviewed prose takes precedence when available. The existing CPU-only Ollama model remains available for private drafts; novel prose requires independent review. Daily refreshes keep searchable intelligence and statistics current while the latest accepted weekly briefing stays visible.
+This project collects intelligence daily and publishes one evidence-grounded weekly executive briefing. CISA, CIRCL and MITRE ATT&CK® support the private MISP/OpenCTI lab; official SANS ISC, Cisco Talos and Google Threat Intelligence RSS feeds broaden the public editorial coverage. Weekly briefs require a substantive, source-reviewed summary or supported bounded synthesis. Title-only notices cannot become finished briefs. The existing CPU-only Ollama model remains available for private drafts; novel prose requires independent review. Daily refreshes keep searchable intelligence and statistics current while the latest accepted weekly briefing stays visible.
 
 The project explores the engineering needed to make that workflow dependable: interoperable STIX/TAXII ingestion, source-aware correlation, independent read-back, bounded local inference and a deliberate public/private boundary. The static site stays available when the lab is offline; fresh intelligence resumes when collection returns.
 
@@ -43,7 +37,7 @@ Python normalizes CISA KEV additions and a bounded CIRCL sample, writes source-a
 
 ### Analysis and reporting
 
-Completed seven-day UTC windows drive the weekly edition. Exact report references, CVEs and identified Microsoft releases group related coverage without merging unrelated campaigns. The default weekly workflow uses validated source evidence for factual reporting and supported executive takeaways, without model inference. Optional Ollama prose stays behind source-bound editorial review. Unverified drafts stay private, and publication retains the last accepted briefing. Evidence and previous weekly editions remain available. [Reporting and grounding](docs/briefing.md).
+Completed seven-day UTC windows drive the weekly edition. Exact report references, CVEs and identified Microsoft releases group related coverage without merging unrelated campaigns. The weekly workflow uses validated evidence and source-reviewed prose. Ollama can prepare private drafts; an optional OpenAI writer is available but disabled until explicitly configured. Generated text cannot approve itself. Unverified drafts stay private, and publication retains the last accepted briefing. Evidence and previous weekly editions remain available. [Reporting and grounding](docs/briefing.md).
 
 ### Publication
 
@@ -51,9 +45,9 @@ The exporter independently checks original sources and produces a validated publ
 
 ## Results
 
-[Take a look at EMBER ↗](https://brandonchaney.dev/STIX-TAXII-Threat-Intel-Automated-Summary/)
+[Read the threat intelligence brief ↗](https://brandonchaney.dev/STIX-TAXII-Threat-Intel-Automated-Summary/)
 
-![EMBER weekly intelligence briefing, source-linked evidence, additional reports and trends](docs/images/dashboard-desktop.png)
+![Weekly intelligence briefing, source-linked evidence, additional reports and trends](docs/images/dashboard-desktop.png)
 
 ## Documentation
 

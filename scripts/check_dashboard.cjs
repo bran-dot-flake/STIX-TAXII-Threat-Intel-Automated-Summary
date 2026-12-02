@@ -25,17 +25,17 @@ const output = process.argv[3];
     assert.equal(await page.locator('[data-news-filter],.news-filters').count(),0);
     if(selected){
       const edition=selected;
-      assert.equal(await page.locator('.radar article').count(),edition.version===3?edition.topics.length:Math.min(3,Math.max(0,edition.topics.length-1)));
+      assert.equal(await page.locator('.radar article').count(),Math.min(3,Math.max(0,edition.topics.length-1)));
       assert.deepEqual(await page.locator('.editorial-lead .brief-overview').allTextContents(),edition.plan.overview.map(p=>p.map(c=>c.text).join(' ')));
       assert.equal(await page.locator('.edition-date').innerText(),analytics.weeklyPeriod(edition.window_start,edition.window_end));
       assert.equal(await page.locator('#brief .collection-status,#brief .lead-development,#brief .lead-source').count(),0);
       assert(!(await page.locator('#brief').innerText()).includes('Sources checked'));
       for(const words of await page.locator('.radar article p').allTextContents())assert(words.split(/\s+/).length<=38);
-      if(edition.version===3)assert.deepEqual(await page.locator('.radar article p').allTextContents(),edition.topics.map(t=>edition.plan.topics.find(r=>r.topic_id===t.id).summary.text));
+      if(edition.version===3)assert.deepEqual(await page.locator('.radar article p').allTextContents(),edition.topics.slice(1,4).map(t=>edition.plan.topics.find(r=>r.topic_id===t.id).summary.text));
       await page.evaluate(()=>document.fonts.ready);
-      assert((await page.locator('.editorial-lead h1').evaluate(n=>getComputedStyle(n).fontFamily)).includes('EMBER Newsreader'));
-      const art=snapshot.illustrations?.find(a=>a.edition_id===edition.id);
-      if(art){const picture=page.locator('.editorial-lead img');assert.equal(await picture.getAttribute('alt'),art.alt);await picture.evaluate(n=>n.decode());assert(await picture.evaluate(n=>n.complete&&n.naturalWidth>0));const ratio=await picture.evaluate(n=>n.getBoundingClientRect().width/n.closest('.lead-body').getBoundingClientRect().width);assert(ratio>=.25&&ratio<=.35);}
+      assert((await page.locator('.editorial-lead h1').evaluate(n=>getComputedStyle(n).fontFamily)).includes('Brief Newsreader'));
+      assert.equal(await page.locator('header img,.weekly-illustration').count(),0);
+      assert.equal(await page.locator('.brand').innerText(),'Threat Intelligence');
 
       const supporting=page.locator('#brief > .supporting-evidence');
       const groups=analytics.evidenceGroups(analytics.editionEvidence(edition),edition.topics);

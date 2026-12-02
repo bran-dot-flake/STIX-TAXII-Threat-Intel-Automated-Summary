@@ -120,3 +120,5 @@ The related GoldFinder object has `modified=2025-04-16T20:38:31.830Z`, and Inter
 ### Version-4 factual weekly digests
 
 Version 4 retains version-3 fields with `mode: deterministic-factual` and `approval_id: null`. Its plan and all metadata are recomputed by `factual.py`; this is a separate deterministic rendering format, not an approval bypass for model prose. Legacy prose validators and review receipts remain unchanged. The daily staged job publishes with `--publish --data-only` first, then composes, then uses `--publish-prepared --only-new-weekly` to avoid a second publication when the weekly edition is unchanged. Daily data never becomes a weekly archive entry.
+
+Title-only version-4 notices remain valid historical input, but automatic selection no longer produces them for new weekly publication. Unrecognized evidence enters private drafting and source review instead. `--apply-reviewed-revisions` is an explicit prepared-publication operation for evidence-identical editorial corrections; it preserves original chronology. Hosted drafting never bypasses publication validation.

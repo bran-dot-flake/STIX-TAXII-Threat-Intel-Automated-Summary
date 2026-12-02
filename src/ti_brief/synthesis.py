@@ -95,7 +95,7 @@ def edition(package, published_at=None, revised_at=None):
 
 def automatic(package):
     # Existing independently reviewed prose takes precedence over mechanical prose.
-    return executive.fallback(package) or edition(package) or factual.edition(package)
+    return executive.fallback(package) or edition(package)
 
 
 def validate_edition(value):

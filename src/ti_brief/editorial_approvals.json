@@ -638,6 +638,378 @@
           ]
         }
       ]
+    },
+    {
+      "evidence_digest": "08617e40f5cc90289ba78c7e07d41d302a58b0110c72573e57161d209580cf03",
+      "plan": {
+        "headline": "A PHP Obfuscator Turns a Developer Shortcut Into a Trust Risk",
+        "overview": [
+          [
+            {
+              "text": "An online PHP obfuscator can become part of the threat rather than a neutral development utility.",
+              "evidence_ids": [
+                "3f9daa7d306ec37d7f862505"
+              ]
+            },
+            {
+              "text": "SANS ISC flagged obfuscator[.]tools after a reader identified behavior beyond simple code obfuscation; the report describes the service as backdoored.",
+              "evidence_ids": [
+                "3f9daa7d306ec37d7f862505"
+              ]
+            }
+          ],
+          [
+            {
+              "text": "For teams handling PHP, the finding raises a separate question from whether a tool can obscure source code: whether the service itself can be trusted.",
+              "evidence_ids": [
+                "3f9daa7d306ec37d7f862505"
+              ]
+            },
+            {
+              "text": "A convenient transformation step should not be treated as evidence that the resulting code is safe.",
+              "evidence_ids": [
+                "3f9daa7d306ec37d7f862505"
+              ]
+            },
+            {
+              "text": "The available excerpt does not establish how widely this service was used or which organizations were affected.",
+              "evidence_ids": [
+                "3f9daa7d306ec37d7f862505"
+              ]
+            }
+          ]
+        ],
+        "topics": [
+          {
+            "topic_id": "fb2257a4e02bb14e10932714",
+            "headline": "An untrusted code-processing service",
+            "summary": {
+              "text": "The SANS report concerns a web-based PHP obfuscation service, placing the concern in tooling used to transform code.",
+              "evidence_ids": [
+                "3f9daa7d306ec37d7f862505"
+              ]
+            }
+          }
+        ]
+      },
+      "origin": "editorial",
+      "reviewer": "Codex-assisted source review",
+      "reviewed_at": "2026-12-02T18:11:29+00:00",
+      "claims": [
+        {
+          "claim_digest": "014888b2b44a17ce3b4eccf50f7b03baf3a9f6f53c32a2484d62eff377738ebb",
+          "kind": "interpretation",
+          "rationale": "The backdoored-obfuscator title and the excerpt about a web-based tool doing more than obfuscation support a trust-boundary interpretation, without specifying an unseen mechanism.",
+          "spans": [
+            {
+              "id": "3f9daa7d306ec37d7f862505",
+              "field": "title",
+              "start": 0,
+              "end": 42,
+              "digest": "bc2481c7a67fff6f378190651533d55a179e5b721196da0efc54432400a863b4"
+            },
+            {
+              "id": "3f9daa7d306ec37d7f862505",
+              "field": "excerpt",
+              "start": 0,
+              "end": 309,
+              "digest": "cccedbff1dc4e951a27da5b72b3b3d609da4e26b5633dddfb6d05a14d11edfde"
+            }
+          ]
+        },
+        {
+          "claim_digest": "30c41815e5189413fb40e78b88cf7bba774ea988bd6ea0431d5639b990b20940",
+          "kind": "fact",
+          "rationale": "The title explicitly describes a backdoored PHP obfuscator and the frozen excerpt names the service and the reader finding. No later article additions are imported.",
+          "spans": [
+            {
+              "id": "3f9daa7d306ec37d7f862505",
+              "field": "title",
+              "start": 0,
+              "end": 42,
+              "digest": "bc2481c7a67fff6f378190651533d55a179e5b721196da0efc54432400a863b4"
+            },
+            {
+              "id": "3f9daa7d306ec37d7f862505",
+              "field": "excerpt",
+              "start": 0,
+              "end": 309,
+              "digest": "cccedbff1dc4e951a27da5b72b3b3d609da4e26b5633dddfb6d05a14d11edfde"
+            }
+          ]
+        },
+        {
+          "claim_digest": "294d93845fcee49cc17b95344d97c09927f1b566baea73dd569e78be20ab34bf",
+          "kind": "interpretation",
+          "rationale": "The excerpt identifies an easy-to-use web-based code transformation service; its backdoored title warrants distinguishing functional utility from trustworthiness.",
+          "spans": [
+            {
+              "id": "3f9daa7d306ec37d7f862505",
+              "field": "title",
+              "start": 0,
+              "end": 42,
+              "digest": "bc2481c7a67fff6f378190651533d55a179e5b721196da0efc54432400a863b4"
+            },
+            {
+              "id": "3f9daa7d306ec37d7f862505",
+              "field": "excerpt",
+              "start": 0,
+              "end": 309,
+              "digest": "cccedbff1dc4e951a27da5b72b3b3d609da4e26b5633dddfb6d05a14d11edfde"
+            }
+          ]
+        },
+        {
+          "claim_digest": "6139d61c0f8d096b08df2ed447ccc8254a859f192deb0902f11310aad47eba56",
+          "kind": "interpretation",
+          "rationale": "This is a bounded editorial implication of a backdoored obfuscator, not a claim of specific victim compromise or a technical remediation procedure.",
+          "spans": [
+            {
+              "id": "3f9daa7d306ec37d7f862505",
+              "field": "title",
+              "start": 0,
+              "end": 42,
+              "digest": "bc2481c7a67fff6f378190651533d55a179e5b721196da0efc54432400a863b4"
+            },
+            {
+              "id": "3f9daa7d306ec37d7f862505",
+              "field": "excerpt",
+              "start": 0,
+              "end": 309,
+              "digest": "cccedbff1dc4e951a27da5b72b3b3d609da4e26b5633dddfb6d05a14d11edfde"
+            }
+          ]
+        },
+        {
+          "claim_digest": "92b3b4f3d02f892f580130594f9c74e4a45da10a82193e4f8313d0399dcb5990",
+          "kind": "interpretation",
+          "rationale": "The frozen excerpt contains no adoption, victim or impact totals; the qualification prevents those missing details being inferred.",
+          "spans": [
+            {
+              "id": "3f9daa7d306ec37d7f862505",
+              "field": "title",
+              "start": 0,
+              "end": 42,
+              "digest": "bc2481c7a67fff6f378190651533d55a179e5b721196da0efc54432400a863b4"
+            },
+            {
+              "id": "3f9daa7d306ec37d7f862505",
+              "field": "excerpt",
+              "start": 0,
+              "end": 309,
+              "digest": "cccedbff1dc4e951a27da5b72b3b3d609da4e26b5633dddfb6d05a14d11edfde"
+            }
+          ]
+        },
+        {
+          "claim_digest": "a7222281e6abfc94706c107482acca0759b341494a7b0b8e433de9d22202d97e",
+          "kind": "interpretation",
+          "rationale": "This supporting sentence stays within the named tool or endpoint in the frozen evidence and adds neither incident success nor victim counts.",
+          "spans": [
+            {
+              "id": "3f9daa7d306ec37d7f862505",
+              "field": "title",
+              "start": 0,
+              "end": 42,
+              "digest": "bc2481c7a67fff6f378190651533d55a179e5b721196da0efc54432400a863b4"
+            },
+            {
+              "id": "3f9daa7d306ec37d7f862505",
+              "field": "excerpt",
+              "start": 0,
+              "end": 309,
+              "digest": "cccedbff1dc4e951a27da5b72b3b3d609da4e26b5633dddfb6d05a14d11edfde"
+            }
+          ]
+        }
+      ],
+      "id": "398e9e1178bb2071e254cdc6"
+    },
+    {
+      "evidence_digest": "120ca24893321e8e9dffb1544778da4a1578651d55415f0d9b8d20a2f159768f",
+      "plan": {
+        "headline": "Honeypot Scans Probe an Unauthenticated Code Execution Chain",
+        "overview": [
+          [
+            {
+              "text": "SANS ISC observed requests to /mcp-rest/test/tools/list in its honeypots and assessed them as apparent attempts to exploit flaws involving LiteLLM and Starlette.",
+              "evidence_ids": [
+                "1742a693aba8e2002103c362"
+              ]
+            },
+            {
+              "text": "Its report points to Horizon3.ai research describing how the vulnerabilities can be chained to achieve remote code execution without authentication.",
+              "evidence_ids": [
+                "1742a693aba8e2002103c362"
+              ]
+            }
+          ],
+          [
+            {
+              "text": "The practical signal is that a documented vulnerability chain is attracting observable probing.",
+              "evidence_ids": [
+                "1742a693aba8e2002103c362"
+              ]
+            },
+            {
+              "text": "For teams using the affected components, that makes exposure assessment more useful than treating the research as a purely theoretical issue.",
+              "evidence_ids": [
+                "1742a693aba8e2002103c362"
+              ]
+            },
+            {
+              "text": "Honeypot requests alone do not establish successful execution or compromise in a production environment.",
+              "evidence_ids": [
+                "1742a693aba8e2002103c362"
+              ]
+            }
+          ]
+        ],
+        "topics": [
+          {
+            "topic_id": "42de52296d209832a40ee7d7",
+            "headline": "The endpoint behind the signal",
+            "summary": {
+              "text": "The observed requests targeted /mcp-rest/test/tools/list, tying the honeypot signal to a specific endpoint rather than a general measure of attack volume.",
+              "evidence_ids": [
+                "1742a693aba8e2002103c362"
+              ]
+            }
+          }
+        ]
+      },
+      "origin": "editorial",
+      "reviewer": "Codex-assisted source review",
+      "reviewed_at": "2026-12-02T18:11:29+00:00",
+      "claims": [
+        {
+          "claim_digest": "ae20ba902322d223b537e16fdba476aa2a784c65824de3aba99b912b4dab824c",
+          "kind": "fact",
+          "rationale": "The frozen title identifies LiteLLM and Starlette; the excerpt records the exact endpoint and explicitly qualifies the requests as apparent exploitation attempts.",
+          "spans": [
+            {
+              "id": "1742a693aba8e2002103c362",
+              "field": "title",
+              "start": 0,
+              "end": 77,
+              "digest": "01be3d2a156a07e30e9000b29bbdf6b76684ceba3e7e5578897730d8129ecc40"
+            },
+            {
+              "id": "1742a693aba8e2002103c362",
+              "field": "excerpt",
+              "start": 0,
+              "end": 325,
+              "digest": "89697e39c73617c160575a571dc8924bbdb140cb4836233ab7f134ca844aa8fb"
+            }
+          ]
+        },
+        {
+          "claim_digest": "58d0f5619f96e55028f6ce0f11eeeeb499f4505a8cfcc0173817e58e3ac2609d",
+          "kind": "fact",
+          "rationale": "The excerpt directly attributes the unauthenticated remote code execution chain to Horizon3.ai research. The paraphrase preserves that attribution.",
+          "spans": [
+            {
+              "id": "1742a693aba8e2002103c362",
+              "field": "title",
+              "start": 0,
+              "end": 77,
+              "digest": "01be3d2a156a07e30e9000b29bbdf6b76684ceba3e7e5578897730d8129ecc40"
+            },
+            {
+              "id": "1742a693aba8e2002103c362",
+              "field": "excerpt",
+              "start": 0,
+              "end": 325,
+              "digest": "89697e39c73617c160575a571dc8924bbdb140cb4836233ab7f134ca844aa8fb"
+            }
+          ]
+        },
+        {
+          "claim_digest": "9f45ba5d965a8adb7894b195d94722dfd89a0bf98f7a1a5e4678171be90ca557",
+          "kind": "interpretation",
+          "rationale": "The same frozen excerpt contains both the vulnerability-chain research reference and observed honeypot requests. This interpretation stays within that observation set.",
+          "spans": [
+            {
+              "id": "1742a693aba8e2002103c362",
+              "field": "title",
+              "start": 0,
+              "end": 77,
+              "digest": "01be3d2a156a07e30e9000b29bbdf6b76684ceba3e7e5578897730d8129ecc40"
+            },
+            {
+              "id": "1742a693aba8e2002103c362",
+              "field": "excerpt",
+              "start": 0,
+              "end": 325,
+              "digest": "89697e39c73617c160575a571dc8924bbdb140cb4836233ab7f134ca844aa8fb"
+            }
+          ]
+        },
+        {
+          "claim_digest": "e7ba2cc20544524294c093110c3f5c77879779ff9e3035c27515193ef9c14464",
+          "kind": "interpretation",
+          "rationale": "Observed apparent attempts support a bounded assessment priority for users of the named components, without asserting active compromise or prescribing a patch version.",
+          "spans": [
+            {
+              "id": "1742a693aba8e2002103c362",
+              "field": "title",
+              "start": 0,
+              "end": 77,
+              "digest": "01be3d2a156a07e30e9000b29bbdf6b76684ceba3e7e5578897730d8129ecc40"
+            },
+            {
+              "id": "1742a693aba8e2002103c362",
+              "field": "excerpt",
+              "start": 0,
+              "end": 325,
+              "digest": "89697e39c73617c160575a571dc8924bbdb140cb4836233ab7f134ca844aa8fb"
+            }
+          ]
+        },
+        {
+          "claim_digest": "0f49f647cd7b929a0d4b447b43c5d89ec6d841e5374afa29b405d51d0a61c4e5",
+          "kind": "interpretation",
+          "rationale": "The source states attempts and honeypot observations only; it gives no evidence of successful production compromise. This sentence preserves that distinction.",
+          "spans": [
+            {
+              "id": "1742a693aba8e2002103c362",
+              "field": "title",
+              "start": 0,
+              "end": 77,
+              "digest": "01be3d2a156a07e30e9000b29bbdf6b76684ceba3e7e5578897730d8129ecc40"
+            },
+            {
+              "id": "1742a693aba8e2002103c362",
+              "field": "excerpt",
+              "start": 0,
+              "end": 325,
+              "digest": "89697e39c73617c160575a571dc8924bbdb140cb4836233ab7f134ca844aa8fb"
+            }
+          ]
+        },
+        {
+          "claim_digest": "e26b14db193eb2aaf78e440377c95e908f26b3601207261617ff4d66f3013b24",
+          "kind": "interpretation",
+          "rationale": "This supporting sentence stays within the named tool or endpoint in the frozen evidence and adds neither incident success nor victim counts.",
+          "spans": [
+            {
+              "id": "1742a693aba8e2002103c362",
+              "field": "title",
+              "start": 0,
+              "end": 77,
+              "digest": "01be3d2a156a07e30e9000b29bbdf6b76684ceba3e7e5578897730d8129ecc40"
+            },
+            {
+              "id": "1742a693aba8e2002103c362",
+              "field": "excerpt",
+              "start": 0,
+              "end": 325,
+              "digest": "89697e39c73617c160575a571dc8924bbdb140cb4836233ab7f134ca844aa8fb"
+            }
+          ]
+        }
+      ],
+      "id": "974507c62f4d073bc6b6385c"
     }
   ]
 }
