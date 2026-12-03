@@ -26,7 +26,7 @@ const output = process.argv[3];
     assert.equal(await page.locator('[data-news-filter],.news-filters').count(),0);
     assert.equal(await page.locator('h1 .keyword,h2 .keyword,h3 .keyword,h4 .keyword').count(),0);
     for(const selector of ['#context > summary','#vulnerabilities > summary','#archive > summary','.metric strong']){
-      assert((await page.locator(selector).first().evaluate(n=>getComputedStyle(n).fontFamily)).includes('Brief Newsreader'));
+      assert((await page.locator(selector).first().evaluate(n=>getComputedStyle(n).fontFamily)).includes('Arial'));
     }
     const glossary=page.locator('.brief-overview [data-glossary]').first();
     if(await glossary.count()){
@@ -46,11 +46,11 @@ const output = process.argv[3];
       for(const words of await page.locator('.radar article p').allTextContents())assert(words.split(/\s+/).length<=38);
       if(edition.version===3)assert.deepEqual(await page.locator('.radar article p').allTextContents(),edition.topics.slice(1,4).map(t=>edition.plan.topics.find(r=>r.topic_id===t.id).summary.text));
       await page.evaluate(()=>document.fonts.ready);
-      assert((await page.locator('.editorial-lead h1').evaluate(n=>getComputedStyle(n).fontFamily)).includes('Brief Newsreader'));
+      assert((await page.locator('.editorial-lead h1').evaluate(n=>getComputedStyle(n).fontFamily)).includes('Arial'));
       assert.equal(await page.locator('header img').count(),0);
       const art=snapshot.illustrations?.find(a=>a.edition_id===edition.id);
       assert.equal(await page.locator('.editorial-lead img').count(),art?1:0);
-      if(art){const picture=page.locator('.editorial-lead img');await picture.evaluate(n=>n.decode());assert.equal(await picture.getAttribute('alt'),art.alt);assert(await picture.evaluate(n=>n.complete&&n.naturalWidth>0));const svg=await(await page.request.get(base+'/assets/illustrations/'+art.kind+'.svg')).text();assert(!svg.includes('crispEdges'));assert(svg.includes('#b3232e'));assert.equal(await picture.evaluate(n=>getComputedStyle(n).imageRendering),'auto');}
+      if(art){const picture=page.locator('.editorial-lead img');await picture.evaluate(n=>n.decode());assert.equal(await picture.getAttribute('alt'),art.alt);assert(await picture.evaluate(n=>n.complete&&n.naturalWidth>0));const svg=await(await page.request.get(base+'/assets/illustrations/'+art.kind+'.svg')).text();assert(!svg.includes('crispEdges'));assert(svg.includes('#66e5cb'));assert.equal(await picture.evaluate(n=>getComputedStyle(n).imageRendering),'auto');}
       assert.equal(await page.locator('.brand').innerText(),'Threat Intelligence');
 
       assert.equal(await page.locator('.weekly-illustration figcaption').count(),0);
