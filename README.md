@@ -49,11 +49,11 @@ The exporter independently checks original sources and produces a validated publ
 
 | Tool | What it exposes |
 | --- | --- |
-| [IOC Explorer](https://cti.brandonchaney.dev/explorer.html) | Public IPs, domains, URLs, hashes and CVEs; type/source filters, collection history and shareable source records |
-| [Source health](https://cti.brandonchaney.dev/sources.html) | Last attempts and successes, freshness, retained data and a separate MITRE catalog state |
-| [About / Methodology](https://cti.brandonchaney.dev/about.html) | The architecture, public/private boundary, source chronology and editorial gates |
+| [IOC Explorer](https://cti.brandonchaney.dev/#explorer) | Public indicators with type/source filters, collection dates and shareable record popups |
+| [STIX relationships](https://cti.brandonchaney.dev/#graph) | Interactive neighborhoods from documented MITRE ATT&CK relationships; no inferred IOC attribution |
+| [Methodology](https://cti.brandonchaney.dev/#methodology) | A short explanation of collection, review and the public/private boundary |
 
-The frontend uses one shared token-based stylesheet, sticky active navigation, a `/` search shortcut, titled weekly archive cards and PARALLAX brand assets. [Focused launch status and next steps](docs/launch.md).
+One compact dashboard keeps the weekly brief, daily reporting, indicators, catalog graph and archive together. It uses one stylesheet, sticky navigation, `/` search and source-linked dialogs. [Scope and validation](docs/launch.md).
 
 ## Results
 

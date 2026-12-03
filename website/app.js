@@ -1,5 +1,6 @@
+import {mountExplorer,mountGraph} from './dashboard-tools.js';
 import {mountChrome,observeSections} from './site.js';
-import {collectionHealth,editionNumber,dateTime,recordHref,entityHref,editionHref} from './observatory.js';
+import {editionNumber,recordHref,entityHref,editionHref,lookupRecord} from './observatory.js';
 import {definition} from './glossary.js';
 import {highlight,readableText} from './presentation.js';
 import {readerHeadline} from './headlines.js';
@@ -53,11 +54,6 @@ function editorialTopics(edition) {
   const rows=editionRows(edition);
   return edition.topics.map(topic=>({...topic,records:rows.filter(r=>topic.evidence_ids.includes(r.id)),summary:edition.plan.topics.find(t=>t.topic_id===topic.id)?.summary.text||''}));
 }
-function illustration(edition) {
-  const art=(data.illustrations||[]).find(a=>a.edition_id===edition.id);
-  if(!art||!/^([a-f0-9]{24})$/.test(art.edition_id)||!/^([a-f0-9]{64})$/.test(art.digest)||!['code-integrity','llm','ransomware','phishing','exploitation','botnet'].includes(art.kind))return '';
-  return `<figure class="weekly-illustration"><img src="./assets/illustrations/${art.kind}.svg" width="640" height="400" alt="${e(art.alt)}"></figure>`;
-}
 
 function editionMarkup(edition) {
   const topics=editorialTopics(edition);
@@ -96,12 +92,11 @@ function supportingEvidence(source) {
 const archives = () => visibleHistory(data);
 const editionLabel = edition => edition.publication_kind==='weekly'?'Weekly edition':edition.publication_kind==='update'?'Interim update':'Published edition';
 function opening(edition) {
-  if(!edition)return `<div class="section-head"><h1>Weekly Topic</h1></div>${empty('No accepted weekly topic is available yet.')}`;
-  const topics=editorialTopics(edition);
-  const radar=topics.slice(1,4);
+  if(!edition)return `<div class="section-head"><h1>Weekly Brief</h1></div>${empty('No accepted weekly brief is available yet.')}`;
+  const topics=editorialTopics(edition),rows=editionRows(edition);
+  const actions=[...new Set(rows.map(r=>r.action).filter(a=>a&&a!=='Review indicator against local telemetry before taking action.'))];
   const pending=data.collection?.weekly_window_end&&Date.parse(data.collection.weekly_window_end)>Date.parse(edition.window_end);
-  const sentence=text=>{if(edition.version===3)return text.split(/\s+/).length<=38?text:'';const first=text.match(/^.*?[.!?](?:[”"'])?(?=\s|$)/)?.[0]||text;return first.split(/\s+/).length<=38?first:'';};
-  return `<div class="section-head"><h2>Weekly Topic</h2><span class="edition-number">No. ${e(editionNumber(edition))}</span><time class="edition-date">${e(weeklyPeriod(edition.window_start,edition.window_end))}</time></div><div class="editorial-lead"><h1>${e(edition.headline||topics[0]?.headline||'Weekly intelligence topic')}</h1><div class="lead-body ${illustration(edition)?'illustrated':''}"><div class="lead-copy">${edition.plan.overview.map(p=>`<p class="brief-overview">${highlight(prose(p))}</p>`).join('')}</div>${illustration(edition)}</div></div>${supportingEvidence(edition)}${pending?'<p class="brief-status">The next weekly topic is not yet published. Daily intelligence continues below.</p>':''}${radar.length?`<section class="radar" aria-labelledby="radar-title"><h2 id="radar-title">On the radar</h2><div class="radar-items">${radar.map(topic=>`<article><h3>${e(topic.headline)}</h3>${sentence(topic.summary)?`<p>${e(sentence(topic.summary))}</p>`:''}<div class="topic-sources">${readerLinks(topic.records)}</div></article>`).join('')}</div></section>`:''}`;
+  return `<div class="section-head"><h1>Weekly Brief</h1><time class="edition-date">${e(weeklyPeriod(edition.window_start,edition.window_end))}</time></div><div class="brief-grid"><section class="brief-developments"><h2>What’s new</h2>${topics.map((topic,index)=>`<article><h3>${e(topic.headline)}</h3><p class="brief-overview">${highlight(index===0?prose(edition.plan.overview[0]):topic.summary||description(topic.records[0]||{}))}</p><div class="topic-sources">${readerLinks(topic.records)}</div></article>`).join('')}</section><section class="brief-impact"><h2>What it affects</h2>${edition.plan.overview.slice(1).map(p=>`<p class="brief-overview">${highlight(prose(p))}</p>`).join('')||empty('No additional impact assessment is supported by this edition.')}<h2 class="check-heading">What to check</h2>${actions.length?actions.slice(0,2).map(action=>`<p>${e(action)}</p>`).join(''):'<p>Check whether the reported products or services are used in your environment, then review the linked source before taking action.</p>'}</section></div>${supportingEvidence(edition)}${pending?'<p class="brief-status">Next weekly brief pending. Daily intelligence continues below.</p>':''}`;
 }
 
 function archiveCards(history){return `<div class="archive-grid">${history.map(row=>`<a class="archive-card" data-archive="${e(row.id)}" href="${editionHref(row.id)}" ${row.id===selectedArchiveId?'aria-current="true"':''}><span>No. ${e(editionNumber(row))} · ${e(weeklyPeriod(row.window_start,row.window_end))}</span><strong>${e(row.headline||row.topics[0]?.headline||'Weekly topic')}</strong></a>`).join('')}</div>`;}
@@ -115,17 +110,17 @@ function render() {
   const {primary:edition}=publicationView(data);
   const history=archives();
   const requested=new URLSearchParams(location.search).get('edition');selectedArchiveId=history.find(r=>r.id===requested)?.id||history[0]?.id||'';
-  const health=collectionHealth(data);
   const m=metrics(data,new Date().toISOString());
   const week=dailyKev(data.records,7,new Date().toISOString()).reduce((sum,row)=>sum+row.count,0);
-  main.innerHTML=`${warnings()}<div class="health-strip" id="collection-status"><a href="./sources.html"><span class="status-badge ${health.allHealthy?'healthy':'stale'}">${data.synthetic?'Sample collection':health.allHealthy?'Public feeds healthy':'Feed collection needs attention'}</span></a><span>${health.healthy}/${health.total} fresh feeds · <strong>Last successful source collection</strong> <time>${e(dateTime(health.latest))}</time></span></div><section id="search-results" class="search-results" hidden></section>
+  main.innerHTML=`${warnings()}<section id="search-results" class="search-results" hidden></section>
     <section class="brief" id="brief" data-edition="${e(edition?.id||'')}">${opening(edition)}</section>
     <section class="metrics" aria-label="Collection statistics">${[[week,'KEV additions · 7d'],[m.iocs,'Unique public IOCs'],[m.advisories,'Source reports'],[history.length,'Archived briefs']].map(([count,label])=>`<div class="metric"><strong>${num(count)}</strong><span>${label}</span></div>`).join('')}</section>
-    <div class="tool-links" aria-label="Intelligence tools"><a class="tool-link" href="./explorer.html"><strong>IOC Explorer →</strong><span>Search indicators and their original sources</span></a><a class="tool-link" href="#vulnerabilities"><strong>Known exploited vulnerabilities →</strong><span>Explore public CISA KEV observations</span></a><a class="tool-link" href="#context"><strong>Techniques and context →</strong><span>Browse documented ATT&amp;CK catalog context</span></a></div>
     <section id="intelligence"><div class="section-head"><h2>Latest Intelligence</h2></div><div id="news-content"></div><aside id="kev-focus" class="kev-focus" aria-labelledby="kev-focus-title"></aside></section>
+    <section id="explorer" class="dashboard-section"></section>
+    <section id="graph" class="dashboard-section"></section>
     <section id="trends"><div class="section-head"><h2>Trends</h2><div class="segmented" aria-label="Chart period"><button data-period="7" aria-pressed="${period===7}">7D</button><button data-period="30" aria-pressed="${period===30}">30D</button></div></div>
       <div class="trend-grid"><div><div class="chart-head"><h3>KEV catalog additions</h3><span id="chart-total"></span></div><div id="trend"></div></div>
-      <details class="collection-composition"><summary>Dataset composition · unique values by type</summary><div id="types" class="type-list"></div></details></div></section>
+      <details class="collection-composition"><summary>Data composition by type</summary><div id="types" class="type-list"></div></details></div></section>
       <details id="context" class="context"><summary>MITRE ATT&CK® context <small>${catalogEntries(data.stix.objects).length} catalog objects · ${data.stix.relationships.length} source relationships</small></summary>
         <p class="catalog-note mitre-credit">© 2026 The MITRE Corporation. This work is reproduced and distributed with the permission of The MITRE Corporation. <a href="./assets/licenses/MITRE-ATTACK.txt">License</a>.</p><div class="filter-row"><label class="sr-only" for="catalog-search">Search catalog context</label><input id="catalog-search" type="search" placeholder="Technique, software, or group…"><label class="sr-only" for="catalog-type">Catalog type</label><select id="catalog-type"><option value="all">All types</option><option value="attack-pattern">Techniques</option><option value="intrusion-set">Groups</option><option value="malware">Malware</option><option value="tool">Tools</option></select></div><div id="catalog-results"></div></details>
 
@@ -136,7 +131,7 @@ function render() {
     if(row.source==='sans-isc'&&(!sans.has(row.source_url)||(!sans.get(row.source_url).author&&row.author)))sans.set(row.source_url,row);
   }
   document.querySelector('#sans-credits').innerHTML=[...sans.values()].map(row=>`<li>${row.author?e(row.author)+' · ':''}${link(row.source_url,row.title)}</li>`).join('')||'<li>No SANS diary material in this dataset.</li>';
-  trend();typeChart();news();cveRows();catalog();kevFocus();observeSections();
+  trend();typeChart();news();cveRows();catalog();kevFocus();mountExplorer(data);mountGraph(data);observeSections();
 }
 
 function kevFocus() {
@@ -154,7 +149,7 @@ function trend() {
   const total=rows.reduce((sum,row)=>sum+row.count,0);
   const nonzero=rows.filter(row=>row.count);
   const description=`${period} UTC calendar days; ${total} KEV catalog additions. Counts describe catalog additions, not attack frequency. The line is a trailing seven-day mean, including zero-addition days and the current, incomplete UTC day. `+`Seven-day averages: ${averages.map(r=>r.date+': '+r.average.toFixed(2)).join('; ')}. `+(nonzero.length?nonzero.map(row=>`${row.date}: ${row.count}`).join('; ')+'. Other days: zero.':'All days: zero.');
-  document.querySelector('#trend').innerHTML=`<p class="sr-only" id="trend-description">${e(description)}</p><div class="bar-chart" role="group" aria-label="Daily KEV catalog additions" aria-describedby="trend-description">${rows.map(r=>`<div class="bar-slot"><button class="bar" data-height="${r.count/max*100}" data-kev-date="${r.date}" aria-controls="kev-popover" aria-expanded="false" aria-label="${r.date}: ${r.count} catalog additions"><span class="bar-tip">${e(date(r.date))}: ${r.count}</span></button></div>`).join('')}<svg class="kev-average" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><polyline class="kev-average-line" points="${points}" vector-effect="non-scaling-stroke"/></svg></div><div class="chart-axis"><span>${e(date(rows[0].date))}</span><span>${e(date(rows.at(-1).date))}</span></div><div class="chart-legend"><span class="legend-daily">Daily additions</span><span class="legend-average">7-day average</span><small>${averages.at(-1).average.toFixed(1)} / day now</small></div><section id="kev-popover" class="chart-popover" role="dialog" aria-modal="false" aria-labelledby="kev-popover-title" hidden></section>`;
+  document.querySelector('#trend').innerHTML=`<p class="sr-only" id="trend-description">${e(description)}</p><div class="bar-chart" role="group" aria-label="Daily KEV catalog additions" aria-describedby="trend-description">${rows.map(r=>`<div class="bar-slot"><button class="bar" data-height="${r.count/max*100}" data-kev-date="${r.date}" aria-controls="kev-popover" aria-expanded="false" aria-label="${r.date}: ${r.count} catalog additions"><span class="bar-tip">${e(date(r.date))}: ${r.count}</span></button></div>`).join('')}<svg class="kev-average" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><polyline class="kev-average-line" points="${points}" vector-effect="non-scaling-stroke"/></svg></div><div class="chart-axis"><span>${e(date(rows[0].date))}</span><span>${e(date(rows.at(-1).date))}</span></div><div class="chart-legend"><span class="legend-daily">Daily additions</span><span class="legend-average">7-day average</span></div><section id="kev-popover" class="chart-popover" role="dialog" aria-modal="false" aria-labelledby="kev-popover-title" hidden></section>`;
   document.querySelectorAll('[data-height]').forEach(el=>el.style.height=`${el.dataset.height}%`);
 }
 
@@ -201,7 +196,7 @@ function news() {
   const stories=additionalStories(data.news,data.exported_at||new Date().toISOString(),featuredPublication(data));
   const markup=stories.map((row,index)=>{
     const excerpt=readableText(usefulExcerpt(row));
-    return `<article data-story-id="${e(row.id)}" class="story ${index===0?'story-featured':index>=3?'story-brief':'story-secondary'}"><div class="source-line">${e(names[row.source]||row.publisher)} · ${e(date(row.published_at))}${row.author&&row.author!==row.publisher?` · ${e(row.author)}`:''}</div><h3 title="${e(row.title)}">${readerReference(row,shortHeadline(readerHeadline(row)))}</h3>${readerHeadline(row)!==row.title?`<details class="original-title"><summary>Original title</summary><p>${e(row.title)}</p></details>`:''}${excerpt?`<details class="story-excerpt"><summary title="Expand or collapse full source excerpt"><span class="story-preview">${e(excerpt)}</span><span class="excerpt-close">Collapse excerpt</span></summary><p>${highlight(excerpt)}</p></details>`:''}${row.related.length?`<details class="related-updates"><summary>${row.related.length} related source updates</summary><ul>${row.related.map(r=>`<li>${readerReference(r,date(r.published_at))} — ${e(r.title)}</li>`).join('')}</ul></details>`:''}<div class="story-meta"><span>${e(row.category)}</span>${readerReference(row,readerTarget(row).kind==='article'?'Read source':'View details')}</div></article>`;
+    return `<article data-story-id="${e(row.id)}" class="story ${index===0?'story-featured':index>=3?'story-brief':'story-secondary'}"><div class="source-line">${e(names[row.source]||row.publisher)} · ${e(date(row.published_at))}${row.author&&row.author!==row.publisher?` · ${e(row.author)}`:''}</div><h3 title="${e(row.title)}">${readerReference(row,shortHeadline(readerHeadline(row)))}</h3>${excerpt?`<details class="story-excerpt"><summary title="Expand or collapse full source excerpt"><span class="story-preview">${e(excerpt)}</span><span class="excerpt-close">Collapse excerpt</span></summary><p>${highlight(excerpt)}</p></details>`:''}${row.related.length?`<details class="related-updates"><summary>${row.related.length} related source updates</summary><ul>${row.related.map(r=>`<li>${readerReference(r,date(r.published_at))} — ${e(r.title)}</li>`).join('')}</ul></details>`:''}<div class="story-meta"><span>${e(row.category)}</span>${readerReference(row,readerTarget(row).kind==='article'?'Read source':'View details')}</div></article>`;
   });
   const expanded=newsLimit>6;
   document.querySelector('#news-content').innerHTML=stories.length?`<div class="news-grid">${markup.slice(0,6).join('')}</div>${stories.length>6?`<button class="more" data-more-news aria-expanded="${expanded}" aria-controls="more-intelligence">${expanded?'Less intelligence ↑':'More intelligence ↓'}</button><div id="more-intelligence" ${expanded?'':'hidden'}>${expanded?`<div class="news-grid news-extra">${markup.slice(6).join('')}</div>`:''}</div>`:''}`:empty('No additional source reports are available for this edition.');
@@ -259,6 +254,13 @@ function anchor() {
   const legacy={overview:'brief',briefings:'archive',sources:'brief'};
   const raw=location.hash.slice(1).split('?')[0];let id=legacy[raw]||raw;
   if(raw==='licenses'){openModal(sourcesDialog);return;}
+  if(raw==='methodology'){openModal(document.querySelector('#methodology-dialog'));return;}
+  if(raw==='record'||raw==='entity'){
+    const uid=new URLSearchParams(location.hash.split('?')[1]||'').get('id');
+    if(raw==='entity'&&data.stix.objects.some(r=>r.id===uid)){stixDetail(uid);return;}
+    const row=raw==='record'?lookupRecord(data,uid):null;if(row){evidence(uid,null,row);return;}
+    document.querySelector('#dialog-content').innerHTML='<h2 id="dialog-title">Record unavailable</h2><p>This record is not in the retained public dataset.</p>';openModal(dialog);return;
+  }
   if(raw==='archive'&&new URLSearchParams(location.search).get('edition')===publicationView(data).primary?.id)id='brief';
   if(raw==='search'){
     document.querySelector('#global-search').value=new URLSearchParams(location.hash.split('?')[1]||'').get('q')||'';search();return;
@@ -269,6 +271,8 @@ function anchor() {
 }
 
 function click(event) {
+  const permalink=event.target.closest('a[href^="./#record?"],a[href^="./#entity?"]');
+  if(permalink&&!event.ctrlKey&&!event.metaKey&&!event.shiftKey&&event.button===0){event.preventDefault();history.pushState(null,'',permalink.href);anchor();return;}
   const archive=event.target.closest('[data-archive]');if(archive&&!event.ctrlKey&&!event.metaKey&&!event.shiftKey&&event.button===0){event.preventDefault();selectArchive(archive.dataset.archive);return;}
   const button=event.target.closest('button');if(!button||!data)return;
   if(button.dataset.glossary){
@@ -296,6 +300,8 @@ function click(event) {
   if(button.hasAttribute('data-clear-search')){document.querySelector('#global-search').value='';search();document.querySelector('#global-search').focus();}
 }
 main.addEventListener('click',click);dialog.addEventListener('click',click);
+main.addEventListener('open-entity',event=>stixDetail(event.detail));
+
 main.addEventListener('input',event=>{
   if(event.target.id==='cve-search'){cveQuery=event.target.value;cvePage=0;cveRows();}
   if(event.target.id==='catalog-search'){catalogQuery=event.target.value;catalogLimit=12;catalog();}
@@ -309,6 +315,9 @@ document.querySelector('#detail-dialog .dialog-close').addEventListener('click',
 const sourcesDialog=document.querySelector('#sources-dialog');
 document.querySelector('#sources-open').addEventListener('click',()=>openModal(sourcesDialog));
 sourcesDialog.querySelector('.dialog-close').addEventListener('click',()=>sourcesDialog.close());
+const methodologyDialog=document.querySelector('#methodology-dialog');
+document.querySelector('#methodology-open').addEventListener('click',()=>openModal(methodologyDialog));
+methodologyDialog.querySelector('.dialog-close').addEventListener('click',()=>methodologyDialog.close());
 
 function openModal(modal) {
   if(modal.open)return;

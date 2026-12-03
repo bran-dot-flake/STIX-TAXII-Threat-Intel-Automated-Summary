@@ -5,8 +5,8 @@ export const kindLabels={'ip-dst':'IP address',domain:'Domain',url:'URL',md5:'MD
 export const escape=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export const stamp=value=>Number.isFinite(Date.parse(value))?Date.parse(value):null;
 export const dateTime=value=>stamp(value)===null?'Not available':new Date(value).toLocaleString('en-GB',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',timeZone:'UTC'})+' UTC';
-export const recordHref=row=>'./record.html?'+new URLSearchParams({id:typeof row==='string'?row:row.id});
-export const entityHref=id=>'./record.html?'+new URLSearchParams({entity:id});
+export const recordHref=row=>'./#record?'+new URLSearchParams({id:typeof row==='string'?row:row.id});
+export const entityHref=id=>'./#entity?'+new URLSearchParams({id});
 export const editionHref=id=>'./?'+new URLSearchParams({edition:id})+'#archive';
 
 export function publicLink(url,label){
@@ -19,6 +19,19 @@ export function evidenceRecords(snapshot){
   const seen=new Set();return rows.filter(r=>r?.id&&!seen.has(r.id)&&seen.add(r.id));
 }
 export function lookupRecord(snapshot,id){return evidenceRecords(snapshot).find(r=>r.id===id)||null;}
+
+// Public catalog edges only. Missing endpoints never become invented nodes.
+export function catalogGraph(stix,root='',offset=0){
+  const objects=new Map((stix?.objects||[]).map(o=>[o.id,o]));
+  const seen=new Set(),edges=(stix?.relationships||[]).filter(r=>r.id&&!seen.has(r.id)&&seen.add(r.id)&&r.source_ref!==r.target_ref&&objects.has(r.source_ref)&&objects.has(r.target_ref));
+  const degree=new Map();for(const edge of edges)for(const id of [edge.source_ref,edge.target_ref])degree.set(id,(degree.get(id)||0)+1);
+  const roots=[...degree.keys()].map(id=>objects.get(id)).sort((a,b)=>degree.get(b.id)-degree.get(a.id)||a.name.localeCompare(b.name));
+  const selected=roots.find(o=>o.id===root)||roots[0]||null;
+  const all=selected?edges.filter(r=>r.source_ref===selected.id||r.target_ref===selected.id):[];
+  const page=Math.max(0,Math.min(Math.floor(offset/8),Math.max(0,Math.ceil(all.length/8)-1)));
+  const shown=all.slice(page*8,page*8+8),ids=new Set(shown.flatMap(r=>[r.source_ref,r.target_ref]));
+  return {roots,root:selected,edges:shown,total:all.length,offset:page*8,nodes:[...ids].map(id=>objects.get(id)),edgeCount:edges.length};
+}
 const refang=value=>String(value??'').replaceAll('[.]','.').replace(/^hxxps?:/i,p=>p.toLowerCase()==='hxxps:'?'https:':'http:');
 export function indicatorGroups(snapshot,{query='',type='ioc',source='all'}={}){
   const kinds={ioc:['ip-dst','domain','url','md5','sha1','sha256'],ip:['ip-dst'],domain:['domain'],url:['url'],hash:['md5','sha1','sha256'],cve:['vulnerability']};

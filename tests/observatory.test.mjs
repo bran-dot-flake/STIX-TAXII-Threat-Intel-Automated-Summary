@@ -55,3 +55,17 @@ test('reader punctuation cleanup preserves words and ordinary Unicode',async()=>
   assert.equal(readableText('Researchers \u00e2\u20ac\u201c findings'),'Researchers – findings');
   assert.equal(readableText('PHP, café, naïve — source text'),'PHP, café, naïve — source text');
 });
+
+// Only source edges with real retained endpoints enter the graph.
+test('catalog graph preserves edge direction and bounds a neighborhood',async()=>{
+  const {catalogGraph}=await import('../website/observatory.js');
+  const objects=Array.from({length:12},(_,i)=>({id:'n'+i,name:'Node '+i,type:'tool'}));
+  const relationships=objects.slice(1).map((o,i)=>({id:'e'+i,source_ref:i%2?'n0':o.id,target_ref:i%2?o.id:'n0',relationship_type:'uses'}));
+  relationships.push({...relationships[0]},{id:'missing',source_ref:'n0',target_ref:'absent'},{id:'self',source_ref:'n0',target_ref:'n0'});
+  const stix={objects,relationships},first=catalogGraph(stix);
+  assert.equal(first.root.id,'n0');assert.equal(first.total,11);assert.equal(first.edgeCount,11);assert.equal(first.edges.length,8);assert.equal(first.nodes.length,9);
+  assert.deepEqual(first.edges[0],relationships[0]);
+  const second=catalogGraph(stix,'n0',8);assert.equal(second.edges.length,3);assert.equal(second.offset,8);assert(!second.edges.some(e=>first.edges.includes(e)));
+  assert.equal(catalogGraph(stix,'unknown').root.id,'n0');assert.equal(catalogGraph({objects,relationships:[]}).root,null);
+  assert.equal(catalogGraph(stix,'n0',999).offset,8);
+});

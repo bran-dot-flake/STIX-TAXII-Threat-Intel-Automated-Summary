@@ -20,13 +20,15 @@ Daily collection publishes fresh news, trends, statistics, vulnerability data an
 
 ## Executive voice and source balance
 
+The homepage presents a compact situation brief: what changed, what it affects, and what to check. Future writer instructions cover selected developments and supported effects across the week rather than promoting one lead story. Existing approved facts and immutable edition evidence are preserved; layout changes do not approve new claims.
+
 Automatic composition first reuses an independently reviewed, evidence-identical executive plan when available. Version 5 adds a bounded executive synthesis for recognized Microsoft release facts: a takeaway headline, the concentration of critical code execution issues, and clearly editorial implications for inventory and rollout. Its majority claim requires checked source quantities, not keyword matching. Every sentence and citation is recomputed; negated, unfamiliar or insufficient evidence cannot unlock that analysis. Historical version 4 remains unchanged. Other story types enter private drafting and await source review. They do not publish title-only notices. This is not a general semantic verifier.
 
 The Latest Intelligence opening six cards balance recent publishers and avoid repeating CISA title families when alternatives exist. Recent research can lead ahead of product-advisory batches; older research cannot displace fresh advisories just to fill a quota. Reports are reordered, never silently removed or merged. All remain available through More Intelligence and search. CISA is an advisory source, not a representative sample of the entire threat landscape.
 
 ## Evidence preparation
 
-Only independently sanitized public projections enter editorial selection. Up to three distinct developments, four research records, 36 relevant catalog observations and eight explicitly referenced ATT&CK objects are retained. Firsthand incident/telemetry reporting, concrete consequences, measured changes and useful source detail precede simple recency. A familiar CVE phrase alone provides no priority. Marketing and event promotions do not qualify. Catalog-only editions require an explicit documented vulnerability chain; routine additions continue updating the register without forcing prose.
+Only independently sanitized public projections enter editorial selection. Up to three distinct developments, four research records, 36 relevant catalog observations and eight explicitly referenced ATT&CK objects are retained. Firsthand incident/telemetry reporting, concrete consequences, measured changes and useful source detail precede simple recency. A familiar CVE phrase alone provides no priority. Marketing and event promotions do not qualify. New version-2 executive packets reserve up to six independent KEV additions alongside up to two reporting developments. Selected news no longer filters unrelated KEVs out of the brief. Catalog-only packets can propose a concise exposure briefing, but new prose still requires its own source-bound review. Version-1 packets and approved historical editions keep their original selection rules.
 
 Exact report URLs and explicit matching CVE subjects support grouping. Microsoft Patch Tuesday reports can share a verified month/year release identity, retaining both publishers and their separate totals. Shared actor, vendor or technique names never establish a common campaign. Only healthy sources can trigger a new edition. Old material requires both an in-window source modification and a measured substantive change; a new collection clock is insufficient. Content modified after cutoff is excluded rather than reconstructed as an earlier version.
 
@@ -107,7 +109,9 @@ PYTHONPATH=src python3 scripts/export_publication.py --publish
 The one-edition cache lives in ignored `data/narrative/`. A changed input digest rejects a stale cache and falls back safely. The exporter never calls Ollama. Original report dates and accepted history remain intact.
 
 
-## Optional weekly illustration
+## Preserved illustration artifacts
+
+The compact dashboard no longer displays weekly story artwork. Existing schema-7 artifacts remain validated for historical integrity. The implementation below describes that retained format.
 
 `artwork.py` selects a versioned original vector composition from the final approved headline, then its first supported lead sentence. It never changes reporting text or feeds. Five narrow subjects are supported (LLM hijacking, ransomware, phishing, exploitation, botnets); unrecognized subjects omit the image. The November 2–9 example uses cloud/AI, access-key and rising-cost linework, not a numerical statistic. These are original code-drawn compositions; no reference bitmap, external artwork or image service is published.
 
@@ -115,7 +119,7 @@ A direct trial with the existing CPU `llama3.2:latest` model reached its 800-tok
 
 Schema 7 adds optional illustration history. A cached artifact binds edition ID, exact approved-lead/evidence digest, style version, subject, deterministic alternative text, canonical SVG and SHA-256. Repeated daily exports reuse it; a new weekly edition gets its own artifact. Earlier illustrations remain with earlier weekly editions. An explicit lead revision changes the binding. Style version 1 is frozen; future drawing changes must use a new version to preserve old artifacts. Unsupported subjects or invalid new generation omit the image without withholding the brief.
 
-SVG validation permits only a fixed viewport, a small geometry-only element/attribute list and the existing cream/orange/charcoal palette. It rejects text, scripts, handlers, references, external resources, namespaces on elements, CSS, entities, declarations and active embedded content. Bounds are 12 KB, 64 nodes, 2,000 characters per geometry field, 500 numeric path values and finite coordinates within ±4096. Public validation also requires exact reproduction from the bound original composition. The builder writes validated bytes to digest-named static SVG assets. The browser loads them as images with descriptive alt text, never inline markup.
+SVG validation permits only a fixed viewport, a small geometry-only element/attribute list and the existing cream/orange/charcoal palette. It rejects text, scripts, handlers, references, external resources, namespaces on elements, CSS, entities, declarations and active embedded content. Bounds are 12 KB, 64 nodes, 2,000 characters per geometry field, 500 numeric path values and finite coordinates within ±4096. Public validation also requires exact reproduction from the bound original composition. The builder writes validated bytes to digest-named static SVG assets. The dashboard does not render these retained story assets.
 
 ## Optional hosted drafting
 

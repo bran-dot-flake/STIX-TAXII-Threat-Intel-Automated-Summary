@@ -1,30 +1,12 @@
-# PARALLAX focused launch
+# PARALLAX dashboard
 
-PARALLAX — Intelligence Observatory. Public signals. Source-linked context. Weekly perspective.
+A compact public intelligence dashboard complements the private MISP/OpenCTI lab. It summarizes public evidence; it does not reproduce a full intelligence platform.
 
-This release follows the approved focus: IOC Explorer and source health, with identity, methodology and product polish. It does not advertise example graph relationships or enrichment values as live intelligence.
+- One home page contains the weekly brief, daily intelligence, IOC Explorer, documented STIX relationships, trends, vulnerabilities and weekly archive.
+- IOC search accepts defanged values and supports type/source filters. Record and catalog links open shareable dialogs on the home page. Old tool-page bookmarks redirect home.
+- The graph explores one catalog entity at a time, with at most eight documented edges per view. Directed edges and a text list retain source/target semantics. Missing endpoints and self-links are excluded. Catalog context does not establish attribution of the collected indicators.
+- Methodology and concise source/license information live in footer dialogs. Full MITRE terms and SANS credits remain available inside the license disclosure.
+- Daily updates remain independent of frozen weekly editions. Future weekly inputs retain unrelated KEV additions alongside reporting; source-bound review is still required for new prose. Historical review receipts remain unchanged.
+- Styling uses one dark design system, compact tables, cyan controls and a thin blue/cyan navigation accent. No external font, model or private-service request is needed to browse.
 
-## Identity and foundation
-
-- [x] Product name, tagline, orbital logo, favicon and social preview.
-- [x] One design system for typography, surfaces, spacing and components.
-- [x] Editorial homepage with prominent routes into the intelligence tools.
-- [x] Shared sticky navigation, active states, keyboard search and portfolio footer.
-
-## Intelligence tools
-
-- [x] IOC Explorer: public types, defanged search, source filters, deduplication and source-record views.
-- [x] Source health: attempt/success timestamps, stale/retained/unavailable states and separate catalog context.
-- [ ] Enhanced vulnerability enrichment: no CVSS, EPSS or deadline values are invented when absent from the public projection.
-- [ ] Interactive STIX graph: any later graph must use only documented source relationships and included endpoints.
-
-## Product polish
-
-- [x] About / Methodology page explaining the private lab and independent public exporter.
-- [x] Shareable record, entity and weekly-edition views; archive cards show titles and reporting periods. Record availability follows the bounded public dataset.
-- [ ] RSS and additional permitted export products. The existing public evidence JSON remains available.
-- [x] Mobile, keyboard, failure-state, reduced-motion and loading checks; no external font, model or private-service request is needed to browse.
-
-## Verification
-
-Pure JavaScript tests cover indicator grouping, normalization, chronology, associations, stable IDs and source-health states. Browser acceptance covers the editorial page and every new route, deep links, clipboard actions, hostile query input, sticky navigation, keyboard search, empty/failed/stale states, and narrow layouts. The existing Python publication and artwork tests continue to validate the static build and public boundary.
+Validation covers calculations, public evidence boundaries, graph endpoint/direction integrity, filtering, deep links, modal keyboard/focus behavior, retained history, loading/error states and mobile overflow. CVSS/EPSS enrichment, watchlists, PDF and RSS products are outside this change.
