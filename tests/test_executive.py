@@ -58,6 +58,26 @@ class ExecutiveTests(unittest.TestCase):
         self.mode.start()
         self.addCleanup(self.mode.stop)
 
+    def test_independent_catalog_exposure_survives_news_selection(self):
+        s = snapshot()
+        row = copy.deepcopy(s["records"][0])
+        row.update(
+            id="1" * 24,
+            value="CVE-2026-999999",
+            title="Independent product vulnerability",
+        )
+        s["records"].append(row)
+        start, end = e.weekly_window(datetime.fromisoformat(s["exported_at"]), CONFIG)
+        p = e.package_for(s, start, end)
+        e.validate_input(p)
+        self.assertEqual(p["executive_version"], 2)
+        self.assertIn(row["id"], [r["id"] for r in p["records"]])
+        ts = e.topics(p)
+        self.assertTrue(any(row["id"] in t["evidence_ids"] for t in ts))
+        self.assertLessEqual(len(ts), 3)
+        self.assertIsNone(e.fallback(p))  # broader evidence requires its own review
+        self.assertIsNotNone(e.fallback(package()))  # historical receipts unchanged
+
     def test_completed_windows_configurable_and_adjacent(self):
         now = datetime.fromisoformat(package()["generated_at"])
         a, b = e.weekly_window(now, CONFIG)
@@ -496,7 +516,7 @@ class ExecutiveTests(unittest.TestCase):
         with self.assertRaises(e.NeedsReview):
             e.validate_plan(plan, p)
 
-    def test_writer_brief_is_two_paragraph_free_prose_with_lead_priority(self):
+    def test_writer_brief_covers_developments_and_supported_effects(self):
         p = package()
         raw = prose_draft(e.fallback(p)["plan"])
 
@@ -512,7 +532,9 @@ class ExecutiveTests(unittest.TestCase):
         self.assertEqual((overview["minItems"], overview["maxItems"]), (2, 2))
         prompt = model.payload["messages"][0]["content"]
         self.assertIn("120-180", prompt)
-        self.assertIn("Other developments may stay in radar", prompt)
+        self.assertIn("weekly situation brief", prompt)
+        self.assertIn("affected products or services", prompt)
+        self.assertNotIn("most of the attention", prompt)
         sources = json.loads(model.payload["messages"][1]["content"])["sources"]
         self.assertIsInstance(sources[0]["reviewed_facts"], dict)
         self.assertNotIn("Omit manufacturer", json.dumps(sources))
