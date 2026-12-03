@@ -144,3 +144,13 @@ KEV details open in a hover popup with a fixed height. Each hover session uses o
 The PHP illustration depicts source code, an online obfuscation step and altered output; it is an explanatory presentation asset, not a screenshot of the service or additional incident evidence. Original approved content and artwork digests remain unchanged. The chart mean is drawn as a single stroke without an outline.
 
 The current presentation uses a full-width navy header with blue/teal accents and rounded controls. Title, navigation and search share one row on desktop; smaller screens wrap the controls compactly. No external typeface is loaded. Explanatory artwork follows the same palette. Content, evidence access, chart calculations and publication cadence are unchanged.
+
+## PARALLAX focused launch
+
+The static observatory uses a single component stylesheet with shared color, spacing and typography tokens. Shared chrome provides sticky active navigation, the `/` global-search shortcut and portfolio/methodology/source links. `about.html` explains the architecture without exposing private lab state.
+
+`explorer.html` filters the validated public records by value or source-event keyword, indicator type and publisher. Deduplication preserves URL path case; domain/hash comparisons and defanged search are normalized only for matching. Results remain source-reported, not reputation verdicts. `sources.html` classifies every public feed as healthy, retained, stale, unavailable or unknown using its explicit status and success timestamp. Missing or future timestamps never count as healthy; catalog collection is shown separately.
+
+`record.html?id=...` and `record.html?entity=...` expose stable identifiers already in the public projection. Weekly cards link by edition ID, with ISO-week edition numbers. Record resolution includes current records and historical weekly evidence. A record that has left the bounded dataset shows an unavailable state; these links do not create an unbounded public archive. Source associations use exact IDs, values or CIRCL event references, never guessed names. Public JSON and approval digests are unchanged. Only recognizable punctuation-encoding damage is repaired for display.
+
+The PARALLAX logo, favicon and social preview are original static assets. Social metadata uses a local PNG, and browsing adds no model calls, private-service requests or external fonts. The focused launch adds IOC Explorer and source health; relationship graphs, vulnerability enrichment and RSS/export products remain outside this release.

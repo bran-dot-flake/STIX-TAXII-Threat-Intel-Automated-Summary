@@ -47,11 +47,11 @@ const output = process.argv[3];
       if(edition.version===3)assert.deepEqual(await page.locator('.radar article p').allTextContents(),edition.topics.slice(1,4).map(t=>edition.plan.topics.find(r=>r.topic_id===t.id).summary.text));
       await page.evaluate(()=>document.fonts.ready);
       assert((await page.locator('.editorial-lead h1').evaluate(n=>getComputedStyle(n).fontFamily)).includes('Arial'));
-      assert.equal(await page.locator('header img').count(),0);
+      assert.equal(await page.locator('header img').count(),1);
       const art=snapshot.illustrations?.find(a=>a.edition_id===edition.id);
       assert.equal(await page.locator('.editorial-lead img').count(),art?1:0);
-      if(art){const picture=page.locator('.editorial-lead img');await picture.evaluate(n=>n.decode());assert.equal(await picture.getAttribute('alt'),art.alt);assert(await picture.evaluate(n=>n.complete&&n.naturalWidth>0));const svg=await(await page.request.get(base+'/assets/illustrations/'+art.kind+'.svg')).text();assert(!svg.includes('crispEdges'));assert(svg.includes('#66e5cb'));assert.equal(await picture.evaluate(n=>getComputedStyle(n).imageRendering),'auto');}
-      assert.equal(await page.locator('.brand').innerText(),'Threat Intelligence');
+      if(art){const picture=page.locator('.editorial-lead img');await picture.evaluate(n=>n.decode());assert.equal(await picture.getAttribute('alt'),art.alt);assert(await picture.evaluate(n=>n.complete&&n.naturalWidth>0));const svg=await(await page.request.get(base+'/assets/illustrations/'+art.kind+'.svg')).text();assert(!svg.includes('crispEdges'));assert(svg.includes('#5bd5ef'));assert.equal(await picture.evaluate(n=>getComputedStyle(n).imageRendering),'auto');}
+      assert((await page.locator('.brand').innerText()).includes('PARALLAX'));
 
       assert.equal(await page.locator('.weekly-illustration figcaption').count(),0);
       const supporting=page.locator('#brief > .supporting-evidence');
@@ -101,8 +101,8 @@ const output = process.argv[3];
     assert.deepEqual((await page.locator('.kev-average-line').getAttribute('points')).split(' ').map(p=>p.split(',').map(Number)),averages.map((r,i)=>[(i+.5)*1000/30,100-r.average/scale*100]));
     assert.equal(await page.locator('.kev-average').evaluate(n=>getComputedStyle(n).pointerEvents),'none');
     assert((await page.locator('.chart-legend').innerText()).includes('7-day average'));
-    assert.equal(await page.locator('#brief').evaluate(n=>getComputedStyle(n).borderBottomWidth),'0px');
-    assert.equal(await page.locator('#intelligence').evaluate(n=>getComputedStyle(n).borderTopWidth),'1px');
+    assert.equal(await page.locator('#brief').evaluate(n=>getComputedStyle(n).borderBottomWidth),'1px');
+    assert.equal(await page.locator('#intelligence').evaluate(n=>getComputedStyle(n).borderTopWidth),'0px');
     assert.equal(await page.locator('.chart-data,#chart-table,#show-all-days').count(),0);
     assert.equal(await page.locator('#last-updated,.last-updated').count(),0);
     assert(!(await page.locator('header').innerText()).includes('Updated'));
@@ -110,8 +110,8 @@ const output = process.argv[3];
     assert.equal(await page.locator('.bar-chart').getAttribute('aria-describedby'),'trend-description');
     assert((await page.locator('#trend-description').textContent()).includes(`${series.reduce((n,r)=>n+r.count,0)} KEV catalog additions`));
     assert((await page.locator('#trend-description').getAttribute('class')).includes('sr-only'));
-    assert.equal(await page.locator('footer a,footer button').count(),2);
-    assert.equal((await page.locator('footer').innerText()).trim().replace(/\s+/g,' '),'GitHub ↗ Sources & Licenses');
+    assert.equal(await page.locator('footer a,footer button').count(),4);
+    assert((await page.locator('footer').innerText()).includes('Portfolio'));assert((await page.locator('footer').innerText()).includes('Methodology'));
     await page.getByRole('button',{name:'Sources & Licenses',exact:true}).click();
     await page.locator('#sources-dialog[open]').waitFor();
     assert((await page.locator('#sources-dialog').innerText()).includes('SANS Technology Institute, Internet Storm Center'));
@@ -134,7 +134,7 @@ const output = process.argv[3];
       assert(await excerpt.getAttribute('open')!==null);
       await excerpt.locator('summary').click();
     }
-    await page.getByRole('link', { name: 'Vulnerabilities', exact: true }).click();
+    await page.locator('.tool-link[href="#vulnerabilities"]').click();
     await page.locator('#vulnerabilities[open]').waitFor();
     const cve = snapshot.records.find(r => r.source === 'cisa-kev');
     if (cve) {
@@ -148,8 +148,8 @@ const output = process.argv[3];
     await page.getByRole('link', { name: 'Archive', exact: true }).click();
     await page.locator('#archive[open]').waitFor();
     const previous=analytics.visibleHistory(snapshot);
-    assert.equal(await page.locator('#archive-select option').count(),previous.length);
-    if(previous.length){await page.locator('#archive-select').selectOption(previous.at(-1).id);assert((await page.locator('#archived-report').innerText()).includes(previous.at(-1).headline||previous.at(-1).topics[0].headline));}
+    assert.equal(await page.locator('#archive [data-archive]').count(),previous.length);
+    if(previous.length){await page.locator(`[data-archive="${previous.at(-1).id}"]`).click();assert((await page.locator('#archived-report').innerText()).includes(previous.at(-1).headline||previous.at(-1).topics[0].headline));}
     else assert((await page.locator('#archive').innerText()).includes('No previous weekly editions.'));
     if (snapshot.stix?.objects.length) {
       await page.locator('#context > summary').click();
@@ -175,7 +175,7 @@ const output = process.argv[3];
         assert.equal(await page.locator('#dialog-title').innerText(),sparse.name);
         assert.equal(await page.getByRole('heading',{name:'Source relationships',exact:true}).count(),0);
         assert.equal(await page.locator('#dialog-content .empty').count(),0);
-        assert.equal(await page.locator('#dialog-content a').getAttribute('href'),sparse.url);
+        assert.equal(await page.locator('#dialog-content a').first().getAttribute('href'),sparse.url);
         await page.keyboard.press('Escape');await page.locator('#catalog-search').fill('');
       }
 
@@ -317,8 +317,8 @@ const output = process.argv[3];
       const art=snapshot.illustrations?.find(a=>a.edition_id===selected.id);
       if(art){historical.illustrations=[{...art,edition_id:duplicate.id}];await page.route('**/assets/briefs/*',route=>route.fulfill({body:art.svg,contentType:'image/svg+xml'}));}
       await page.route('**/snapshot.json',route=>route.fulfill({json:historical}));await page.goto(base);await page.getByRole('heading',{name:'Weekly Topic',exact:true}).waitFor();
-      await page.locator('#archive > summary').click();assert.equal(await page.locator('#archive-select option').count(),1);
-      assert.equal(await page.locator('#archive-select option').innerText(),analytics.weeklyPeriod(old.window_start,old.window_end));
+      await page.locator('#archive > summary').click();assert.equal(await page.locator('#archive [data-archive]').count(),1);
+      assert((await page.locator('#archive [data-archive]').innerText()).includes(analytics.weeklyPeriod(old.window_start,old.window_end)));
       assert.equal(await page.locator('.archive-headline').innerText(),old.headline);
       assert.deepEqual(await page.locator('#archived-report .report-overview').allTextContents(),old.plan.overview.map(p=>p.map(c=>c.text).join(' ')));
       assert.equal(await page.locator('#archived-report img').count(),0);
@@ -334,7 +334,7 @@ const output = process.argv[3];
       assert.equal(await page.locator('.story').count(),0);
       assert.equal(await page.locator('.editorial-lead h1').innerText(),selected.headline||selected.topics[0].headline);
       assert(!(await page.locator('#brief').innerText()).includes('No source-dated developments'));
-      assert.equal(await page.locator('#archive-select option').count(),analytics.visibleHistory(quiet).length);
+      assert.equal(await page.locator('#archive [data-archive]').count(),analytics.visibleHistory(quiet).length);
       const placeholders=structuredClone(snapshot);placeholders.synthetic=true;
       placeholders.news=expectedStories.slice(0,3).map((r,i)=>({...r,excerpt:i===0?'':i===1?'Source excerpt':'A short supported source observation.'}));
       await page.unroute('**/snapshot.json');
