@@ -31,7 +31,7 @@ jobs:
           node-version: '24'
       - name: Validate dashboard calculations and static build
         run: |
-          node --test tests/dashboard.test.mjs
+          node --test tests/dashboard.test.mjs tests/observatory.test.mjs
           python scripts/build_dashboard.py
           python scripts/build_dashboard.py --demo
       - name: Validate Compose and synthetic reporting
@@ -65,4 +65,6 @@ jobs:
       - name: Check compact dashboard interactions
         env:
           NODE_PATH: ${{ github.workspace }}/work/browser/node_modules
-        run: node scripts/check_dashboard.cjs
+        run: |
+          node scripts/check_dashboard.cjs
+          node scripts/check_observatory.cjs

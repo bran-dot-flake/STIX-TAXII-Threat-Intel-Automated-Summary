@@ -1,8 +1,11 @@
+import {mountChrome,observeSections} from './site.js';
+import {collectionHealth,editionNumber,dateTime,recordHref,entityHref,editionHref} from './observatory.js';
 import {definition} from './glossary.js';
-import {highlight} from './presentation.js';
+import {highlight,readableText} from './presentation.js';
 import {readerHeadline} from './headlines.js';
 import {metrics, recentKevAdditions, dailyKev, kevMovingAverage, kevRecords, kindCounts, matches, briefDigest, editionEvidence, evidenceGroups, readerTarget, isRawSource, additionalStories, usefulExcerpt, searchResults, catalogEntries, publicationTime, publicationView, visibleHistory, featuredPublication, weeklyPeriod} from './analytics.js';
 
+mountChrome('home');
 const main = document.querySelector('main');
 const dialog = document.querySelector('dialog');
 const names = {'cert-eu':'CERT-EU','ncsc-uk':'UK NCSC','cisa-kev':'CISA KEV','circl-osint':'CIRCL OSINT','cisa-advisories':'CISA','mitre-enterprise':'MITRE ATT&CK®','sans-isc':'SANS ISC','cisco-talos':'Cisco Talos','google-gti':'Google GTI'};
@@ -18,7 +21,7 @@ const link = (url,text,cls='') => {
   catch {return e(text);}
   return `<a class="${e(cls)}" href="${e(url)}" target="_blank" rel="noopener noreferrer">${e(text)} ↗</a>`;
 };
-let data, chartAsOf, period=30, searchHits=[], newsLimit=6, cveQuery='', cvePage=0, catalogQuery='', catalogType='all', catalogLimit=12;
+let data, chartAsOf, period=30, searchHits=[], newsLimit=6, cveQuery='', cvePage=0, catalogQuery='', catalogType='all', catalogLimit=12,selectedArchiveId='';
 const empty = text => `<p class="empty">${e(text)}</p>`;
 
 function warnings() {
@@ -61,7 +64,7 @@ function editionMarkup(edition) {
   const actions=[...new Set(topics.flatMap(t=>t.records.map(r=>r.action)).filter(Boolean))];
   return `<h3 class="archive-headline">${e(edition.headline||topics[0]?.headline||'Weekly topic')}</h3><div class="metadata">${e(weeklyPeriod(edition.window_start,edition.window_end))}</div>${edition.plan.overview.map(p=>`<p class="report-overview">${e(prose(p))}</p>`).join('')}${topics.map(topic=>`<article class="report-topic"><div class="source-line">${e(date(topic.published_at))} · ${e(freshness[topic.freshness])}${topic.previously_reported?' · Previously covered':''}</div><h3>${e(topic.headline)}</h3><p>${e(topic.summary)}</p><details class="topic-evidence"><summary>Supporting evidence · ${topic.records.length}</summary>${topic.records.map(row=>`<article class="evidence"><div class="source-line">${e(names[row.source])}</div><h4>${e(row.value||row.title)}</h4>${description(row)?`<p>${e(description(row))}</p>`:''}<dl><dt>${row.source==='cisa-kev'?'Catalog added':'Source published'}</dt><dd>${e(date(row.published_at))}</dd>${row.modified_at?`<dt>Source modified</dt><dd>${e(time(row.modified_at))}</dd>`:''}${row.first_seen?`<dt>First collected / last seen</dt><dd>${e(time(row.first_seen))} / ${e(time(row.last_seen))}</dd>`:''}</dl>${sourceLink(row)}</article>`).join('')}${(topic.context_ids||[]).map(id=>{const obj=edition.input.context.find(o=>o.id===id);return obj?`<p>${link(obj.url,`${obj.external_id} · ${obj.name}`)}</p>`:''}).join('')}</details></article>`).join('')}${actions.length?`<details class="source-actions"><summary>Source defensive guidance</summary>${actions.map(action=>`<p>${e(action)}</p>`).join('')}</details>`:''}`;
 }
-const description = row => row.description==='Public CIRCL OSINT observation. Source attribution is not independent verification.'?'':row.description||row.excerpt||'';
+const description = row => row.description==='Public CIRCL OSINT observation. Source attribution is not independent verification.'?'':readableText(row.description||row.excerpt||'');
 const sourceLink = row => link(row.source_url,isRawSource(row.source_url)?'Raw source data':'Original source','link');
 function readerReference(row,text,cls='') {
   const target=readerTarget(row);
@@ -98,18 +101,28 @@ function opening(edition) {
   const radar=topics.slice(1,4);
   const pending=data.collection?.weekly_window_end&&Date.parse(data.collection.weekly_window_end)>Date.parse(edition.window_end);
   const sentence=text=>{if(edition.version===3)return text.split(/\s+/).length<=38?text:'';const first=text.match(/^.*?[.!?](?:[”"'])?(?=\s|$)/)?.[0]||text;return first.split(/\s+/).length<=38?first:'';};
-  return `<div class="section-head"><h2>Weekly Topic</h2><time class="edition-date">${e(weeklyPeriod(edition.window_start,edition.window_end))}</time></div><div class="editorial-lead"><h1>${e(edition.headline||topics[0]?.headline||'Weekly intelligence topic')}</h1><div class="lead-body ${illustration(edition)?'illustrated':''}"><div class="lead-copy">${edition.plan.overview.map(p=>`<p class="brief-overview">${highlight(prose(p))}</p>`).join('')}</div>${illustration(edition)}</div></div>${supportingEvidence(edition)}${pending?'<p class="brief-status">The next weekly topic is not yet published. Daily intelligence continues below.</p>':''}${radar.length?`<section class="radar" aria-labelledby="radar-title"><h2 id="radar-title">On the radar</h2><div class="radar-items">${radar.map(topic=>`<article><h3>${e(topic.headline)}</h3>${sentence(topic.summary)?`<p>${e(sentence(topic.summary))}</p>`:''}<div class="topic-sources">${readerLinks(topic.records)}</div></article>`).join('')}</div></section>`:''}`;
+  return `<div class="section-head"><h2>Weekly Topic</h2><span class="edition-number">No. ${e(editionNumber(edition))}</span><time class="edition-date">${e(weeklyPeriod(edition.window_start,edition.window_end))}</time></div><div class="editorial-lead"><h1>${e(edition.headline||topics[0]?.headline||'Weekly intelligence topic')}</h1><div class="lead-body ${illustration(edition)?'illustrated':''}"><div class="lead-copy">${edition.plan.overview.map(p=>`<p class="brief-overview">${highlight(prose(p))}</p>`).join('')}</div>${illustration(edition)}</div></div>${supportingEvidence(edition)}${pending?'<p class="brief-status">The next weekly topic is not yet published. Daily intelligence continues below.</p>':''}${radar.length?`<section class="radar" aria-labelledby="radar-title"><h2 id="radar-title">On the radar</h2><div class="radar-items">${radar.map(topic=>`<article><h3>${e(topic.headline)}</h3>${sentence(topic.summary)?`<p>${e(sentence(topic.summary))}</p>`:''}<div class="topic-sources">${readerLinks(topic.records)}</div></article>`).join('')}</div></section>`:''}`;
 }
 
+function archiveCards(history){return `<div class="archive-grid">${history.map(row=>`<a class="archive-card" data-archive="${e(row.id)}" href="${editionHref(row.id)}" ${row.id===selectedArchiveId?'aria-current="true"':''}><span>No. ${e(editionNumber(row))} · ${e(weeklyPeriod(row.window_start,row.window_end))}</span><strong>${e(row.headline||row.topics[0]?.headline||'Weekly topic')}</strong></a>`).join('')}</div>`;}
+function selectArchive(id,updateUrl=true){
+  const row=archives().find(r=>r.id===id);if(!row)return;
+  selectedArchiveId=id;const region=document.querySelector('#archived-report');region.innerHTML=editionMarkup(row);region.dataset.edition=id;
+  document.querySelectorAll('[data-archive]').forEach(a=>{if(a.dataset.archive===id)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');});
+  document.querySelector('#archive').open=true;if(updateUrl)history.pushState(null,'',editionHref(id));
+}
 function render() {
   const {primary:edition}=publicationView(data);
   const history=archives();
+  const requested=new URLSearchParams(location.search).get('edition');selectedArchiveId=history.find(r=>r.id===requested)?.id||history[0]?.id||'';
+  const health=collectionHealth(data);
   const m=metrics(data,new Date().toISOString());
   const week=dailyKev(data.records,7,new Date().toISOString()).reduce((sum,row)=>sum+row.count,0);
-  main.innerHTML=`${warnings()}<section id="search-results" class="search-results" hidden></section>
+  main.innerHTML=`${warnings()}<div class="health-strip" id="collection-status"><a href="./sources.html"><span class="status-badge ${health.allHealthy?'healthy':'stale'}">${data.synthetic?'Sample collection':health.allHealthy?'Public feeds healthy':'Feed collection needs attention'}</span></a><span>${health.healthy}/${health.total} fresh feeds · <strong>Last successful source collection</strong> <time>${e(dateTime(health.latest))}</time></span></div><section id="search-results" class="search-results" hidden></section>
     <section class="brief" id="brief" data-edition="${e(edition?.id||'')}">${opening(edition)}</section>
-    <section id="intelligence"><div class="section-head"><h2>Latest Intelligence</h2></div><div id="news-content"></div><aside id="kev-focus" class="kev-focus" aria-labelledby="kev-focus-title"></aside></section>
     <section class="metrics" aria-label="Collection statistics">${[[week,'KEV additions · 7d'],[m.iocs,'Unique public IOCs'],[m.advisories,'Source reports'],[history.length,'Archived briefs']].map(([count,label])=>`<div class="metric"><strong>${num(count)}</strong><span>${label}</span></div>`).join('')}</section>
+    <div class="tool-links" aria-label="Intelligence tools"><a class="tool-link" href="./explorer.html"><strong>IOC Explorer →</strong><span>Search indicators and their original sources</span></a><a class="tool-link" href="#vulnerabilities"><strong>Known exploited vulnerabilities →</strong><span>Explore public CISA KEV observations</span></a><a class="tool-link" href="#context"><strong>Techniques and context →</strong><span>Browse documented ATT&amp;CK catalog context</span></a></div>
+    <section id="intelligence"><div class="section-head"><h2>Latest Intelligence</h2></div><div id="news-content"></div><aside id="kev-focus" class="kev-focus" aria-labelledby="kev-focus-title"></aside></section>
     <section id="trends"><div class="section-head"><h2>Trends</h2><div class="segmented" aria-label="Chart period"><button data-period="7" aria-pressed="${period===7}">7D</button><button data-period="30" aria-pressed="${period===30}">30D</button></div></div>
       <div class="trend-grid"><div><div class="chart-head"><h3>KEV catalog additions</h3><span id="chart-total"></span></div><div id="trend"></div></div>
       <details class="collection-composition"><summary>Dataset composition · unique values by type</summary><div id="types" class="type-list"></div></details></div></section>
@@ -117,13 +130,13 @@ function render() {
         <p class="catalog-note mitre-credit">© 2026 The MITRE Corporation. This work is reproduced and distributed with the permission of The MITRE Corporation. <a href="./assets/licenses/MITRE-ATTACK.txt">License</a>.</p><div class="filter-row"><label class="sr-only" for="catalog-search">Search catalog context</label><input id="catalog-search" type="search" placeholder="Technique, software, or group…"><label class="sr-only" for="catalog-type">Catalog type</label><select id="catalog-type"><option value="all">All types</option><option value="attack-pattern">Techniques</option><option value="intrusion-set">Groups</option><option value="malware">Malware</option><option value="tool">Tools</option></select></div><div id="catalog-results"></div></details>
 
     <details class="register" id="vulnerabilities"><summary>Vulnerabilities <small>${m.kev} KEV entries</small></summary><div class="filter-row"><label class="sr-only" for="cve-search">Filter vulnerabilities</label><input id="cve-search" type="search" placeholder="CVE, vendor, or keyword…"><small id="cve-count"></small></div><div id="cve-results"></div></details>
-    <details class="archive" id="archive"><summary>Archive <small>${history.length} previous weekly editions</small></summary>${history.length?`<div class="filter-row"><label for="archive-select">Reporting period</label><select id="archive-select">${history.map(row=>`<option value="${e(row.id)}">${e(weeklyPeriod(row.window_start,row.window_end))}</option>`).join('')}</select></div><div id="archived-report" class="report-body">${editionMarkup(history[0])}</div>`:empty('No previous weekly editions.')}</details>`;
+    <details class="archive" id="archive"><summary>Archive <small>${history.length} previous weekly editions</small></summary>${history.length?`${archiveCards(history)}<div id="archived-report" class="report-body" data-edition="${e(selectedArchiveId)}">${editionMarkup(history.find(r=>r.id===selectedArchiveId))}</div>`:empty('No previous weekly editions.')}</details>`;
   const sans=new Map();
   for(const row of [...data.news,...(data.editions||[]).flatMap(edition=>edition.input.news)]){
     if(row.source==='sans-isc'&&(!sans.has(row.source_url)||(!sans.get(row.source_url).author&&row.author)))sans.set(row.source_url,row);
   }
   document.querySelector('#sans-credits').innerHTML=[...sans.values()].map(row=>`<li>${row.author?e(row.author)+' · ':''}${link(row.source_url,row.title)}</li>`).join('')||'<li>No SANS diary material in this dataset.</li>';
-  trend();typeChart();news();cveRows();catalog();kevFocus();
+  trend();typeChart();news();cveRows();catalog();kevFocus();observeSections();
 }
 
 function kevFocus() {
@@ -153,10 +166,11 @@ function positionChart(){
   const anchor=plot.getBoundingClientRect(),box=panel.getBoundingClientRect();
   if(anchor.bottom<0||anchor.top>innerHeight){hideChart();return;}
   // Pick one side per hover session; every bar shares this chart-relative anchor.
-  chartPlacement ||= anchor.top>=box.height+24?'above':'below';
+  const headerBottom=Math.max(0,document.querySelector('.site-header').getBoundingClientRect().bottom);
+  chartPlacement ||= anchor.top>=box.height+headerBottom+24?'above':'below';
   panel.style.left=Math.max(12,Math.min(innerWidth-box.width-12,anchor.right-box.width))+'px';
   const top=chartPlacement==='above'?anchor.top-box.height-12:anchor.bottom+12;
-  panel.style.top=Math.max(12,Math.min(innerHeight-box.height-12,top))+'px';
+  panel.style.top=Math.max(headerBottom+12,Math.min(innerHeight-box.height-12,top))+'px';
 }
 function showChart(bar,pin=false){
   if(!bar||!data)return;
@@ -186,7 +200,7 @@ function typeChart() {
 function news() {
   const stories=additionalStories(data.news,data.exported_at||new Date().toISOString(),featuredPublication(data));
   const markup=stories.map((row,index)=>{
-    const excerpt=usefulExcerpt(row);
+    const excerpt=readableText(usefulExcerpt(row));
     return `<article data-story-id="${e(row.id)}" class="story ${index===0?'story-featured':index>=3?'story-brief':'story-secondary'}"><div class="source-line">${e(names[row.source]||row.publisher)} · ${e(date(row.published_at))}${row.author&&row.author!==row.publisher?` · ${e(row.author)}`:''}</div><h3 title="${e(row.title)}">${readerReference(row,shortHeadline(readerHeadline(row)))}</h3>${readerHeadline(row)!==row.title?`<details class="original-title"><summary>Original title</summary><p>${e(row.title)}</p></details>`:''}${excerpt?`<details class="story-excerpt"><summary title="Expand or collapse full source excerpt"><span class="story-preview">${e(excerpt)}</span><span class="excerpt-close">Collapse excerpt</span></summary><p>${highlight(excerpt)}</p></details>`:''}${row.related.length?`<details class="related-updates"><summary>${row.related.length} related source updates</summary><ul>${row.related.map(r=>`<li>${readerReference(r,date(r.published_at))} — ${e(r.title)}</li>`).join('')}</ul></details>`:''}<div class="story-meta"><span>${e(row.category)}</span>${readerReference(row,readerTarget(row).kind==='article'?'Read source':'View details')}</div></article>`;
   });
   const expanded=newsLimit>6;
@@ -208,7 +222,7 @@ function catalog() {
 function evidence(id,scope=null,preferred=null) {
   const scoped=scope?(scope.input?editionRows(scope):scope.observations||scope.items).find(r=>r.id===id):null;
   const row=preferred||scoped||data.records.find(r=>r.id===id)||data.news.find(r=>r.id===id)||[...data.reports.flatMap(r=>r.observations||r.items),...(data.editions||[]).flatMap(editionRows)].find(r=>r.id===id);if(!row)return;
-  document.querySelector('#dialog-content').innerHTML=`<div class="source-line">${e(names[row.source])}</div><h2 id="dialog-title">${e(row.title)}</h2>${row.value?`<div class="indicator">${e(row.value)}</div>`:''}${description(row)?`<p>${e(description(row))}</p>`:''}${row.action?`<h3>Defensive consideration</h3><p>${e(row.action)}</p>`:''}<dl><dt>${row.source==='cisa-kev'?'Catalog added':'Source published'}</dt><dd>${e(date(row.published_at))}</dd>${row.first_seen?`<dt>First collected</dt><dd>${e(time(row.first_seen))}</dd>`:''}</dl>${sourceLink(row)}`;
+  document.querySelector('#dialog-content').innerHTML=`<div class="source-line">${e(names[row.source])}</div><h2 id="dialog-title">${e(row.title)}</h2>${row.value?`<div class="indicator">${e(row.value)}</div>`:''}${description(row)?`<p>${e(description(row))}</p>`:''}${row.action?`<h3>Defensive consideration</h3><p>${e(row.action)}</p>`:''}<dl><dt>${row.source==='cisa-kev'?'Catalog added':'Source published'}</dt><dd>${e(date(row.published_at))}</dd>${row.first_seen?`<dt>First collected</dt><dd>${e(time(row.first_seen))}</dd>`:''}</dl><p class="source-line"><a class="link" href="${recordHref(row)}">Open shareable record →</a></p>${sourceLink(row)}`;
   if(!dialog.open)openModal(dialog);else document.querySelector('.dialog-close').focus();
 }
 
@@ -217,7 +231,7 @@ function stixDetail(id) {
   const tactics=Array.isArray(row.tactics)?row.tactics:[];
   const lookup=new Map(catalogEntries(data.stix.objects).map(o=>[o.id,o]));
   const edges=data.stix.relationships.filter(r=>(r.source_ref===id||r.target_ref===id)&&lookup.has(r.source_ref)&&lookup.has(r.target_ref));
-  document.querySelector('#dialog-content').innerHTML=`<div class="source-line">MITRE ATT&CK® · ${e(types[row.type]||row.type)} · ${e(row.external_id)}</div><h2 id="dialog-title">${e(row.name)}</h2>${tactics.length?`<p>Tactics: ${tactics.map(e).join(', ')}</p>`:''}<p class="source-line">Catalog modified ${e(date(row.modified))}</p>${link(row.url,'ATT&CK reference','link')}${edges.length?`<h3>Source relationships</h3><ul class="relationship-list">${edges.map(edge=>{
+  document.querySelector('#dialog-content').innerHTML=`<div class="source-line">MITRE ATT&CK® · ${e(types[row.type]||row.type)} · ${e(row.external_id)}</div><h2 id="dialog-title">${e(row.name)}</h2>${tactics.length?`<p>Tactics: ${tactics.map(e).join(', ')}</p>`:''}<p class="source-line">Catalog modified ${e(date(row.modified))}</p>${link(row.url,'ATT&CK reference','link')}<p class="source-line"><a class="link" href="${entityHref(row.id)}">Open shareable catalog record →</a></p>${edges.length?`<h3>Source relationships</h3><ul class="relationship-list">${edges.map(edge=>{
     const source=lookup.get(edge.source_ref),target=lookup.get(edge.target_ref);
     return `<li><button class="link" data-stix="${e(source.id)}">${e(source.name)}</button> ${e(edge.relationship_type.replaceAll('-',' '))} <button class="link" data-stix="${e(target.id)}">${e(target.name)}</button><small>${e(edge.id)} · <span title="Source STIX relationship object's modified field; separate from entity dates and collection time">Relationship modified: ${e(date(edge.modified))}</span></small></li>`;
   }).join('')}</ul>`:''}`;
@@ -226,6 +240,7 @@ function stixDetail(id) {
 
 function search() {
   const query=document.querySelector('#global-search').value.trim();
+  const url=new URL(location.href);if(query)url.searchParams.set('q',query);else url.searchParams.delete('q');history.replaceState(null,'',url.pathname+url.search+url.hash);
   const region=document.querySelector('#search-results');if(!region)return;
   if(!query){region.hidden=true;return;}
   searchHits=searchResults(data,query);
@@ -242,7 +257,9 @@ function search() {
 
 function anchor() {
   const legacy={overview:'brief',briefings:'archive',sources:'brief'};
-  const raw=location.hash.slice(1).split('?')[0];const id=legacy[raw]||raw;
+  const raw=location.hash.slice(1).split('?')[0];let id=legacy[raw]||raw;
+  if(raw==='licenses'){openModal(sourcesDialog);return;}
+  if(raw==='archive'&&new URLSearchParams(location.search).get('edition')===publicationView(data).primary?.id)id='brief';
   if(raw==='search'){
     document.querySelector('#global-search').value=new URLSearchParams(location.hash.split('?')[1]||'').get('q')||'';search();return;
   }
@@ -252,6 +269,7 @@ function anchor() {
 }
 
 function click(event) {
+  const archive=event.target.closest('[data-archive]');if(archive&&!event.ctrlKey&&!event.metaKey&&!event.shiftKey&&event.button===0){event.preventDefault();selectArchive(archive.dataset.archive);return;}
   const button=event.target.closest('button');if(!button||!data)return;
   if(button.dataset.glossary){
     const entry=definition(button.dataset.glossary);if(!entry)return;
@@ -259,7 +277,7 @@ function click(event) {
     openModal(dialog);dialog.returnTarget=button;return;
   }
 
-  if(button.dataset.evidence){const scope=button.closest('#archived-report')?archives().find(r=>r.id===document.querySelector('#archive-select').value):button.closest('#brief')?data.editions?.find(e=>e.id===button.closest('[data-edition]')?.dataset.edition)||data.reports.find(r=>r.mode!=='quiet-day'):null;evidence(button.dataset.evidence,scope);}
+  if(button.dataset.evidence){const scope=button.closest('#archived-report')?archives().find(r=>r.id===selectedArchiveId):button.closest('#brief')?data.editions?.find(e=>e.id===button.closest('[data-edition]')?.dataset.edition)||data.reports.find(r=>r.mode!=='quiet-day'):null;evidence(button.dataset.evidence,scope);}
   if(button.hasAttribute('data-supporting')){
     const archived=button.closest('#archived-report');
     const existing=archived?button.closest('.report-topic')?.querySelector('.topic-evidence'):null;
@@ -284,7 +302,6 @@ main.addEventListener('input',event=>{
 });
 main.addEventListener('change',event=>{
   if(event.target.id==='catalog-type'){catalogType=event.target.value;catalogLimit=12;catalog();}
-  if(event.target.id==='archive-select'){const report=archives().find(r=>r.id===event.target.value);if(report)document.querySelector('#archived-report').innerHTML=report.input?editionMarkup(report):reportMarkup(report);}
 });
 document.querySelector('#search-form').addEventListener('submit',event=>{event.preventDefault();if(data){search();document.querySelector('#search-results')?.scrollIntoView({block:'start'});}});
 document.querySelector('#global-search').addEventListener('input',event=>{if(data&&!event.target.value)search();});
@@ -306,12 +323,13 @@ for(const modal of document.querySelectorAll('dialog')) {
   modal.addEventListener('close',()=>{if(!document.querySelector('dialog[open]'))document.documentElement.classList.remove('modal-open');if(modal.returnTarget?.isConnected)modal.returnTarget.focus({preventScroll:true});});
 }
 window.addEventListener('hashchange',()=>{if(data)anchor();});
+window.addEventListener('popstate',()=>{if(data){if(location.hash==='#archive')selectArchive(new URLSearchParams(location.search).get('edition')||archives()[0]?.id,false);document.querySelector('#global-search').value=new URLSearchParams(location.search).get('q')||'';search();anchor();}});
 document.querySelector('nav').addEventListener('click',event=>{const a=event.target.closest('a');if(a&&a.hash===location.hash)anchor();});
 try {
   const response=await fetch('./snapshot.json',{cache:'no-cache'});if(!response.ok)throw new Error();data=await response.json();
   if(![1,2,3,4,5,6,7].includes(data.schema_version)||typeof data.synthetic!=='boolean'||!['records','news','reports','sources'].every(k=>Array.isArray(data[k])))throw new Error();
   data.stix ||= {objects:[],relationships:[],status:'unavailable',collected_at:null};
-  render();if(location.hash)anchor();
+  render();const query=new URLSearchParams(location.search).get('q');if(query){document.querySelector('#global-search').value=query;search();}if(location.hash)anchor();
 } catch {
   data=null;main.innerHTML='<h1>Intelligence unavailable</h1><p class="empty">The public data file could not be loaded. Refresh to retry.</p>';
 }

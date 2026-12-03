@@ -1,4 +1,6 @@
-<h1 align="center">Threat Intelligence Pipeline</h1>
+<p align="center"><img src="website/assets/parallax-mark.svg" width="56" alt="PARALLAX orbital mark"></p>
+<h1 align="center">PARALLAX</h1>
+<p align="center"><strong>Intelligence Observatory</strong></p>
 
 <hr>
 
@@ -6,7 +8,7 @@
 
 
 
-<p align="center">Public threat signals become private, source-linked intelligence and local LLM briefings.<br>A separate validation boundary publishes weekly intelligence to GitHub Pages.</p>
+<p align="center">Public signals. Source-linked context. Weekly perspective.<br>Daily evidence, a private intelligence lab, and a separately validated public observatory.</p>
 
 <p align="center">
   <a href="https://cti.brandonchaney.dev/">Live Observatory ↗</a> ·
@@ -37,11 +39,21 @@ Python normalizes CISA KEV additions and a bounded CIRCL sample, writes source-a
 
 ### Analysis and reporting
 
-Completed seven-day UTC windows drive the weekly edition. Exact report references, CVEs and identified Microsoft releases group related coverage without merging unrelated campaigns. The weekly workflow uses validated evidence and source-reviewed prose. Ollama can prepare private drafts; an optional OpenAI writer is available but disabled until explicitly configured. Generated text cannot approve itself. Unverified drafts stay private, and publication retains the last accepted briefing. Evidence and previous weekly editions remain available. [Reporting and grounding](docs/briefing.md).
+Completed seven-day UTC windows drive the weekly edition. Exact report references, CVEs and identified Microsoft releases group related coverage without merging unrelated campaigns. The weekly workflow uses validated evidence and source-reviewed prose. Ollama can prepare private drafts; an optional, budget-guarded OpenAI writer supports the same private draft workflow. Generated text cannot approve itself. Unverified drafts stay private, and publication retains the last accepted briefing. Evidence and previous weekly editions remain available. [Reporting and grounding](docs/briefing.md).
 
 ### Publication
 
 The exporter independently checks original sources and produces a validated public JSON snapshot. GitHub Actions builds the static website from that snapshot, preserving source links, evidence views and historical editions. The KEV chart counts catalog additions; underlying source-report counts remain available for technical analysis. Private platform databases stay in the lab. [Publication workflow](docs/publication.md).
+
+## Intelligence tools
+
+| Tool | What it exposes |
+| --- | --- |
+| [IOC Explorer](https://cti.brandonchaney.dev/explorer.html) | Public IPs, domains, URLs, hashes and CVEs; type/source filters, collection history and shareable source records |
+| [Source health](https://cti.brandonchaney.dev/sources.html) | Last attempts and successes, freshness, retained data and a separate MITRE catalog state |
+| [About / Methodology](https://cti.brandonchaney.dev/about.html) | The architecture, public/private boundary, source chronology and editorial gates |
+
+The frontend uses one shared token-based stylesheet, sticky active navigation, a `/` search shortcut, titled weekly archive cards and PARALLAX brand assets. [Focused launch status and next steps](docs/launch.md).
 
 ## Results
 
