@@ -52,6 +52,8 @@ const base=(process.argv[2]||'http://127.0.0.1:4173').replace(/\/$/,''),output=p
     await page.locator('#ioc-source').selectOption('circl-osint');assert.equal(await page.locator('#ioc-results tbody tr').count(),1);
     await page.locator('#ioc-search').fill('<img src=x onerror=alert(1)>');assert.equal(await page.locator('#ioc-results img').count(),0);await page.locator('[data-ioc-reset]').click();
     await page.locator('[data-ioc-type="cve"]').click();assert.equal(await page.locator('#ioc-results tbody tr').count(),Math.min(6,fixture.records.filter(r=>r.kind==='vulnerability').length));
+    await page.goto(base+'/#explorer');await page.locator('[data-ioc-type="hash"]').click();await page.locator('#ioc-search').fill(hash.value);await page.locator('#ioc-results a').click();await page.locator('#detail-dialog[open]').waitFor();await page.goBack();await page.waitForFunction(()=>!document.querySelector('dialog[open]'));assert.equal(new URL(page.url()).hash,'#explorer');
+    await page.goForward();await page.locator('#detail-dialog[open]').waitFor();assert.equal(await page.locator('#dialog-title').innerText(),hash.title);await page.keyboard.press('Escape');
     await page.goto(base+'/#record?id=missing');await page.getByRole('heading',{name:'Record unavailable',exact:true}).waitFor();await page.keyboard.press('Escape');
     for(const [legacy,hash] of [['explorer.html','#explorer'],['sources.html','#licenses'],['about.html','#methodology'],['record.html?id='+domain.id,'#record?id='+domain.id]]){
       await page.goto(base+'/'+legacy);await page.waitForURL(u=>u.pathname==='/'&&u.hash===hash);await page.locator('#ioc-search').waitFor();if(await page.locator('dialog[open]').count())await page.keyboard.press('Escape');

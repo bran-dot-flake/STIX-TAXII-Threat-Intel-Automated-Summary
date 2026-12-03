@@ -332,7 +332,7 @@ for(const modal of document.querySelectorAll('dialog')) {
   modal.addEventListener('close',()=>{if(!document.querySelector('dialog[open]'))document.documentElement.classList.remove('modal-open');if(modal.returnTarget?.isConnected)modal.returnTarget.focus({preventScroll:true});});
 }
 window.addEventListener('hashchange',()=>{if(data)anchor();});
-window.addEventListener('popstate',()=>{if(data){if(location.hash==='#archive')selectArchive(new URLSearchParams(location.search).get('edition')||archives()[0]?.id,false);document.querySelector('#global-search').value=new URLSearchParams(location.search).get('q')||'';search();anchor();}});
+window.addEventListener('popstate',()=>{if(data){document.querySelectorAll('dialog[open]').forEach(modal=>modal.close());if(location.hash==='#archive')selectArchive(new URLSearchParams(location.search).get('edition')||archives()[0]?.id,false);document.querySelector('#global-search').value=new URLSearchParams(location.search).get('q')||'';search();anchor();}});
 document.querySelector('nav').addEventListener('click',event=>{const a=event.target.closest('a');if(a&&a.hash===location.hash)anchor();});
 try {
   const response=await fetch('./snapshot.json',{cache:'no-cache'});if(!response.ok)throw new Error();data=await response.json();
