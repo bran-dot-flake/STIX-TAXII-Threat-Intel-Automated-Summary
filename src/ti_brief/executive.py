@@ -132,11 +132,28 @@ def eligible(row, start, end):
 
 def package_for(snapshot, start, end):
     healthy = {s["id"] for s in snapshot["sources"] if s["status"] == "ok"}
+    covered = {}
+    for accepted in sorted(snapshot.get("editions", []), key=publication_time):
+        if instant(accepted.get("window_end") or publication_time(accepted)) <= start:
+            for row in accepted["input"]["news"]:
+                covered[row["source_url"]] = row
+
+    def new_development(row):
+        old = covered.get(row["source_url"])
+        if old is None:
+            return True
+        # A rewritten RSS publication clock is not a new development. Reuse of
+        # a source URL requires measured substantive change in this window.
+        return row.get("excerpt") != old.get("excerpt") and changed_in_window(
+            row, start, end
+        )
+
     news = [
         r
         for r in snapshot["news"]
         if r["source"] in healthy
         and eligible(r, start, end)
+        and new_development(r)
         and r.get("category") != "Exploitation watch"
         and r.get("excerpt")
         and meaningful(r)
@@ -809,11 +826,9 @@ def refresh(
             cached = json.loads(
                 (Path(cache_dir) / (key + ".json")).read_text(encoding="utf-8")
             )
-            validate_edition(cached)
+            validate_any_edition(cached)
             if cached["evidence_digest"] == evidence_digest(package):
-                result = edition(
-                    package, cached["plan"], cached["mode"], cached["approval_id"]
-                )
+                result = copy.deepcopy(cached)
         except (OSError, ValueError, KeyError, TypeError):
             pass
     result = result or fallback(package)
