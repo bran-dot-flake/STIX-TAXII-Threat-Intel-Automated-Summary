@@ -1010,6 +1010,642 @@
         }
       ],
       "id": "974507c62f4d073bc6b6385c"
+    },
+    {
+      "evidence_digest": "c6256d55e114162d812f9d353b76ae61890be6726c8eefcfa2393c0692148775",
+      "plan": {
+        "headline": "Cloud, Identity and Email Services Face Known-Exploited Flaws",
+        "overview": [
+          [
+            {
+              "text": "CISA’s latest catalog additions put cloud administration, identity management and webmail on the same exposure-review agenda.",
+              "evidence_ids": [
+                "91ffce1cc2058b47954b5810",
+                "13c232da9ad1af91d81d89b7",
+                "52679e94f2646d3f04c4339f",
+                "f1afbdd37df6e12c0c07b5ee"
+              ]
+            },
+            {
+              "text": "Azure API Management Classic instances are listed for unauthenticated administrative access, while Exchange’s Outlook on the web can run an attacker’s script when a user views a crafted email.",
+              "evidence_ids": [
+                "91ffce1cc2058b47954b5810",
+                "f1afbdd37df6e12c0c07b5ee"
+              ]
+            },
+            {
+              "text": "These are catalog additions, not evidence that each attack began during the reporting week.",
+              "evidence_ids": [
+                "f1afbdd37df6e12c0c07b5ee",
+                "91ffce1cc2058b47954b5810",
+                "13c232da9ad1af91d81d89b7",
+                "52679e94f2646d3f04c4339f",
+                "e31af8284271f65ae2a42e5c"
+              ]
+            }
+          ],
+          [
+            {
+              "text": "PingIDM’s two entries involve script execution by an authenticated user and a separate route around field-level permissions for a lower-privileged user.",
+              "evidence_ids": [
+                "13c232da9ad1af91d81d89b7",
+                "52679e94f2646d3f04c4339f"
+              ]
+            },
+            {
+              "text": "Acronis Backup’s cPanel & WHM plugin and Plesk extension are also listed for authorization weaknesses that can disclose sensitive information.",
+              "evidence_ids": [
+                "e31af8284271f65ae2a42e5c"
+              ]
+            },
+            {
+              "text": "CISA calls for vendor-directed mitigations and an assessment of each asset’s internet exposure; start by checking which listed products your organization uses.",
+              "evidence_ids": [
+                "f1afbdd37df6e12c0c07b5ee",
+                "91ffce1cc2058b47954b5810",
+                "13c232da9ad1af91d81d89b7",
+                "52679e94f2646d3f04c4339f",
+                "e31af8284271f65ae2a42e5c"
+              ]
+            }
+          ]
+        ],
+        "topics": [
+          {
+            "topic_id": "60307a1184481e7c8d9c9a5a",
+            "headline": "Cloud, identity, email and backup exposure",
+            "summary": {
+              "text": "CISA lists Microsoft Exchange, Azure API Management, two PingIDM weaknesses and Acronis Backup integrations; the entries describe different routes to script execution, elevated control or information disclosure.",
+              "evidence_ids": [
+                "f1afbdd37df6e12c0c07b5ee",
+                "91ffce1cc2058b47954b5810",
+                "13c232da9ad1af91d81d89b7",
+                "52679e94f2646d3f04c4339f",
+                "e31af8284271f65ae2a42e5c"
+              ]
+            }
+          }
+        ]
+      },
+      "origin": "editorial",
+      "reviewer": "Codex-assisted source review",
+      "reviewed_at": "2026-12-09T15:41:34+00:00",
+      "claims": [
+        {
+          "claim_digest": "325fb531689eff5166a0064ea0110f9a83844f85200c29c7a2f908b651ce3fb2",
+          "kind": "interpretation",
+          "rationale": "The named entries directly identify cloud administration, identity management and webmail products. This is an inventory-review grouping, not a claim of a shared campaign.",
+          "spans": [
+            {
+              "id": "91ffce1cc2058b47954b5810",
+              "field": "title",
+              "start": 0,
+              "end": 68,
+              "digest": "1554de68f607526eaf2828fd554c56573429333781db0d772ab9af64de9c56ba"
+            },
+            {
+              "id": "91ffce1cc2058b47954b5810",
+              "field": "description",
+              "start": 0,
+              "end": 290,
+              "digest": "0c01ac9fb1600244da0e91951538ec52fab8f3eb971630bf32cda904e5aaba14"
+            },
+            {
+              "id": "91ffce1cc2058b47954b5810",
+              "field": "action",
+              "start": 0,
+              "end": 488,
+              "digest": "13ac1b00879ef3f9b0b1db0302140c32c4a6403c4767e34c6623ddc55eafae52"
+            },
+            {
+              "id": "13c232da9ad1af91d81d89b7",
+              "field": "title",
+              "start": 0,
+              "end": 89,
+              "digest": "fafd9e7795dcab411188c185d148c6fede7eb49b07519e360bb2032b2b1a1cc1"
+            },
+            {
+              "id": "13c232da9ad1af91d81d89b7",
+              "field": "description",
+              "start": 0,
+              "end": 290,
+              "digest": "d1b48148998adafe3d7efa647d73b64af06ccbec5f1ce6d7101d95934ae21e5b"
+            },
+            {
+              "id": "13c232da9ad1af91d81d89b7",
+              "field": "action",
+              "start": 0,
+              "end": 488,
+              "digest": "13ac1b00879ef3f9b0b1db0302140c32c4a6403c4767e34c6623ddc55eafae52"
+            },
+            {
+              "id": "52679e94f2646d3f04c4339f",
+              "field": "title",
+              "start": 0,
+              "end": 72,
+              "digest": "153e675e29e8e2fd78e6b7d29128f541f263843fcf9b761246e14fb830b3e5b5"
+            },
+            {
+              "id": "52679e94f2646d3f04c4339f",
+              "field": "description",
+              "start": 0,
+              "end": 295,
+              "digest": "f2a2e090a2fb56a6afc2d3a2ba135a2bcdb50e8a40ef5ecafe5e6ba1c4316312"
+            },
+            {
+              "id": "52679e94f2646d3f04c4339f",
+              "field": "action",
+              "start": 0,
+              "end": 488,
+              "digest": "13ac1b00879ef3f9b0b1db0302140c32c4a6403c4767e34c6623ddc55eafae52"
+            },
+            {
+              "id": "f1afbdd37df6e12c0c07b5ee",
+              "field": "title",
+              "start": 0,
+              "end": 122,
+              "digest": "4656048cb4a77084f03608286da38c690fa11485b5330f34f7f32c601373fbe8"
+            },
+            {
+              "id": "f1afbdd37df6e12c0c07b5ee",
+              "field": "description",
+              "start": 0,
+              "end": 352,
+              "digest": "30e722bcba89dc7f20d42b273aaf09c62cbed1867ce1d83e0a1629d7a63e8961"
+            },
+            {
+              "id": "f1afbdd37df6e12c0c07b5ee",
+              "field": "action",
+              "start": 0,
+              "end": 488,
+              "digest": "13ac1b00879ef3f9b0b1db0302140c32c4a6403c4767e34c6623ddc55eafae52"
+            }
+          ]
+        },
+        {
+          "claim_digest": "60aa4b46bd3eed031342d14409792daea13a25eb14f13733121c5b542bc83933",
+          "kind": "fact",
+          "rationale": "The Azure description names unauthenticated requests and administrative operations. The Exchange description requires an OWA user to view the crafted message; the paraphrase retains that precondition.",
+          "spans": [
+            {
+              "id": "91ffce1cc2058b47954b5810",
+              "field": "title",
+              "start": 0,
+              "end": 68,
+              "digest": "1554de68f607526eaf2828fd554c56573429333781db0d772ab9af64de9c56ba"
+            },
+            {
+              "id": "91ffce1cc2058b47954b5810",
+              "field": "description",
+              "start": 0,
+              "end": 290,
+              "digest": "0c01ac9fb1600244da0e91951538ec52fab8f3eb971630bf32cda904e5aaba14"
+            },
+            {
+              "id": "91ffce1cc2058b47954b5810",
+              "field": "action",
+              "start": 0,
+              "end": 488,
+              "digest": "13ac1b00879ef3f9b0b1db0302140c32c4a6403c4767e34c6623ddc55eafae52"
+            },
+            {
+              "id": "f1afbdd37df6e12c0c07b5ee",
+              "field": "title",
+              "start": 0,
+              "end": 122,
+              "digest": "4656048cb4a77084f03608286da38c690fa11485b5330f34f7f32c601373fbe8"
+            },
+            {
+              "id": "f1afbdd37df6e12c0c07b5ee",
+              "field": "description",
+              "start": 0,
+              "end": 352,
+              "digest": "30e722bcba89dc7f20d42b273aaf09c62cbed1867ce1d83e0a1629d7a63e8961"
+            },
+            {
+              "id": "f1afbdd37df6e12c0c07b5ee",
+              "field": "action",
+              "start": 0,
+              "end": 488,
+              "digest": "13ac1b00879ef3f9b0b1db0302140c32c4a6403c4767e34c6623ddc55eafae52"
+            }
+          ]
+        },
+        {
+          "claim_digest": "2fc34da6c05de5a4f1e29f3879757a89cc74a20565bf30d77d8741c362fb7440",
+          "kind": "interpretation",
+          "rationale": "Catalog addition dates establish catalog timing. Neither the descriptions nor their dates establish the first attack dates or a local incident.",
+          "spans": [
+            {
+              "id": "f1afbdd37df6e12c0c07b5ee",
+              "field": "title",
+              "start": 0,
+              "end": 122,
+              "digest": "4656048cb4a77084f03608286da38c690fa11485b5330f34f7f32c601373fbe8"
+            },
+            {
+              "id": "f1afbdd37df6e12c0c07b5ee",
+              "field": "description",
+              "start": 0,
+              "end": 352,
+              "digest": "30e722bcba89dc7f20d42b273aaf09c62cbed1867ce1d83e0a1629d7a63e8961"
+            },
+            {
+              "id": "f1afbdd37df6e12c0c07b5ee",
+              "field": "action",
+              "start": 0,
+              "end": 488,
+              "digest": "13ac1b00879ef3f9b0b1db0302140c32c4a6403c4767e34c6623ddc55eafae52"
+            },
+            {
+              "id": "91ffce1cc2058b47954b5810",
+              "field": "title",
+              "start": 0,
+              "end": 68,
+              "digest": "1554de68f607526eaf2828fd554c56573429333781db0d772ab9af64de9c56ba"
+            },
+            {
+              "id": "91ffce1cc2058b47954b5810",
+              "field": "description",
+              "start": 0,
+              "end": 290,
+              "digest": "0c01ac9fb1600244da0e91951538ec52fab8f3eb971630bf32cda904e5aaba14"
+            },
+            {
+              "id": "91ffce1cc2058b47954b5810",
+              "field": "action",
+              "start": 0,
+              "end": 488,
+              "digest": "13ac1b00879ef3f9b0b1db0302140c32c4a6403c4767e34c6623ddc55eafae52"
+            },
+            {
+              "id": "13c232da9ad1af91d81d89b7",
+              "field": "title",
+              "start": 0,
+              "end": 89,
+              "digest": "fafd9e7795dcab411188c185d148c6fede7eb49b07519e360bb2032b2b1a1cc1"
+            },
+            {
+              "id": "13c232da9ad1af91d81d89b7",
+              "field": "description",
+              "start": 0,
+              "end": 290,
+              "digest": "d1b48148998adafe3d7efa647d73b64af06ccbec5f1ce6d7101d95934ae21e5b"
+            },
+            {
+              "id": "13c232da9ad1af91d81d89b7",
+              "field": "action",
+              "start": 0,
+              "end": 488,
+              "digest": "13ac1b00879ef3f9b0b1db0302140c32c4a6403c4767e34c6623ddc55eafae52"
+            },
+            {
+              "id": "52679e94f2646d3f04c4339f",
+              "field": "title",
+              "start": 0,
+              "end": 72,
+              "digest": "153e675e29e8e2fd78e6b7d29128f541f263843fcf9b761246e14fb830b3e5b5"
+            },
+            {
+              "id": "52679e94f2646d3f04c4339f",
+              "field": "description",
+              "start": 0,
+              "end": 295,
+              "digest": "f2a2e090a2fb56a6afc2d3a2ba135a2bcdb50e8a40ef5ecafe5e6ba1c4316312"
+            },
+            {
+              "id": "52679e94f2646d3f04c4339f",
+              "field": "action",
+              "start": 0,
+              "end": 488,
+              "digest": "13ac1b00879ef3f9b0b1db0302140c32c4a6403c4767e34c6623ddc55eafae52"
+            },
+            {
+              "id": "e31af8284271f65ae2a42e5c",
+              "field": "title",
+              "start": 0,
+              "end": 60,
+              "digest": "7c525540003610f0962e85558da60be18118f84cb84e113ab5463ddb17d76674"
+            },
+            {
+              "id": "e31af8284271f65ae2a42e5c",
+              "field": "description",
+              "start": 0,
+              "end": 176,
+              "digest": "d0789c4d1ac6b3e913560612c952605a92ec21b419971246cfdd6a32f38c3b62"
+            },
+            {
+              "id": "e31af8284271f65ae2a42e5c",
+              "field": "action",
+              "start": 0,
+              "end": 488,
+              "digest": "13ac1b00879ef3f9b0b1db0302140c32c4a6403c4767e34c6623ddc55eafae52"
+            }
+          ]
+        },
+        {
+          "claim_digest": "cde755016640220b79583c944312fae7ad31489b22a1e6269ec6a15406e22bbe",
+          "kind": "fact",
+          "rationale": "The two descriptions specify different required privilege levels and mechanisms. No unauthenticated execution or successful incident is asserted.",
+          "spans": [
+            {
+              "id": "13c232da9ad1af91d81d89b7",
+              "field": "title",
+              "start": 0,
+              "end": 89,
+              "digest": "fafd9e7795dcab411188c185d148c6fede7eb49b07519e360bb2032b2b1a1cc1"
+            },
+            {
+              "id": "13c232da9ad1af91d81d89b7",
+              "field": "description",
+              "start": 0,
+              "end": 290,
+              "digest": "d1b48148998adafe3d7efa647d73b64af06ccbec5f1ce6d7101d95934ae21e5b"
+            },
+            {
+              "id": "13c232da9ad1af91d81d89b7",
+              "field": "action",
+              "start": 0,
+              "end": 488,
+              "digest": "13ac1b00879ef3f9b0b1db0302140c32c4a6403c4767e34c6623ddc55eafae52"
+            },
+            {
+              "id": "52679e94f2646d3f04c4339f",
+              "field": "title",
+              "start": 0,
+              "end": 72,
+              "digest": "153e675e29e8e2fd78e6b7d29128f541f263843fcf9b761246e14fb830b3e5b5"
+            },
+            {
+              "id": "52679e94f2646d3f04c4339f",
+              "field": "description",
+              "start": 0,
+              "end": 295,
+              "digest": "f2a2e090a2fb56a6afc2d3a2ba135a2bcdb50e8a40ef5ecafe5e6ba1c4316312"
+            },
+            {
+              "id": "52679e94f2646d3f04c4339f",
+              "field": "action",
+              "start": 0,
+              "end": 488,
+              "digest": "13ac1b00879ef3f9b0b1db0302140c32c4a6403c4767e34c6623ddc55eafae52"
+            }
+          ]
+        },
+        {
+          "claim_digest": "8729fec6c735c0074559b150fe3d5a1bed789f98047ad430ad8a2990e07b5f50",
+          "kind": "fact",
+          "rationale": "The exact Acronis description names both integration components and incorrect authorization leading to sensitive information disclosure.",
+          "spans": [
+            {
+              "id": "e31af8284271f65ae2a42e5c",
+              "field": "title",
+              "start": 0,
+              "end": 60,
+              "digest": "7c525540003610f0962e85558da60be18118f84cb84e113ab5463ddb17d76674"
+            },
+            {
+              "id": "e31af8284271f65ae2a42e5c",
+              "field": "description",
+              "start": 0,
+              "end": 176,
+              "digest": "d0789c4d1ac6b3e913560612c952605a92ec21b419971246cfdd6a32f38c3b62"
+            },
+            {
+              "id": "e31af8284271f65ae2a42e5c",
+              "field": "action",
+              "start": 0,
+              "end": 488,
+              "digest": "13ac1b00879ef3f9b0b1db0302140c32c4a6403c4767e34c6623ddc55eafae52"
+            }
+          ]
+        },
+        {
+          "claim_digest": "f4e0edfa926e2d859c677c3f3ee82f7a2457b3e24b9a350e69ab532b203971e8",
+          "kind": "source-guidance",
+          "rationale": "Each requiredAction field directs vendor mitigations and internet-exposure assessment. Inventory comparison is a bounded defensive consideration, not a claim about the reader’s exposure.",
+          "spans": [
+            {
+              "id": "f1afbdd37df6e12c0c07b5ee",
+              "field": "title",
+              "start": 0,
+              "end": 122,
+              "digest": "4656048cb4a77084f03608286da38c690fa11485b5330f34f7f32c601373fbe8"
+            },
+            {
+              "id": "f1afbdd37df6e12c0c07b5ee",
+              "field": "description",
+              "start": 0,
+              "end": 352,
+              "digest": "30e722bcba89dc7f20d42b273aaf09c62cbed1867ce1d83e0a1629d7a63e8961"
+            },
+            {
+              "id": "f1afbdd37df6e12c0c07b5ee",
+              "field": "action",
+              "start": 0,
+              "end": 488,
+              "digest": "13ac1b00879ef3f9b0b1db0302140c32c4a6403c4767e34c6623ddc55eafae52"
+            },
+            {
+              "id": "91ffce1cc2058b47954b5810",
+              "field": "title",
+              "start": 0,
+              "end": 68,
+              "digest": "1554de68f607526eaf2828fd554c56573429333781db0d772ab9af64de9c56ba"
+            },
+            {
+              "id": "91ffce1cc2058b47954b5810",
+              "field": "description",
+              "start": 0,
+              "end": 290,
+              "digest": "0c01ac9fb1600244da0e91951538ec52fab8f3eb971630bf32cda904e5aaba14"
+            },
+            {
+              "id": "91ffce1cc2058b47954b5810",
+              "field": "action",
+              "start": 0,
+              "end": 488,
+              "digest": "13ac1b00879ef3f9b0b1db0302140c32c4a6403c4767e34c6623ddc55eafae52"
+            },
+            {
+              "id": "13c232da9ad1af91d81d89b7",
+              "field": "title",
+              "start": 0,
+              "end": 89,
+              "digest": "fafd9e7795dcab411188c185d148c6fede7eb49b07519e360bb2032b2b1a1cc1"
+            },
+            {
+              "id": "13c232da9ad1af91d81d89b7",
+              "field": "description",
+              "start": 0,
+              "end": 290,
+              "digest": "d1b48148998adafe3d7efa647d73b64af06ccbec5f1ce6d7101d95934ae21e5b"
+            },
+            {
+              "id": "13c232da9ad1af91d81d89b7",
+              "field": "action",
+              "start": 0,
+              "end": 488,
+              "digest": "13ac1b00879ef3f9b0b1db0302140c32c4a6403c4767e34c6623ddc55eafae52"
+            },
+            {
+              "id": "52679e94f2646d3f04c4339f",
+              "field": "title",
+              "start": 0,
+              "end": 72,
+              "digest": "153e675e29e8e2fd78e6b7d29128f541f263843fcf9b761246e14fb830b3e5b5"
+            },
+            {
+              "id": "52679e94f2646d3f04c4339f",
+              "field": "description",
+              "start": 0,
+              "end": 295,
+              "digest": "f2a2e090a2fb56a6afc2d3a2ba135a2bcdb50e8a40ef5ecafe5e6ba1c4316312"
+            },
+            {
+              "id": "52679e94f2646d3f04c4339f",
+              "field": "action",
+              "start": 0,
+              "end": 488,
+              "digest": "13ac1b00879ef3f9b0b1db0302140c32c4a6403c4767e34c6623ddc55eafae52"
+            },
+            {
+              "id": "e31af8284271f65ae2a42e5c",
+              "field": "title",
+              "start": 0,
+              "end": 60,
+              "digest": "7c525540003610f0962e85558da60be18118f84cb84e113ab5463ddb17d76674"
+            },
+            {
+              "id": "e31af8284271f65ae2a42e5c",
+              "field": "description",
+              "start": 0,
+              "end": 176,
+              "digest": "d0789c4d1ac6b3e913560612c952605a92ec21b419971246cfdd6a32f38c3b62"
+            },
+            {
+              "id": "e31af8284271f65ae2a42e5c",
+              "field": "action",
+              "start": 0,
+              "end": 488,
+              "digest": "13ac1b00879ef3f9b0b1db0302140c32c4a6403c4767e34c6623ddc55eafae52"
+            }
+          ]
+        },
+        {
+          "claim_digest": "68ce7e4a57446e99055d375437229fec85b3e014a9717e223b7c9e54d0e7e504",
+          "kind": "fact",
+          "rationale": "The five selected entries name these four product areas. Their descriptions support the listed consequences with authentication and user-interaction conditions retained in the overview.",
+          "spans": [
+            {
+              "id": "f1afbdd37df6e12c0c07b5ee",
+              "field": "title",
+              "start": 0,
+              "end": 122,
+              "digest": "4656048cb4a77084f03608286da38c690fa11485b5330f34f7f32c601373fbe8"
+            },
+            {
+              "id": "f1afbdd37df6e12c0c07b5ee",
+              "field": "description",
+              "start": 0,
+              "end": 352,
+              "digest": "30e722bcba89dc7f20d42b273aaf09c62cbed1867ce1d83e0a1629d7a63e8961"
+            },
+            {
+              "id": "f1afbdd37df6e12c0c07b5ee",
+              "field": "action",
+              "start": 0,
+              "end": 488,
+              "digest": "13ac1b00879ef3f9b0b1db0302140c32c4a6403c4767e34c6623ddc55eafae52"
+            },
+            {
+              "id": "91ffce1cc2058b47954b5810",
+              "field": "title",
+              "start": 0,
+              "end": 68,
+              "digest": "1554de68f607526eaf2828fd554c56573429333781db0d772ab9af64de9c56ba"
+            },
+            {
+              "id": "91ffce1cc2058b47954b5810",
+              "field": "description",
+              "start": 0,
+              "end": 290,
+              "digest": "0c01ac9fb1600244da0e91951538ec52fab8f3eb971630bf32cda904e5aaba14"
+            },
+            {
+              "id": "91ffce1cc2058b47954b5810",
+              "field": "action",
+              "start": 0,
+              "end": 488,
+              "digest": "13ac1b00879ef3f9b0b1db0302140c32c4a6403c4767e34c6623ddc55eafae52"
+            },
+            {
+              "id": "13c232da9ad1af91d81d89b7",
+              "field": "title",
+              "start": 0,
+              "end": 89,
+              "digest": "fafd9e7795dcab411188c185d148c6fede7eb49b07519e360bb2032b2b1a1cc1"
+            },
+            {
+              "id": "13c232da9ad1af91d81d89b7",
+              "field": "description",
+              "start": 0,
+              "end": 290,
+              "digest": "d1b48148998adafe3d7efa647d73b64af06ccbec5f1ce6d7101d95934ae21e5b"
+            },
+            {
+              "id": "13c232da9ad1af91d81d89b7",
+              "field": "action",
+              "start": 0,
+              "end": 488,
+              "digest": "13ac1b00879ef3f9b0b1db0302140c32c4a6403c4767e34c6623ddc55eafae52"
+            },
+            {
+              "id": "52679e94f2646d3f04c4339f",
+              "field": "title",
+              "start": 0,
+              "end": 72,
+              "digest": "153e675e29e8e2fd78e6b7d29128f541f263843fcf9b761246e14fb830b3e5b5"
+            },
+            {
+              "id": "52679e94f2646d3f04c4339f",
+              "field": "description",
+              "start": 0,
+              "end": 295,
+              "digest": "f2a2e090a2fb56a6afc2d3a2ba135a2bcdb50e8a40ef5ecafe5e6ba1c4316312"
+            },
+            {
+              "id": "52679e94f2646d3f04c4339f",
+              "field": "action",
+              "start": 0,
+              "end": 488,
+              "digest": "13ac1b00879ef3f9b0b1db0302140c32c4a6403c4767e34c6623ddc55eafae52"
+            },
+            {
+              "id": "e31af8284271f65ae2a42e5c",
+              "field": "title",
+              "start": 0,
+              "end": 60,
+              "digest": "7c525540003610f0962e85558da60be18118f84cb84e113ab5463ddb17d76674"
+            },
+            {
+              "id": "e31af8284271f65ae2a42e5c",
+              "field": "description",
+              "start": 0,
+              "end": 176,
+              "digest": "d0789c4d1ac6b3e913560612c952605a92ec21b419971246cfdd6a32f38c3b62"
+            },
+            {
+              "id": "e31af8284271f65ae2a42e5c",
+              "field": "action",
+              "start": 0,
+              "end": 488,
+              "digest": "13ac1b00879ef3f9b0b1db0302140c32c4a6403c4767e34c6623ddc55eafae52"
+            }
+          ]
+        }
+      ],
+      "id": "926979bf43663898723b3f3d"
     }
   ]
 }

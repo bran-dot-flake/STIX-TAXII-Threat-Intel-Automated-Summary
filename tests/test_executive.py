@@ -132,7 +132,9 @@ class ExecutiveTests(unittest.TestCase):
         s["exported_at"] = "2026-11-17T14:00:00+00:00"
         for row in s["news"]:
             row["published_at"] = "2026-11-13T12:00:00+00:00"
-            row["first_seen"] = row["last_seen"] = "2026-11-17T14:00:00+00:00"
+            row["last_seen"] = "2026-11-17T14:00:00+00:00"
+            row["modified_at"] = row["content_changed_at"] = row["published_at"]
+            row["excerpt"] += " A separately measured source development."
         self.assertIsNotNone(e.candidate(s, CONFIG))
         e.refresh(s, config=CONFIG)
         self.assertEqual(s["collection"]["status"], "withheld")
@@ -359,7 +361,7 @@ class ExecutiveTests(unittest.TestCase):
             self.assertIsNone(result["published_at"])
             self.assertEqual(json.loads(path.read_text())["editions"], [])
 
-    def test_model_unavailable_and_pending_review_never_publish_fallback_excerpts(self):
+    def test_pending_prose_uses_verified_fallback_without_approving_draft(self):
         s = snapshot()
         s["news"][0]["excerpt"] += " Additional context."
         with (
@@ -370,7 +372,13 @@ class ExecutiveTests(unittest.TestCase):
             cache = Path(d) / "cache"
             status, path = self.run_cli(s, cache)
             self.assertEqual(status, 0)
-            self.assertEqual(list(cache.glob("*.json")), [])
+            candidate = json.loads(
+                next(cache.glob("*.json")).read_text(encoding="utf-8")
+            )
+            from ti_brief.weekly_digest import validate_edition
+
+            validate_edition(candidate)
+            self.assertEqual(candidate["version"], 6)
             self.assertEqual(json.loads(path.read_text())["editions"], [])
             self.assertEqual(model.call_count, 1)
         draft = copy.deepcopy(e.fallback(package())["plan"])
@@ -385,7 +393,13 @@ class ExecutiveTests(unittest.TestCase):
             self.assertEqual(self.run_cli(s, cache)[0], 0)
             self.assertEqual(self.run_cli(s, cache)[0], 0)
             self.assertEqual(model.call_count, 1)
-            self.assertEqual(list(cache.glob("*.json")), [])
+            candidate = json.loads(
+                next(cache.glob("*.json")).read_text(encoding="utf-8")
+            )
+            from ti_brief.weekly_digest import validate_edition
+
+            validate_edition(candidate)
+            self.assertEqual(candidate["version"], 6)
             self.assertEqual(len(list((cache / "review").glob("*.json"))), 1)
 
     def test_model_json_uses_free_text_and_raw_draft_cannot_publish(self):

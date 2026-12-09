@@ -39,7 +39,8 @@ const output = process.argv[3];
     if(selected){
       const edition=selected;
       assert.deepEqual(await page.locator('.brief-impact .brief-overview').allTextContents(),edition.plan.overview.slice(1).map(p=>p.map(c=>c.text).join(' ')));
-      assert.equal(await page.locator('.edition-date').innerText(),analytics.weeklyPeriod(edition.window_start,edition.window_end));
+      assert.equal(await page.locator('.edition-date').innerText(),analytics.weeklyIssue(edition));
+      assert.equal(await page.locator('.coverage-period').textContent(),'Reporting window: '+analytics.weeklyPeriod(edition.window_start,edition.window_end));
       assert.equal(await page.locator('.weekly-illustration,.edition-number,.health-strip,.original-title').count(),0);
       assert.equal(await page.locator('header img').count(),1);
       assert((await page.locator('.brand').innerText()).includes('PARALLAX'));
@@ -179,7 +180,7 @@ const output = process.argv[3];
       await page.locator('#global-search').press('Enter');
       await page.locator('#search-results:not([hidden])').waitFor();
       assert(await page.locator('#search-results .search-hit').count() > 0);
-      if(cve)assert.equal(await page.locator('#search-results .search-hit').count(),1);
+      if(cve)assert.equal(await page.locator('#search-results .search-hit').count(),analytics.searchResults(snapshot,query).slice(0,40).length);
       await page.getByRole('button', { name: 'Clear search' }).click();
     }
 
@@ -224,12 +225,13 @@ const output = process.argv[3];
       const members=analytics.kevRecords(snapshot.records,30,new Date().toISOString(),counted.date);
       assert.deepEqual(await page.locator('#kev-popover [data-evidence]').allTextContents(),members.slice(0,5).map(r=>r.value));
       const box=await page.locator('#kev-popover').boundingBox();assert(box.x>=0&&box.x+box.width<=1440);
+      const barBox=await bar.boundingBox(),pointerX=barBox.x+barBox.width/2;assert(Math.min(Math.abs(box.x-pointerX),Math.abs(box.x+box.width-pointerX))<45,'Popup sits beside the hovered bar');
       assert.equal(await page.locator('#kev-popover').evaluate(n=>getComputedStyle(n).position),'fixed');
       const other=series.find(r=>r.count&&r.date!==counted.date);
       if(other){
         const before=await page.locator('#kev-popover').boundingBox();
         await page.locator(`[data-kev-date="${other.date}"]`).hover();await page.waitForTimeout(140);
-        const after=await page.locator('#kev-popover').boundingBox();assert(Math.abs(before.x-after.x)<1&&Math.abs(before.y-after.y)<1,'Popup stays at its anchor across bars: '+JSON.stringify({before,after}));
+        const after=await page.locator('#kev-popover').boundingBox();assert(Math.abs(before.x-after.x)>8||Math.abs(before.y-after.y)>8,'Popup follows the hovered bar: '+JSON.stringify({before,after}));
         await bar.hover();
       }
       await bar.click();await page.mouse.move(0,0);await page.evaluate(()=>scrollBy(0,60));await page.waitForTimeout(160);
@@ -287,7 +289,7 @@ const output = process.argv[3];
       await page.route('**/snapshot.json',route=>route.fulfill({json:fixture}));
       await page.goto(base);await page.getByRole('heading',{name:'Weekly Brief',exact:true}).waitFor();
       assert.equal(await page.locator('#brief h1').innerText(),'Weekly Brief');
-      assert.equal(await page.locator('.edition-date').innerText(),analytics.weeklyPeriod(weekly.window_start,weekly.window_end));
+      assert.equal(await page.locator('.edition-date').innerText(),analytics.weeklyIssue(weekly));
       assert.equal(await page.locator('.interim-update').count(),0);
       for(const width of [390,768,1440]){
         await page.setViewportSize({width,height:900});

@@ -809,6 +809,9 @@ def validate_input(package):
 
 
 def validate_edition(value):
+    if value.get("version")==6:
+        from .weekly_digest import validate_edition as validate_weekly_digest
+        return validate_weekly_digest(value)
     if value.get("version")==5:
         from .synthesis import validate_edition as validate_synthesis
         return validate_synthesis(value)

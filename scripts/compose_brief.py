@@ -34,9 +34,14 @@ def compose_weekly(args, snapshot):
         result = factual_edition(package)
     else:
         result = executive.fallback(package)
+    draft_only = getattr(args, "draft_only", False)
+    from ti_brief.weekly_digest import edition as verified_digest
+
     if result is None and proposal.exists() and not args.retry_draft:
-        print(json.dumps({"status": "weekly-held-for-review", "edition": key}))
-        return 0
+        if draft_only:
+            print(json.dumps({"status": "weekly-held-for-review", "edition": key}))
+            return 0
+        result = verified_digest(package)
     if result is None:
         try:
             provider = os.environ.get("TI_EDITORIAL_PROVIDER", "ollama")
@@ -54,18 +59,21 @@ def compose_weekly(args, snapshot):
                             }
                         )
                     )
-                    return 0
-                atomic_write(
-                    attempt,
-                    json.dumps(
-                        {
-                            "edition": key,
-                            "evidence_digest": proof,
-                            "status": "attempted",
-                        }
+                    if draft_only:
+                        return 0
+                    result = verified_digest(package)
+                if result is None:
+                    atomic_write(
+                        attempt,
+                        json.dumps(
+                            {
+                                "edition": key,
+                                "evidence_digest": proof,
+                                "status": "attempted",
+                            }
+                        )
+                        + "\n",
                     )
-                    + "\n",
-                )
             if provider == "ollama" and Path("/proc/meminfo").exists():
                 mem = dict(
                     line.split(":", 1)
@@ -75,17 +83,18 @@ def compose_weekly(args, snapshot):
                     raise RuntimeError(
                         "Insufficient available memory for editorial inference"
                     )
-            result = executive.compose(
-                Http(timeout=900, retries=0),
-                os.environ.get("OLLAMA_URL", "http://127.0.0.1:11434"),
-                (
-                    os.environ.get("OPENAI_MODEL", "gpt-6.1-sol")
-                    if provider == "openai"
-                    else required("OLLAMA_MODEL")
-                ),
-                package,
-                provider=provider,
-            )
+            if result is None:
+                result = executive.compose(
+                    Http(timeout=900, retries=0),
+                    os.environ.get("OLLAMA_URL", "http://127.0.0.1:11434"),
+                    (
+                        os.environ.get("OPENAI_MODEL", "gpt-6.1-sol")
+                        if provider == "openai"
+                        else required("OLLAMA_MODEL")
+                    ),
+                    package,
+                    provider=provider,
+                )
         except executive.NeedsReview as exc:
             atomic_write(
                 proposal,
@@ -111,14 +120,18 @@ def compose_weekly(args, snapshot):
                     }
                 )
             )
-            return 0
+            if draft_only:
+                return 0
+            result = verified_digest(package)
         except (RuntimeError, ValueError, KeyError, TypeError) as exc:
             print(
                 json.dumps(
                     {"status": "weekly-retained", "error_type": type(exc).__name__}
                 )
             )
-            return 0
+            if draft_only:
+                return 0
+            result = verified_digest(package)
     if getattr(args, "draft_only", False):
         raise ValueError("Private draft cannot update an accepted edition cache")
     atomic_write(

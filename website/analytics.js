@@ -76,9 +76,19 @@ export function weeklyPeriod(start,end) {
   if(!start||!end)return '';
   const a=new Date(start),b=new Date(end);
   const month=d=>d.toLocaleDateString('en-US',{month:'short',timeZone:'UTC'});
-  if(a.getUTCFullYear()===b.getUTCFullYear()&&a.getUTCMonth()===b.getUTCMonth())return `${month(a)} ${a.getUTCDate()}–${b.getUTCDate()}, ${b.getUTCFullYear()}`;
-  if(a.getUTCFullYear()===b.getUTCFullYear())return `${month(a)} ${a.getUTCDate()} – ${month(b)} ${b.getUTCDate()}, ${b.getUTCFullYear()}`;
-  return `${month(a)} ${a.getUTCDate()}, ${a.getUTCFullYear()} – ${month(b)} ${b.getUTCDate()}, ${b.getUTCFullYear()}`;
+  if(a.getUTCFullYear()===b.getUTCFullYear()&&a.getUTCMonth()===b.getUTCMonth())return `${month(a)} ${a.getUTCDate()}–${b.getUTCDate()} ${b.getUTCFullYear()}`;
+  if(a.getUTCFullYear()===b.getUTCFullYear())return `${month(a)} ${a.getUTCDate()} – ${month(b)} ${b.getUTCDate()} ${b.getUTCFullYear()}`;
+  return `${month(a)} ${a.getUTCDate()} ${a.getUTCFullYear()} – ${month(b)} ${b.getUTCDate()} ${b.getUTCFullYear()}`;
+}
+
+// The edition is released after its completed reporting window. Its issue week
+// is distinct from coverage; never relabel evidence as coming from the future.
+export function weeklyIssue(edition) {
+  if(!edition?.window_end)return '';
+  const start=new Date(edition.window_end),end=new Date(start);
+  if(!Number.isFinite(start.getTime()))return '';
+  end.setUTCDate(end.getUTCDate()+7);
+  return weeklyPeriod(start.toISOString(),end.toISOString());
 }
 
 export function reportingTrends(news,days,now) {

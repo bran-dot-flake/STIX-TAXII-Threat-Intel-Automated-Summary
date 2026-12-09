@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {publicationView,visibleHistory,featuredPublication,weeklyPeriod,reportingTrends,weeklyEditions,kevRecords,kevMovingAverage} from '../website/analytics.js';
+import {publicationView,visibleHistory,featuredPublication,weeklyPeriod,weeklyIssue,reportingTrends,weeklyEditions,kevRecords,kevMovingAverage} from '../website/analytics.js';
 import {metrics,dailyKev,kindCounts,matches,groupStories,briefDigest,editorialStories,editionEvidence,evidenceGroups,readerTarget,isRawSource,additionalStories,usefulExcerpt,searchResults,catalogEntries,chartRows} from '../website/analytics.js';
 
 const records=[
@@ -235,9 +235,9 @@ test('research readers only open the matching official publisher',()=>{
 });
 
 test('weekly periods use concise UTC dates across month and year boundaries',()=>{
-  assert.equal(weeklyPeriod('2026-11-02T08:00:00Z','2026-11-09T08:00:00Z'),'Nov 2–9, 2026');
-  assert.equal(weeklyPeriod('2026-10-26T08:00:00Z','2026-11-02T08:00:00Z'),'Oct 26 – Nov 2, 2026');
-  assert.equal(weeklyPeriod('2026-12-28T08:00:00Z','2027-01-04T08:00:00Z'),'Dec 28, 2026 – Jan 4, 2027');
+  assert.equal(weeklyPeriod('2026-11-02T08:00:00Z','2026-11-09T08:00:00Z'),'Nov 2–9 2026');
+  assert.equal(weeklyPeriod('2026-10-26T08:00:00Z','2026-11-02T08:00:00Z'),'Oct 26 – Nov 2 2026');
+  assert.equal(weeklyPeriod('2026-12-28T08:00:00Z','2027-01-04T08:00:00Z'),'Dec 28 2026 – Jan 4 2027');
 });
 
 test('archive uses previous reporting windows, deduplicates revisions and keeps technical data intact',()=>{
@@ -321,4 +321,12 @@ test('definition lookups are curated, bounded and never turn source text into a 
  for(const term of ['PHP','PHP obfuscator','trust risk','code obfuscation','remote code execution','authentication bypass','malware','ransomware','phishing','botnet','LiteLLM','Starlette','post-quantum cryptography']){
    const entry=definition(termKey(term));assert(entry&&entry.text.length>20);assert.equal(new URL(entry.url).protocol,'https:');
  }
+});
+
+test('issue week labels do not change the evidence reporting window',()=>{
+  const edition={window_start:'2026-11-30T08:00:00Z',window_end:'2026-12-07T08:00:00Z'};
+  assert.equal(weeklyIssue(edition),'Dec 7–14 2026');
+  assert.equal(weeklyPeriod(edition.window_start,edition.window_end),'Nov 30 – Dec 7 2026');
+  assert.equal(weeklyIssue({window_end:'2026-12-28T08:00:00Z'}),'Dec 28 2026 – Jan 4 2027');
+  assert.equal(weeklyIssue({window_end:'invalid'}),'');
 });

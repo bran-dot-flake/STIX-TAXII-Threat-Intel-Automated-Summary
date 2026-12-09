@@ -4,7 +4,7 @@ import {editionNumber,recordHref,entityHref,editionHref,lookupRecord} from './ob
 import {definition} from './glossary.js';
 import {highlight,readableText} from './presentation.js';
 import {readerHeadline} from './headlines.js';
-import {metrics, recentKevAdditions, dailyKev, kevMovingAverage, kevRecords, kindCounts, matches, briefDigest, editionEvidence, evidenceGroups, readerTarget, isRawSource, additionalStories, usefulExcerpt, searchResults, catalogEntries, publicationTime, publicationView, visibleHistory, featuredPublication, weeklyPeriod} from './analytics.js';
+import {metrics, recentKevAdditions, dailyKev, kevMovingAverage, kevRecords, kindCounts, matches, briefDigest, editionEvidence, evidenceGroups, readerTarget, isRawSource, additionalStories, usefulExcerpt, searchResults, catalogEntries, publicationTime, publicationView, visibleHistory, featuredPublication, weeklyPeriod, weeklyIssue} from './analytics.js';
 
 mountChrome('home');
 const main = document.querySelector('main');
@@ -86,7 +86,7 @@ function supportingEvidence(source) {
   const topics=source.input?source.topics:briefDigest(source);
   const groups=evidenceGroups(rows,topics);
   if(!groups.length)return '';
-  return `<details class="supporting-evidence"><summary>Supporting evidence</summary><div class="evidence-groups">${groups.map(group=>`<section class="evidence-group" data-group="${e(group.key)}"><h3>${e(group.label)} <small>${group.records.length} ${e(group.unit)}${group.records.length===1?'':'s'}</small></h3><div class="group-records">${group.records.map(recordEvidence).join('')}${group.context_ids.map(id=>{const node=source.input?.context.find(r=>r.id===id);return node?`<p class="topic-sources">${link(node.url,`${node.external_id} · ${node.name}`)}</p>`:''}).join('')}</div></section>`).join('')}</div></details>`;
+  return `<details class="supporting-evidence"><summary>Supporting evidence</summary>${source.input?`<p class="source-line coverage-period">Reporting window: ${e(weeklyPeriod(source.window_start,source.window_end))}</p>`:''}<div class="evidence-groups">${groups.map(group=>`<section class="evidence-group" data-group="${e(group.key)}"><h3>${e(group.label)} <small>${group.records.length} ${e(group.unit)}${group.records.length===1?'':'s'}</small></h3><div class="group-records">${group.records.map(recordEvidence).join('')}${group.context_ids.map(id=>{const node=source.input?.context.find(r=>r.id===id);return node?`<p class="topic-sources">${link(node.url,`${node.external_id} · ${node.name}`)}</p>`:''}).join('')}</div></section>`).join('')}</div></details>`;
 }
 
 const archives = () => visibleHistory(data);
@@ -94,9 +94,9 @@ const editionLabel = edition => edition.publication_kind==='weekly'?'Weekly edit
 function opening(edition) {
   if(!edition)return `<div class="section-head"><h1>Weekly Brief</h1></div>${empty('No accepted weekly brief is available yet.')}`;
   const topics=editorialTopics(edition),rows=editionRows(edition);
-  const actions=[...new Set(rows.map(r=>r.action).filter(a=>a&&a!=='Review indicator against local telemetry before taking action.'))];
+  const actions=edition.version===6?edition.plan.checks.map(c=>c.text):[...new Set(rows.map(r=>r.source==='cisa-kev'&&r.action?.includes('vendor instructions')&&r.action.includes('internet exposure')?'CISA calls for vendor-directed mitigations and an assessment of each asset’s internet exposure. Consult each advisory for its detailed requirements.':r.action).filter(a=>a&&a!=='Review indicator against local telemetry before taking action.'))];
   const pending=data.collection?.weekly_window_end&&Date.parse(data.collection.weekly_window_end)>Date.parse(edition.window_end);
-  return `<div class="section-head"><h1>Weekly Brief</h1><time class="edition-date">${e(weeklyPeriod(edition.window_start,edition.window_end))}</time></div><div class="brief-grid"><section class="brief-developments"><h2>What’s new</h2>${topics.map((topic,index)=>`<article><h3>${e(topic.headline)}</h3><p class="brief-overview">${highlight(index===0?prose(edition.plan.overview[0]):topic.summary||description(topic.records[0]||{}))}</p><div class="topic-sources">${readerLinks(topic.records)}</div></article>`).join('')}</section><section class="brief-impact"><h2>What it affects</h2>${edition.plan.overview.slice(1).map(p=>`<p class="brief-overview">${highlight(prose(p))}</p>`).join('')||empty('No additional impact assessment is supported by this edition.')}<h2 class="check-heading">What to check</h2>${actions.length?actions.slice(0,2).map(action=>`<p>${e(action)}</p>`).join(''):'<p>Check whether the reported products or services are used in your environment, then review the linked source before taking action.</p>'}</section></div>${supportingEvidence(edition)}${pending?'<p class="brief-status">Next weekly brief pending. Daily intelligence continues below.</p>':''}`;
+  return `<div class="section-head"><h1>Weekly Brief</h1><time class="edition-date">${e(weeklyIssue(edition))}</time></div><div class="brief-grid"><section class="brief-developments"><h2>What’s new</h2>${topics.map((topic,index)=>`<article><h3>${e(topic.headline)}</h3><p class="brief-overview">${highlight(index===0?prose(edition.plan.overview[0]):topic.summary||description(topic.records[0]||{}))}</p><div class="topic-sources">${readerLinks(topic.records)}</div></article>`).join('')}</section><section class="brief-impact"><h2>What it affects</h2>${edition.plan.overview.slice(1).map(p=>`<p class="brief-overview">${highlight(prose(p))}</p>`).join('')||empty('No additional impact assessment is supported by this edition.')}<h2 class="check-heading">What to check</h2>${actions.length?actions.slice(0,2).map(action=>`<p>${e(action)}</p>`).join(''):'<p>Check whether the reported products or services are used in your environment, then review the linked source before taking action.</p>'}</section></div>${supportingEvidence(edition)}${pending?'<p class="brief-status">Next weekly brief pending. Daily intelligence continues below.</p>':''}`;
 }
 
 function archiveCards(history){return `<div class="archive-grid">${history.map(row=>`<a class="archive-card" data-archive="${e(row.id)}" href="${editionHref(row.id)}" ${row.id===selectedArchiveId?'aria-current="true"':''}><span>No. ${e(editionNumber(row))} · ${e(weeklyPeriod(row.window_start,row.window_end))}</span><strong>${e(row.headline||row.topics[0]?.headline||'Weekly topic')}</strong></a>`).join('')}</div>`;}
@@ -153,31 +153,37 @@ function trend() {
   document.querySelectorAll('[data-height]').forEach(el=>el.style.height=`${el.dataset.height}%`);
 }
 
-let chartAnchor=null,chartPinned=false,chartPlacement=null,chartHideTimer,chartFrame;
-function hideChart(){clearTimeout(chartHideTimer);const panel=document.querySelector('#kev-popover');if(panel){panel.hidden=true;panel.removeAttribute('data-active');}chartAnchor?.setAttribute('aria-expanded','false');chartAnchor=null;chartPinned=false;chartPlacement=null;}
+let chartAnchor=null,chartPinned=false,chartPointer=null,chartHideTimer,chartFrame;
+function hideChart(){clearTimeout(chartHideTimer);const panel=document.querySelector('#kev-popover');if(panel){panel.hidden=true;panel.removeAttribute('data-active');}chartAnchor?.setAttribute('aria-expanded','false');chartAnchor=null;chartPinned=false;chartPointer=null;}
 function positionChart(){
-  const panel=document.querySelector('#kev-popover'),plot=document.querySelector('.bar-chart');
-  if(!chartAnchor||panel.hidden||!plot)return;
-  const anchor=plot.getBoundingClientRect(),box=panel.getBoundingClientRect();
-  if(anchor.bottom<0||anchor.top>innerHeight){hideChart();return;}
-  // Pick one side per hover session; every bar shares this chart-relative anchor.
+  const panel=document.querySelector('#kev-popover');
+  if(!chartAnchor||panel.hidden)return;
+  const bar=chartAnchor.getBoundingClientRect(),box=panel.getBoundingClientRect();
   const headerBottom=Math.max(0,document.querySelector('.site-header').getBoundingClientRect().bottom);
-  chartPlacement ||= anchor.top>=box.height+headerBottom+24?'above':'below';
-  panel.style.left=Math.max(12,Math.min(innerWidth-box.width-12,anchor.right-box.width))+'px';
-  const top=chartPlacement==='above'?anchor.top-box.height-12:anchor.bottom+12;
+  if(bar.bottom<headerBottom||bar.top>innerHeight){hideChart();return;}
+  const x=chartPointer?bar.left+chartPointer.x:bar.left+bar.width/2;
+  const y=chartPointer?bar.top+chartPointer.y:bar.top+Math.min(20,bar.height/2);
+  // Prefer beside the pointer; flip at the viewport edge, then clamp once.
+  const left=x+18+box.width<=innerWidth-12?x+18:x-box.width-18;
+  const top=y+14+box.height<=innerHeight-12?y+14:y-box.height-14;
+  panel.style.left=Math.max(12,Math.min(innerWidth-box.width-12,left))+'px';
   panel.style.top=Math.max(headerBottom+12,Math.min(innerHeight-box.height-12,top))+'px';
 }
-function showChart(bar,pin=false){
+
+function showChart(bar,pin=false,pointer=null){
   if(!bar||!data)return;
   clearTimeout(chartHideTimer);
   if(chartPinned&&!pin&&bar!==chartAnchor)return;
+  if(bar!==chartAnchor)chartPointer=null;
+  if(pointer){const bounds=bar.getBoundingClientRect();chartPointer={x:pointer.clientX-bounds.left,y:pointer.clientY-bounds.top};}
   chartAnchor?.setAttribute('aria-expanded','false');chartAnchor=bar;chartPinned=pin||chartPinned;bar.setAttribute('aria-expanded','true');
   const rows=kevRecords(data.records,period,chartAsOf,bar.dataset.kevDate);
   const panel=document.querySelector('#kev-popover');
   panel.innerHTML=`<h3 id="kev-popover-title">${e(date(bar.dataset.kevDate))} — ${rows.length} addition${rows.length===1?'':'s'}</h3>${rows.length?`<ul>${rows.slice(0,5).map(r=>`<li><button class="link" data-evidence="${e(r.id)}">${e(r.value)}</button><span>${e(r.title.replace(/ Vulnerability$/,''))}</span></li>`).join('')}</ul>`:'<p>No catalog additions.</p>'}${rows.length>5?`<button class="link" data-kev-all>View all ${rows.length} additions →</button>`:''}`;
   panel.hidden=false;panel.dataset.active='true';positionChart();
 }
-main.addEventListener('pointerover',event=>{const bar=event.target.closest('[data-kev-date]');if(bar&&event.pointerType!=='touch')showChart(bar);if(event.target.closest('#kev-popover'))clearTimeout(chartHideTimer);});
+main.addEventListener('pointerover',event=>{const bar=event.target.closest('[data-kev-date]');if(bar&&event.pointerType!=='touch')showChart(bar,false,event);if(event.target.closest('#kev-popover'))clearTimeout(chartHideTimer);});
+main.addEventListener('pointermove',event=>{const bar=event.target.closest('[data-kev-date]');if(bar&&event.pointerType!=='touch'&&!chartPinned){const bounds=bar.getBoundingClientRect();chartPointer={x:event.clientX-bounds.left,y:event.clientY-bounds.top};cancelAnimationFrame(chartFrame);chartFrame=requestAnimationFrame(positionChart);}});
 main.addEventListener('pointerout',event=>{if(event.target.closest('[data-kev-date],#kev-popover')&&!chartPinned)chartHideTimer=setTimeout(hideChart,240);});
 main.addEventListener('focusin',event=>{const bar=event.target.closest('[data-kev-date]');if(bar)showChart(bar);});
 main.addEventListener('keydown',event=>{const bar=event.target.closest('[data-kev-date]');if(bar&&event.key==='ArrowDown'){event.preventDefault();showChart(bar,true);document.querySelector('#kev-popover button')?.focus();}});
