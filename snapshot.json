@@ -5459,6 +5459,240 @@
   "editions": [
     {
       "version": 3,
+      "id": "e041e66c769bf53b38ef7f64",
+      "publication_kind": "weekly",
+      "generated_at": "2026-12-09T08:07:28+00:00",
+      "published_at": "2026-12-09T15:45:32+00:00",
+      "revised_at": null,
+      "window_start": "2026-11-30T08:00:00+00:00",
+      "window_end": "2026-12-07T08:00:00+00:00",
+      "input_digest": "ff34217476f13a6c1aee5fd2f114b43da5bdaad5368f661261d5b19a1b2b8c7b",
+      "input": {
+        "generated_at": "2026-12-09T08:07:28+00:00",
+        "sources": [
+          {
+            "id": "cisa-kev",
+            "status": "ok",
+            "attempted_at": "2026-12-09T08:07:28+00:00",
+            "last_success_at": "2026-12-09T08:07:28+00:00"
+          },
+          {
+            "id": "circl-osint",
+            "status": "ok",
+            "attempted_at": "2026-12-09T08:07:28+00:00",
+            "last_success_at": "2026-12-09T08:07:28+00:00"
+          },
+          {
+            "id": "cisa-advisories",
+            "status": "ok",
+            "attempted_at": "2026-12-09T08:07:28+00:00",
+            "last_success_at": "2026-12-09T08:07:28+00:00"
+          },
+          {
+            "id": "cert-eu",
+            "status": "ok",
+            "attempted_at": "2026-12-09T08:07:28+00:00",
+            "last_success_at": "2026-12-09T08:07:28+00:00"
+          },
+          {
+            "id": "ncsc-uk",
+            "status": "ok",
+            "attempted_at": "2026-12-09T08:07:28+00:00",
+            "last_success_at": "2026-12-09T08:07:28+00:00"
+          },
+          {
+            "id": "sans-isc",
+            "status": "ok",
+            "attempted_at": "2026-12-09T08:07:28+00:00",
+            "last_success_at": "2026-12-09T08:07:28+00:00"
+          },
+          {
+            "id": "cisco-talos",
+            "status": "ok",
+            "attempted_at": "2026-12-09T08:07:28+00:00",
+            "last_success_at": "2026-12-09T08:07:28+00:00"
+          },
+          {
+            "id": "google-gti",
+            "status": "ok",
+            "attempted_at": "2026-12-09T08:07:28+00:00",
+            "last_success_at": "2026-12-09T08:07:28+00:00"
+          }
+        ],
+        "records": [
+          {
+            "id": "f1afbdd37df6e12c0c07b5ee",
+            "source": "cisa-kev",
+            "source_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+            "kind": "vulnerability",
+            "value": "CVE-2026-145693",
+            "title": "Microsoft Exchange Server Improper Neutralization of Input During Web Page Generation (Cross-site Scripting) Vulnerability",
+            "description": "Microsoft Exchange Server contains an improper neutralization of input during web page generation vulnerability in Outlook on the web. An unauthenticated attacker can send a specially crafted email that, when viewed by a user in OWA, can execute attacker-controlled script in the user's session, allowing the attacker to read or send mail as that user.",
+            "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+            "published_at": "2026-12-07",
+            "first_seen": "2026-12-08T08:10:27+00:00",
+            "last_seen": "2026-12-09T08:07:28+00:00"
+          },
+          {
+            "id": "91ffce1cc2058b47954b5810",
+            "source": "cisa-kev",
+            "source_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+            "kind": "vulnerability",
+            "value": "CVE-2026-139934",
+            "title": "Microsoft Azure API Management Incorrect Authorization Vulnerability",
+            "description": "Microsoft Azure API Management contains an incorrect authorization vulnerability that allows an unauthenticated remote attacker to send specially crafted requests to affected APIM Classic instances and perform unauthorized administrative operations, including secrets-management operations.",
+            "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+            "published_at": "2026-12-04",
+            "first_seen": "2026-12-05T08:09:12+00:00",
+            "last_seen": "2026-12-09T08:07:28+00:00"
+          },
+          {
+            "id": "52679e94f2646d3f04c4339f",
+            "source": "cisa-kev",
+            "source_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+            "kind": "vulnerability",
+            "value": "CVE-2026-80326",
+            "title": "Ping Identity PingIDM Improper Preservation of Permissions Vulnerability",
+            "description": "Ping Identity PingIDM contains an improper preservation of permissions vulnerability that allows a lower privileged user to bypass field-level access controls through managed object copying. This could allow a user to obtain elevated privileges or gain unauthorized control over the application.",
+            "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+            "published_at": "2026-12-04",
+            "first_seen": "2026-12-05T08:09:12+00:00",
+            "last_seen": "2026-12-09T08:07:28+00:00"
+          },
+          {
+            "id": "13c232da9ad1af91d81d89b7",
+            "source": "cisa-kev",
+            "source_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+            "kind": "vulnerability",
+            "value": "CVE-2026-80325",
+            "title": "Ping Identity PingIDM Incorrect Permission Assignment for Critical Resource Vulnerability",
+            "description": "Ping Identity PingIDM contains an incorrect permission assignment for critical resource vulnerability that allows an authenticated user to use policy object validation to execute arbitrary scripts on the IDM server. This could allow a user to gain unauthorized control over the application.",
+            "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+            "published_at": "2026-12-04",
+            "first_seen": "2026-12-05T08:09:12+00:00",
+            "last_seen": "2026-12-09T08:07:28+00:00"
+          },
+          {
+            "id": "e31af8284271f65ae2a42e5c",
+            "source": "cisa-kev",
+            "source_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+            "kind": "vulnerability",
+            "value": "CVE-2026-87887",
+            "title": "Acronis Acronis Backup Incorrect Authorization Vulnerability",
+            "description": "Acronis Backup plugin for cPanel & WHM and Acronis Backup extension for Plesk contain an incorrect authorization vulnerability that allows for sensitive information disclosure.",
+            "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+            "published_at": "2026-12-03",
+            "first_seen": "2026-12-04T08:08:54+00:00",
+            "last_seen": "2026-12-09T08:07:28+00:00"
+          }
+        ],
+        "news": [],
+        "updates": [],
+        "context": [],
+        "publication_kind": "weekly",
+        "window_start": "2026-11-30T08:00:00+00:00",
+        "window_end": "2026-12-07T08:00:00+00:00",
+        "covered_story_ids": [],
+        "executive_version": 2
+      },
+      "topics": [
+        {
+          "id": "60307a1184481e7c8d9c9a5a",
+          "evidence_ids": [
+            "13c232da9ad1af91d81d89b7",
+            "52679e94f2646d3f04c4339f",
+            "91ffce1cc2058b47954b5810",
+            "e31af8284271f65ae2a42e5c",
+            "f1afbdd37df6e12c0c07b5ee"
+          ],
+          "kind": "catalog",
+          "freshness": "catalog-added",
+          "published_at": "2026-12-07",
+          "context_ids": [],
+          "headline": "Cloud, identity, email and backup exposure"
+        }
+      ],
+      "headline": "Cloud, Identity and Email Services Face Known-Exploited Flaws",
+      "plan": {
+        "headline": "Cloud, Identity and Email Services Face Known-Exploited Flaws",
+        "overview": [
+          [
+            {
+              "text": "CISA’s latest catalog additions put cloud administration, identity management and webmail on the same exposure-review agenda.",
+              "evidence_ids": [
+                "91ffce1cc2058b47954b5810",
+                "13c232da9ad1af91d81d89b7",
+                "52679e94f2646d3f04c4339f",
+                "f1afbdd37df6e12c0c07b5ee"
+              ]
+            },
+            {
+              "text": "Azure API Management Classic instances are listed for unauthenticated administrative access, while Exchange’s Outlook on the web can run an attacker’s script when a user views a crafted email.",
+              "evidence_ids": [
+                "91ffce1cc2058b47954b5810",
+                "f1afbdd37df6e12c0c07b5ee"
+              ]
+            },
+            {
+              "text": "These are catalog additions, not evidence that each attack began during the reporting week.",
+              "evidence_ids": [
+                "f1afbdd37df6e12c0c07b5ee",
+                "91ffce1cc2058b47954b5810",
+                "13c232da9ad1af91d81d89b7",
+                "52679e94f2646d3f04c4339f",
+                "e31af8284271f65ae2a42e5c"
+              ]
+            }
+          ],
+          [
+            {
+              "text": "PingIDM’s two entries involve script execution by an authenticated user and a separate route around field-level permissions for a lower-privileged user.",
+              "evidence_ids": [
+                "13c232da9ad1af91d81d89b7",
+                "52679e94f2646d3f04c4339f"
+              ]
+            },
+            {
+              "text": "Acronis Backup’s cPanel & WHM plugin and Plesk extension are also listed for authorization weaknesses that can disclose sensitive information.",
+              "evidence_ids": [
+                "e31af8284271f65ae2a42e5c"
+              ]
+            },
+            {
+              "text": "CISA calls for vendor-directed mitigations and an assessment of each asset’s internet exposure; start by checking which listed products your organization uses.",
+              "evidence_ids": [
+                "f1afbdd37df6e12c0c07b5ee",
+                "91ffce1cc2058b47954b5810",
+                "13c232da9ad1af91d81d89b7",
+                "52679e94f2646d3f04c4339f",
+                "e31af8284271f65ae2a42e5c"
+              ]
+            }
+          ]
+        ],
+        "topics": [
+          {
+            "topic_id": "60307a1184481e7c8d9c9a5a",
+            "headline": "Cloud, identity, email and backup exposure",
+            "summary": {
+              "text": "CISA lists Microsoft Exchange, Azure API Management, two PingIDM weaknesses and Acronis Backup integrations; the entries describe different routes to script execution, elevated control or information disclosure.",
+              "evidence_ids": [
+                "f1afbdd37df6e12c0c07b5ee",
+                "91ffce1cc2058b47954b5810",
+                "13c232da9ad1af91d81d89b7",
+                "52679e94f2646d3f04c4339f",
+                "e31af8284271f65ae2a42e5c"
+              ]
+            }
+          }
+        ]
+      },
+      "mode": "deterministic-fallback",
+      "approval_id": "926979bf43663898723b3f3d",
+      "evidence_digest": "c6256d55e114162d812f9d353b76ae61890be6726c8eefcfa2393c0692148775"
+    },
+    {
+      "version": 3,
       "id": "f9bdd777d5366728153d1671",
       "publication_kind": "weekly",
       "generated_at": "2026-11-30T08:07:28+00:00",
@@ -6535,6 +6769,15 @@
   ],
   "illustrations": [
     {
+      "version": 1,
+      "edition_id": "e041e66c769bf53b38ef7f64",
+      "lead_digest": "7a3e610e5a1d736d4d92336ee13b24ec1eaa94902cbd7ccb4e607ec32acc0323",
+      "kind": "exploitation",
+      "alt": "Conceptual illustration of an exposed system and a security weakness.",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 400\" fill=\"none\" stroke=\"#e9e7dd\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"155\" y=\"90\" width=\"300\" height=\"215\" rx=\"9\" /><path d=\"M 195 330 H 415 M 305 305 V 330 M 170 270 H 440\" stroke=\"#e9e7dd\" /><path d=\"M 320 125 L 285 185 L 320 195 L 290 246\" stroke=\"#ee9468\" /><circle cx=\"465\" cy=\"120\" r=\"38\" stroke=\"#ee9468\" /><path d=\"M 465 99 V 124 M 465 138 V 140\" stroke=\"#ee9468\" /></svg>",
+      "digest": "60fe697cbf240535a0a93cd2ae08d55b63cb83389978dbb4e401efdd1c2b0689"
+    },
+    {
       "version": 2,
       "edition_id": "f9bdd777d5366728153d1671",
       "lead_digest": "b31bd62a348f3bfdd62e95fbd6fb50405b483629442163ff7ee540f38619836f",
@@ -6573,8 +6816,8 @@
   ],
   "collection": {
     "checked_at": "2026-12-09T08:07:28+00:00",
-    "status": "ready",
-    "last_substantive_at": "2026-11-30T08:07:47+00:00",
+    "status": "published",
+    "last_substantive_at": "2026-12-09T15:45:32+00:00",
     "weekly_window_end": "2026-12-07T08:00:00+00:00"
   }
 }
