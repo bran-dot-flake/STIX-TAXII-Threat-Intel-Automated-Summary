@@ -5675,6 +5675,457 @@
   },
   "editions": [
     {
+      "version": 6,
+      "id": "66dc6dfdaa03d727e786bcc4",
+      "publication_kind": "weekly",
+      "generated_at": "2026-12-14T08:07:35+00:00",
+      "published_at": "2026-12-14T08:08:09+00:00",
+      "revised_at": null,
+      "window_start": "2026-12-07T08:00:00+00:00",
+      "window_end": "2026-12-14T08:00:00+00:00",
+      "input_digest": "00b86e348acabfda60bd5aa5479b738f53d90454fb88abf9461bfdc9e6984d63",
+      "input": {
+        "generated_at": "2026-12-14T08:07:35+00:00",
+        "sources": [
+          {
+            "id": "cisa-kev",
+            "status": "ok",
+            "attempted_at": "2026-12-14T08:07:35+00:00",
+            "last_success_at": "2026-12-14T08:07:35+00:00"
+          },
+          {
+            "id": "circl-osint",
+            "status": "ok",
+            "attempted_at": "2026-12-14T08:07:35+00:00",
+            "last_success_at": "2026-12-14T08:07:35+00:00"
+          },
+          {
+            "id": "cisa-advisories",
+            "status": "ok",
+            "attempted_at": "2026-12-14T08:07:35+00:00",
+            "last_success_at": "2026-12-14T08:07:35+00:00"
+          },
+          {
+            "id": "cert-eu",
+            "status": "cached",
+            "attempted_at": "2026-12-14T08:07:35+00:00",
+            "last_success_at": "2026-12-13T08:07:36+00:00"
+          },
+          {
+            "id": "ncsc-uk",
+            "status": "ok",
+            "attempted_at": "2026-12-14T08:07:35+00:00",
+            "last_success_at": "2026-12-14T08:07:35+00:00"
+          },
+          {
+            "id": "sans-isc",
+            "status": "ok",
+            "attempted_at": "2026-12-14T08:07:35+00:00",
+            "last_success_at": "2026-12-14T08:07:35+00:00"
+          },
+          {
+            "id": "cisco-talos",
+            "status": "ok",
+            "attempted_at": "2026-12-14T08:07:35+00:00",
+            "last_success_at": "2026-12-14T08:07:35+00:00"
+          },
+          {
+            "id": "google-gti",
+            "status": "ok",
+            "attempted_at": "2026-12-14T08:07:35+00:00",
+            "last_success_at": "2026-12-14T08:07:35+00:00"
+          }
+        ],
+        "records": [
+          {
+            "id": "ed2fd5687888a031e6e19657",
+            "source": "cisa-kev",
+            "source_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+            "kind": "vulnerability",
+            "value": "CVE-2026-140097",
+            "title": "Vite Improper Encoding or Escaping of Output Vulnerability",
+            "description": "Vite contains an improper encoding or escaping of output vulnerability that allows an unauthenticated remote attacker to inject code through crafted module identifiers. Successful exploitation can result in arbitrary code execution.",
+            "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+            "published_at": "2026-12-11",
+            "first_seen": "2026-12-12T08:07:15+00:00",
+            "last_seen": "2026-12-14T08:07:35+00:00"
+          },
+          {
+            "id": "fa233fbef092fae13709f87e",
+            "source": "cisa-kev",
+            "source_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+            "kind": "vulnerability",
+            "value": "CVE-2026-105519",
+            "title": "Microsoft Windows Improper Resolution of Path Equivalence Vulnerability",
+            "description": "Microsoft Windows Internet Information Services (IIS) contains an improper resolution of path equivalence vulnerability that allows an unauthenticated attacker to execute code over a network. Successful exploitation requires an affected application to use ASP.NET Forms authentication and configuration-based access restrictions on a protected endpoint.",
+            "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+            "published_at": "2026-12-10",
+            "first_seen": "2026-12-11T08:07:14+00:00",
+            "last_seen": "2026-12-14T08:07:35+00:00"
+          },
+          {
+            "id": "fa079e18da999ad3f87f43e2",
+            "source": "cisa-kev",
+            "source_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+            "kind": "vulnerability",
+            "value": "CVE-2026-136858",
+            "title": "JetBrains TeamCity Authorization Bypass Through User-Controlled Key Vulnerability",
+            "description": "JetBrains TeamCity On-Premises contains an authorization bypass through user-controlled key vulnerability in build-agent registration that allows an unauthenticated remote attacker to impersonate and take over an authorized build agent. Successful exploitation may allow an attacker to intercept builds, access build secrets, and tamper with build results and artifacts.",
+            "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+            "published_at": "2026-12-10",
+            "first_seen": "2026-12-11T08:07:14+00:00",
+            "last_seen": "2026-12-14T08:07:35+00:00"
+          },
+          {
+            "id": "e2abfedd41e44f84380d2662",
+            "source": "cisa-kev",
+            "source_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+            "kind": "vulnerability",
+            "value": "CVE-2026-0342",
+            "title": "Palo Alto PAN-OS Improper Verification of Cryptographic Signature Vulnerability",
+            "description": "Palo Alto Networks PAN-OS contains an improper verification of cryptographic signature vulnerability in SAML authentication that allows an unauthenticated attacker to cause a denial of service or cause the affected firewall to make unauthorized requests to internal services.",
+            "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+            "published_at": "2026-12-10",
+            "first_seen": "2026-12-11T08:07:14+00:00",
+            "last_seen": "2026-12-14T08:07:35+00:00"
+          },
+          {
+            "id": "3d849bf3b5a078152a2228c7",
+            "source": "cisa-kev",
+            "source_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+            "kind": "vulnerability",
+            "value": "CVE-2026-147577",
+            "title": "Fortinet FortiAnalyzer and FortiManager Improper Authentication Vulnerability",
+            "description": "Fortinet FortiAnalyzer and FortiManager contain an improper authentication vulnerability that allows an unauthenticated attacker to execute administrative commands on the affected device via crafted HTTP or HTTPS requests.",
+            "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+            "published_at": "2026-12-10",
+            "first_seen": "2026-12-11T08:07:14+00:00",
+            "last_seen": "2026-12-14T08:07:35+00:00"
+          },
+          {
+            "id": "aea0b261fc848c976519e228",
+            "source": "cisa-kev",
+            "source_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+            "kind": "vulnerability",
+            "value": "CVE-2026-144435",
+            "title": "F5 AI Guardrails and Red Team Server-Side Request Forgery Vulnerability",
+            "description": "F5 AI Guardrails and F5 AI Red Team contains a server-side request forgery vulnerability. When configured with the non-default CAI_MODERATOR_ALLOW_WORKFLOW_PRIVATE_URL setting enabled, an authenticated attacker with high-level administrative access may cause the affected system to send HTTP requests to services on the local network.",
+            "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+            "published_at": "2026-12-09",
+            "first_seen": "2026-12-10T08:08:57+00:00",
+            "last_seen": "2026-12-14T08:07:35+00:00"
+          },
+          {
+            "id": "6a45ccf19b37989c86aa9e77",
+            "source": "cisa-kev",
+            "source_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+            "kind": "vulnerability",
+            "value": "CVE-2026-142748",
+            "title": "Microsoft .NET Framework Code Injection Vulnerability",
+            "description": "Microsoft .NET Framework contains a code injection vulnerability in the ASP.NET dynamic compilation pipeline that allows an unauthenticated attacker to execute arbitrary code via a specially crafted HTTP request path processed by an affected application.",
+            "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+            "published_at": "2026-12-09",
+            "first_seen": "2026-12-10T08:08:57+00:00",
+            "last_seen": "2026-12-14T08:07:35+00:00"
+          },
+          {
+            "id": "5e7b06a9e23218e226c07021",
+            "source": "cisa-kev",
+            "source_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+            "kind": "vulnerability",
+            "value": "CVE-2026-131530",
+            "title": "Cisco Secure Email Gateway Improper Neutralization of Directives in Dynamically Evaluated Code Vulnerability",
+            "description": "Cisco AsyncOS Software for Cisco Secure Email Gateway contains an improper neutralization of directives in dynamically evaluated code vulnerability in the Anti-Spam engine's email-header parsing logic. An unauthenticated remote attacker can send a crafted email containing arbitrary code in certain SMTP headers, which may result in root-level command execution on the underlying operating system.",
+            "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+            "published_at": "2026-12-09",
+            "first_seen": "2026-12-10T08:08:57+00:00",
+            "last_seen": "2026-12-14T08:07:35+00:00"
+          },
+          {
+            "id": "4ccac590593d5fb0de7d9bd0",
+            "source": "cisa-kev",
+            "source_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+            "kind": "vulnerability",
+            "value": "CVE-2026-52910",
+            "title": "Linux Kernel BPF Reuseport Race Condition Vulnerability",
+            "description": "Linux Kernel contains a race condition in the BPF reuseport mechanism due to improper synchronization when a cBPF program is detached while existing readers may still access it. This condition can result in use-after-free and memory corruption. An attacker with local access may exploit the vulnerability to escalate privileges and potentially obtain root-level execution.",
+            "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+            "published_at": "2026-12-09",
+            "first_seen": "2026-12-10T08:08:57+00:00",
+            "last_seen": "2026-12-14T08:07:35+00:00"
+          },
+          {
+            "id": "2720a9c39db8e165e99094cc",
+            "source": "cisa-kev",
+            "source_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+            "kind": "vulnerability",
+            "value": "CVE-2026-145717",
+            "title": "F5 BIG-IP APM Improper Neutralization of Directives in Dynamically Evaluated Code ('Eval Injection') Vulnerability",
+            "description": "F5 BIG-IP Access Policy Manager (APM) contains an improper neutralization of directives in dynamically evaluated code vulnerability when APM is provisioned and a Virtual Desktop Infrastructure (VDI) profile is configured. An unauthenticated remote attacker can send crafted requests that cause the Traffic Management Microkernel (TMM) to execute attacker-supplied code.",
+            "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+            "published_at": "2026-12-09",
+            "first_seen": "2026-12-10T08:08:57+00:00",
+            "last_seen": "2026-12-14T08:07:35+00:00"
+          },
+          {
+            "id": "0e3054afce77828daccca0a4",
+            "source": "cisa-kev",
+            "source_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+            "kind": "vulnerability",
+            "value": "CVE-2026-23871",
+            "title": "Meta Platforms WhatsApp Improper Input Validation Vulnerability",
+            "description": "Meta Platforms WhatsApp contains an improper input validation that could have caused a target's device to reveal its IP information to an attacker if an attacker sent media from an attacker-controlled URL when a crafted Click to WhatsApp ad-reply message was rendered and displayed in a message thread.",
+            "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+            "published_at": "2026-12-09",
+            "first_seen": "2026-12-10T08:08:57+00:00",
+            "last_seen": "2026-12-14T08:07:35+00:00"
+          }
+        ],
+        "news": [
+          {
+            "id": "c0d91ec868b763089b53d1e7",
+            "source": "sans-isc",
+            "source_url": "https://isc.sans.edu/diary/rss/33602",
+            "title": "NemesiIIS Malware Upload, (Thu, Dec 10th)",
+            "excerpt": "Just saw this malware upload hit our honeypot. For the prior update, including links to the new Microsoft emergency patch, see Thursday&#;x26;#;39;s earlier diary.",
+            "published_at": "2026-12-11T00:04:25+00:00",
+            "category": "Malware research",
+            "artwork": "advisory.svg",
+            "publisher": "SANS Technology Institute, Internet Storm Center",
+            "author": "",
+            "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+            "modified_at": null,
+            "first_seen": "2026-12-11T08:07:14+00:00",
+            "last_seen": "2026-12-14T08:07:35+00:00",
+            "content_changed_at": null,
+            "source_id": "https://isc.sans.edu/diary/rss/33602",
+            "references": [
+              "https://isc.sans.edu/diary/rss/33602"
+            ]
+          },
+          {
+            "id": "13201af30ecff296b122eb28",
+            "source": "sans-isc",
+            "source_url": "https://isc.sans.edu/diary/rss/33588",
+            "title": "Microsoft Patch Tuesday: December 2026, (Tue, Dec 8th)",
+            "excerpt": "Microsoft today published patches for 1,329 vulnerabilities. Two of these vulnerabilities are already being exploited, and two others have already been made public. 107 of the vulnerabilities are marked as critical. This continues the recent trend of large Patch Tuesday releases exceeding 1,000 vulnerabilities.",
+            "published_at": "2026-12-08T22:19:54+00:00",
+            "category": "Vulnerability research",
+            "artwork": "advisory.svg",
+            "publisher": "SANS Technology Institute, Internet Storm Center",
+            "author": "",
+            "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+            "modified_at": null,
+            "first_seen": "2026-12-09T08:07:28+00:00",
+            "last_seen": "2026-12-11T08:07:14+00:00",
+            "content_changed_at": null,
+            "source_id": "https://isc.sans.edu/diary/rss/33588",
+            "references": [
+              "https://isc.sans.edu/diary/rss/33588"
+            ]
+          },
+          {
+            "id": "6d41157f4af829dcd8c9194c",
+            "source": "cisco-talos",
+            "source_url": "https://blog.talosintelligence.com/microsoft-patch-tuesday-for-december-2026/",
+            "title": "Microsoft Patch Tuesday for December 2026 — Snort rules and prominent vulnerabilities",
+            "excerpt": "Microsoft has released its monthly security update for December 2026, which includes 1330 vulnerabilities affecting a range of products, including 108 that Microsoft marked as \"critical.\" Microsoft notes that 2 of the vulnerabilities disclosed this month have been exploited in the wild.",
+            "published_at": "2026-12-08T21:47:53+00:00",
+            "category": "Vulnerability research",
+            "artwork": "advisory.svg",
+            "publisher": "Cisco Talos",
+            "author": "Cisco Talos",
+            "license": "https://www.cisco.com/c/en/us/about/legal/terms-conditions.html",
+            "modified_at": null,
+            "first_seen": "2026-12-09T08:07:28+00:00",
+            "last_seen": "2026-12-14T08:07:35+00:00",
+            "content_changed_at": null,
+            "source_id": "6b186e132c78b00001804522",
+            "references": [
+              "https://blog.talosintelligence.com/microsoft-patch-tuesday-for-december-2026/"
+            ]
+          }
+        ],
+        "updates": [],
+        "context": [],
+        "publication_kind": "weekly",
+        "window_start": "2026-12-07T08:00:00+00:00",
+        "window_end": "2026-12-14T08:00:00+00:00",
+        "covered_story_ids": [],
+        "executive_version": 2
+      },
+      "topics": [
+        {
+          "id": "27e071359a5e75ec48873155",
+          "evidence_ids": [
+            "c0d91ec868b763089b53d1e7"
+          ],
+          "kind": "advisory",
+          "freshness": "newly-published",
+          "published_at": "2026-12-11T00:04:25+00:00",
+          "context_ids": [],
+          "headline": "NemesiIIS Malware Upload"
+        },
+        {
+          "id": "73b8052a8846a6cc06f27de7",
+          "evidence_ids": [
+            "13201af30ecff296b122eb28",
+            "6d41157f4af829dcd8c9194c"
+          ],
+          "kind": "advisory",
+          "freshness": "newly-published",
+          "published_at": "2026-12-08T22:19:54+00:00",
+          "context_ids": [],
+          "headline": "Microsoft Patch Tuesday: December 2026"
+        },
+        {
+          "id": "4e5eb98de35568abaae7e534",
+          "evidence_ids": [
+            "3d849bf3b5a078152a2228c7",
+            "aea0b261fc848c976519e228",
+            "e2abfedd41e44f84380d2662",
+            "ed2fd5687888a031e6e19657",
+            "fa079e18da999ad3f87f43e2",
+            "fa233fbef092fae13709f87e"
+          ],
+          "kind": "catalog",
+          "freshness": "catalog-added",
+          "published_at": "2026-12-11",
+          "context_ids": [],
+          "headline": "Known-exploited vulnerabilities to review"
+        }
+      ],
+      "headline": "Weekly exposure review",
+      "plan": {
+        "headline": "Weekly exposure review",
+        "overview": [
+          [
+            {
+              "text": "Selected CISA KEV additions cover 6 vulnerabilities affecting Vite; Microsoft Windows Internet Information Services (IIS); JetBrains TeamCity On-Premises; Palo Alto Networks PAN-OS; Fortinet FortiAnalyzer and FortiManager; F5 AI Guardrails and F5 AI Red Team.",
+              "evidence_ids": [
+                "ed2fd5687888a031e6e19657",
+                "fa233fbef092fae13709f87e",
+                "fa079e18da999ad3f87f43e2",
+                "e2abfedd41e44f84380d2662",
+                "3d849bf3b5a078152a2228c7",
+                "aea0b261fc848c976519e228"
+              ]
+            },
+            {
+              "text": "SANS ISC: “NemesiIIS Malware Upload, (Thu, Dec 10th)”.",
+              "evidence_ids": [
+                "c0d91ec868b763089b53d1e7"
+              ]
+            },
+            {
+              "text": "SANS ISC: “Microsoft Patch Tuesday: December 2026, (Tue, Dec 8th)”.",
+              "evidence_ids": [
+                "13201af30ecff296b122eb28"
+              ]
+            },
+            {
+              "text": "Cisco Talos: “Microsoft Patch Tuesday for December 2026 — Snort rules and prominent vulnerabilities”.",
+              "evidence_ids": [
+                "6d41157f4af829dcd8c9194c"
+              ]
+            }
+          ],
+          [
+            {
+              "text": "CISA describes this exposure: Vite contains an improper encoding or escaping of output vulnerability that allows an unauthenticated remote attacker to inject code through crafted module identifiers. Successful exploitation can result in arbitrary code execution.",
+              "evidence_ids": [
+                "ed2fd5687888a031e6e19657"
+              ]
+            },
+            {
+              "text": "CISA describes this exposure: Microsoft Windows Internet Information Services (IIS) contains an improper resolution of path equivalence vulnerability that allows an unauthenticated attacker to execute code over a network. Successful exploitation requires an affected application to use ASP.NET Forms authentication and configuration-based access restrictions on a protected endpoint.",
+              "evidence_ids": [
+                "fa233fbef092fae13709f87e"
+              ]
+            },
+            {
+              "text": "CISA describes this exposure: JetBrains TeamCity On-Premises contains an authorization bypass through user-controlled key vulnerability in build-agent registration that allows an unauthenticated remote attacker to impersonate and take over an authorized build agent. Successful exploitation may allow an attacker to intercept builds, access build secrets, and tamper with build results and artifacts.",
+              "evidence_ids": [
+                "fa079e18da999ad3f87f43e2"
+              ]
+            },
+            {
+              "text": "CISA describes this exposure: Palo Alto Networks PAN-OS contains an improper verification of cryptographic signature vulnerability in SAML authentication that allows an unauthenticated attacker to cause a denial of service or cause the affected firewall to make unauthorized requests to internal services.",
+              "evidence_ids": [
+                "e2abfedd41e44f84380d2662"
+              ]
+            },
+            {
+              "text": "CISA describes this exposure: Fortinet FortiAnalyzer and FortiManager contain an improper authentication vulnerability that allows an unauthenticated attacker to execute administrative commands on the affected device via crafted HTTP or HTTPS requests.",
+              "evidence_ids": [
+                "3d849bf3b5a078152a2228c7"
+              ]
+            },
+            {
+              "text": "CISA describes this exposure: F5 AI Guardrails and F5 AI Red Team contains a server-side request forgery vulnerability. When configured with the non-default CAI_MODERATOR_ALLOW_WORKFLOW_PRIVATE_URL setting enabled, an authenticated attacker with high-level administrative access may cause the affected system to send HTTP requests to services on the local network.",
+              "evidence_ids": [
+                "aea0b261fc848c976519e228"
+              ]
+            }
+          ]
+        ],
+        "topics": [
+          {
+            "topic_id": "27e071359a5e75ec48873155",
+            "headline": "NemesiIIS Malware Upload",
+            "summary": {
+              "text": "SANS ISC published “NemesiIIS Malware Upload, (Thu, Dec 10th)”.",
+              "evidence_ids": [
+                "c0d91ec868b763089b53d1e7"
+              ]
+            }
+          },
+          {
+            "topic_id": "73b8052a8846a6cc06f27de7",
+            "headline": "Microsoft Patch Tuesday: December 2026",
+            "summary": {
+              "text": "SANS ISC published “Microsoft Patch Tuesday: December 2026, (Tue, Dec 8th)”.",
+              "evidence_ids": [
+                "13201af30ecff296b122eb28",
+                "6d41157f4af829dcd8c9194c"
+              ]
+            }
+          },
+          {
+            "topic_id": "4e5eb98de35568abaae7e534",
+            "headline": "Known-exploited vulnerabilities to review",
+            "summary": {
+              "text": "6 selected catalog additions; check the listed products against your inventory.",
+              "evidence_ids": [
+                "3d849bf3b5a078152a2228c7",
+                "aea0b261fc848c976519e228",
+                "e2abfedd41e44f84380d2662",
+                "ed2fd5687888a031e6e19657",
+                "fa079e18da999ad3f87f43e2",
+                "fa233fbef092fae13709f87e"
+              ]
+            }
+          }
+        ],
+        "checks": [
+          {
+            "text": "CISA calls for vendor-directed mitigations and assessment of each asset’s internet exposure.",
+            "evidence_ids": [
+              "ed2fd5687888a031e6e19657",
+              "fa233fbef092fae13709f87e",
+              "fa079e18da999ad3f87f43e2",
+              "e2abfedd41e44f84380d2662",
+              "3d849bf3b5a078152a2228c7",
+              "aea0b261fc848c976519e228"
+            ]
+          }
+        ]
+      },
+      "mode": "source-grounded-weekly",
+      "approval_id": null,
+      "evidence_digest": "f22ca005279ae39fb50d2ddb52cdc46ebc5ed529041ab87e40ad1f93a813e7ce"
+    },
+    {
       "version": 3,
       "id": "e041e66c769bf53b38ef7f64",
       "publication_kind": "weekly",
@@ -7033,8 +7484,8 @@
   ],
   "collection": {
     "checked_at": "2026-12-14T08:07:35+00:00",
-    "status": "ready",
-    "last_substantive_at": "2026-12-09T15:45:32+00:00",
+    "status": "published",
+    "last_substantive_at": "2026-12-14T08:08:09+00:00",
     "weekly_window_end": "2026-12-14T08:00:00+00:00"
   }
 }
