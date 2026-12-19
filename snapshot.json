@@ -1,59 +1,189 @@
 {
   "schema_version": 7,
   "synthetic": false,
-  "collected_at": "2026-12-18T08:07:53+00:00",
-  "exported_at": "2026-12-18T08:07:53+00:00",
+  "collected_at": "2026-12-19T08:08:51+00:00",
+  "exported_at": "2026-12-19T08:08:51+00:00",
   "sources": [
     {
       "id": "cisa-kev",
       "status": "ok",
-      "attempted_at": "2026-12-18T08:07:53+00:00",
-      "last_success_at": "2026-12-18T08:07:53+00:00"
+      "attempted_at": "2026-12-19T08:08:51+00:00",
+      "last_success_at": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "circl-osint",
       "status": "ok",
-      "attempted_at": "2026-12-18T08:07:53+00:00",
-      "last_success_at": "2026-12-18T08:07:53+00:00"
+      "attempted_at": "2026-12-19T08:08:51+00:00",
+      "last_success_at": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "cisa-advisories",
       "status": "ok",
-      "attempted_at": "2026-12-18T08:07:53+00:00",
-      "last_success_at": "2026-12-18T08:07:53+00:00"
+      "attempted_at": "2026-12-19T08:08:51+00:00",
+      "last_success_at": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "cert-eu",
       "status": "ok",
-      "attempted_at": "2026-12-18T08:07:53+00:00",
-      "last_success_at": "2026-12-18T08:07:53+00:00"
+      "attempted_at": "2026-12-19T08:08:51+00:00",
+      "last_success_at": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "ncsc-uk",
       "status": "ok",
-      "attempted_at": "2026-12-18T08:07:53+00:00",
-      "last_success_at": "2026-12-18T08:07:53+00:00"
+      "attempted_at": "2026-12-19T08:08:51+00:00",
+      "last_success_at": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "sans-isc",
       "status": "ok",
-      "attempted_at": "2026-12-18T08:07:53+00:00",
-      "last_success_at": "2026-12-18T08:07:53+00:00"
+      "attempted_at": "2026-12-19T08:08:51+00:00",
+      "last_success_at": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "cisco-talos",
       "status": "ok",
-      "attempted_at": "2026-12-18T08:07:53+00:00",
-      "last_success_at": "2026-12-18T08:07:53+00:00"
+      "attempted_at": "2026-12-19T08:08:51+00:00",
+      "last_success_at": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "google-gti",
       "status": "ok",
-      "attempted_at": "2026-12-18T08:07:53+00:00",
-      "last_success_at": "2026-12-18T08:07:53+00:00"
+      "attempted_at": "2026-12-19T08:08:51+00:00",
+      "last_success_at": "2026-12-19T08:08:51+00:00"
     }
   ],
   "records": [
+    {
+      "id": "efe03e941bbb2c79a6711ef5",
+      "source": "cisa-kev",
+      "source_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+      "kind": "vulnerability",
+      "value": "CVE-2026-146868",
+      "title": "Mitel MiCollab and MiVoice Unrestricted Upload of File with Dangerous Type Vulnerability",
+      "description": "Mitel MiCollab and MiVoice Business Solution Virtual Instance (MiVB SVI) contain an unrestricted upload of file with dangerous type vulnerability in the MiCollab Client Service component that could allow an authenticated remote attacker to upload a specially crafted file due to insufficient validation of uploaded content. Successful exploitation could allow arbitrary code execution in the context of the web server, potentially resulting in unauthorized access to sensitive information, modification of system configuration and application data, and disruption of services.",
+      "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+      "published_at": "2026-12-18",
+      "first_seen": "2026-12-19T08:08:51+00:00",
+      "last_seen": "2026-12-19T08:08:51+00:00"
+    },
+    {
+      "id": "d31cc08db74ec44a4976bc65",
+      "source": "cisa-kev",
+      "source_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+      "kind": "vulnerability",
+      "value": "CVE-2026-146857",
+      "title": "Mitel MiCollab SQL Injection Vulnerability",
+      "description": "Mitel MiCollab contains a SQL injection vulnerability in the Audio, Web and Video Conferencing (AWV) component that could allow an authenticated remote attacker with administrative privileges to conduct a SQL injection attack due to insufficient input validation. Successful exploitation could allow an attacker to execute arbitrary operating system commands, potentially impacting the confidentiality, integrity, and availability of the system.",
+      "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+      "published_at": "2026-12-18",
+      "first_seen": "2026-12-19T08:08:51+00:00",
+      "last_seen": "2026-12-19T08:08:51+00:00"
+    },
+    {
+      "id": "cc482d874432521839568c63",
+      "source": "cisa-kev",
+      "source_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+      "kind": "vulnerability",
+      "value": "CVE-2026-146888",
+      "title": "Mitel MiCollab OS Command Injection Vulnerability",
+      "description": "Mitel MiCollab contains an OS command injection vulnerability that could allow an unauthenticated remote attacker to execute arbitrary commands on the affected system due to insufficient validation of attacker-controlled input.",
+      "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+      "published_at": "2026-12-18",
+      "first_seen": "2026-12-19T08:08:51+00:00",
+      "last_seen": "2026-12-19T08:08:51+00:00"
+    },
+    {
+      "id": "ab2d4204e5bac7d4575a548c",
+      "source": "cisa-kev",
+      "source_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+      "kind": "vulnerability",
+      "value": "CVE-2026-146879",
+      "title": "Mitel MiCollab Use of Hard-coded Credentials Vulnerability",
+      "description": "Mitel MiCollab contains a use of hard-coded credentials vulnerability in the Audio, Web and Video Conferencing (AWV) component that could allow an unauthenticated remote attacker to gain unauthorized access to conferencing functionality due to embedded service account credentials. Successful exploitation could allow an attacker to create and schedule conferences, resulting in unauthorized use of conferencing resources and access to conference metadata.",
+      "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+      "published_at": "2026-12-18",
+      "first_seen": "2026-12-19T08:08:51+00:00",
+      "last_seen": "2026-12-19T08:08:51+00:00"
+    },
+    {
+      "id": "a4af8d54b0f8e3e123ec47e8",
+      "source": "cisa-kev",
+      "source_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+      "kind": "vulnerability",
+      "value": "CVE-2026-155111",
+      "title": "Mitel MiCollab Initialization of a Resource with an Insecure Default Vulnerability",
+      "description": "Mitel MiCollab contains an initialization of a resource with an insecure default vulnerability in the Audio, Web and Video Conferencing (AWV) component that could allow an unauthenticated attacker to execute pre-staged malicious content due to an insecure web server configuration. Successful exploitation could allow arbitrary code execution in the context of the web server, potentially resulting in access to sensitive information, modification of system configuration and application data, and disruption of services.",
+      "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+      "published_at": "2026-12-18",
+      "first_seen": "2026-12-19T08:08:51+00:00",
+      "last_seen": "2026-12-19T08:08:51+00:00"
+    },
+    {
+      "id": "a2cc0e4f18f9729e9636bc47",
+      "source": "cisa-kev",
+      "source_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+      "kind": "vulnerability",
+      "value": "CVE-2026-146859",
+      "title": "Mitel MiCollab OS Command Injection Vulnerability",
+      "description": "Mitel MiCollab contains an OS command injection vulnerability in the Audio, Web and Video Conferencing (AWV) component that could allow an authenticated remote attacker with administrative privileges to execute arbitrary commands within the context of the system due to improper handling of user-controlled input. Successful exploitation could allow remote code execution, potentially impacting the confidentiality, integrity, and availability of the system.",
+      "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+      "published_at": "2026-12-18",
+      "first_seen": "2026-12-19T08:08:51+00:00",
+      "last_seen": "2026-12-19T08:08:51+00:00"
+    },
+    {
+      "id": "62101c994574176295b62eb0",
+      "source": "cisa-kev",
+      "source_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+      "kind": "vulnerability",
+      "value": "CVE-2026-155112",
+      "title": "Mitel MiCollab OS Command Injection Vulnerability",
+      "description": "Mitel MiCollab contains an OS command injection vulnerability in the Audio, Web and Video Conferencing (AWV) component that could allow an authenticated attacker to execute arbitrary commands within the context of the system due to insufficient parameter sanitization. Successful exploitation could allow the attacker to achieve remote code execution, impacting the confidentiality, integrity, and availability of the system.",
+      "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+      "published_at": "2026-12-18",
+      "first_seen": "2026-12-19T08:08:51+00:00",
+      "last_seen": "2026-12-19T08:08:51+00:00"
+    },
+    {
+      "id": "536a3c0f569aea6591b23ca8",
+      "source": "cisa-kev",
+      "source_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+      "kind": "vulnerability",
+      "value": "CVE-2026-152079",
+      "title": "Acronis Backup OS Command Injection Vulnerability",
+      "description": "Acronis Backup plugin for cPanel & WHM contains an OS command injection vulnerability that allows for local privilege escalation.",
+      "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+      "published_at": "2026-12-18",
+      "first_seen": "2026-12-19T08:08:51+00:00",
+      "last_seen": "2026-12-19T08:08:51+00:00"
+    },
+    {
+      "id": "4698dda5a12fbf10c2e4c6e1",
+      "source": "cisa-kev",
+      "source_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+      "kind": "vulnerability",
+      "value": "CVE-2026-152070",
+      "title": "Acronis Backup Improper Authorization Vulnerability",
+      "description": "Acronis Backup plugin for cPanel & WHM contains an improper authorization vulnerability in the system log collectioon that allows for local privilege escalation.",
+      "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+      "published_at": "2026-12-18",
+      "first_seen": "2026-12-19T08:08:51+00:00",
+      "last_seen": "2026-12-19T08:08:51+00:00"
+    },
+    {
+      "id": "45c2112f4cd804df28836e66",
+      "source": "cisa-kev",
+      "source_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+      "kind": "vulnerability",
+      "value": "CVE-2026-155117",
+      "title": "Mitel MiCollab Untrusted Search Path Vulnerability",
+      "description": "Mitel MiCollab contains an untrusted search path vulnerability in the NuPoint Unified Messaging (NPM) component that could allow an authenticated local attacker to execute arbitrary commands with elevated privileges due to improper validation of externally supplied configuration files.",
+      "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+      "published_at": "2026-12-18",
+      "first_seen": "2026-12-19T08:08:51+00:00",
+      "last_seen": "2026-12-19T08:08:51+00:00"
+    },
     {
       "id": "e3a8d2af31739fe347bb6d59",
       "source": "cisa-kev",
@@ -65,7 +195,7 @@
       "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "published_at": "2026-12-17",
       "first_seen": "2026-12-18T08:07:53+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "de840237d26750f15059a551",
@@ -78,7 +208,7 @@
       "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "published_at": "2026-12-17",
       "first_seen": "2026-12-18T08:07:53+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "5be9c46786df8bcb43b0b900",
@@ -91,7 +221,7 @@
       "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "published_at": "2026-12-17",
       "first_seen": "2026-12-18T08:07:53+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "e1bba1128d0da083723aad06",
@@ -104,7 +234,7 @@
       "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "published_at": "2026-12-16",
       "first_seen": "2026-12-17T08:08:45+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "d9bd28f9afeead0bf7db7a92",
@@ -117,7 +247,7 @@
       "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "published_at": "2026-12-16",
       "first_seen": "2026-12-17T08:08:45+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "d3ca9643298d3d7f990e1d51",
@@ -130,7 +260,7 @@
       "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "published_at": "2026-12-16",
       "first_seen": "2026-12-17T08:08:45+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "ca45230b82bec7fdec9dcc72",
@@ -143,7 +273,7 @@
       "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "published_at": "2026-12-16",
       "first_seen": "2026-12-17T08:08:45+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "c59ac07749b71715e89bc073",
@@ -156,7 +286,7 @@
       "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "published_at": "2026-12-16",
       "first_seen": "2026-12-17T08:08:45+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "a7d3c6706a359ae413a59308",
@@ -169,7 +299,7 @@
       "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "published_at": "2026-12-16",
       "first_seen": "2026-12-17T08:08:45+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "a2670653236e4adbf4252304",
@@ -182,7 +312,7 @@
       "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "published_at": "2026-12-16",
       "first_seen": "2026-12-17T08:08:45+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "9b234f44310494a66cb20632",
@@ -195,7 +325,7 @@
       "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "published_at": "2026-12-16",
       "first_seen": "2026-12-17T08:08:45+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "87e65a41e2274edf284c9c76",
@@ -208,7 +338,7 @@
       "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "published_at": "2026-12-16",
       "first_seen": "2026-12-17T08:08:45+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "83b2ffaa5ba9db397ac7a628",
@@ -221,7 +351,7 @@
       "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "published_at": "2026-12-16",
       "first_seen": "2026-12-17T08:08:45+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "77bf2e9f49b75956927ae86a",
@@ -234,7 +364,7 @@
       "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "published_at": "2026-12-16",
       "first_seen": "2026-12-17T08:08:45+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "6ea1743eebd409a770594710",
@@ -247,7 +377,7 @@
       "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "published_at": "2026-12-16",
       "first_seen": "2026-12-17T08:08:45+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "6e43a07c3e8ae22540dec67e",
@@ -260,7 +390,7 @@
       "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "published_at": "2026-12-16",
       "first_seen": "2026-12-17T08:08:45+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "69f7c52fa51ff872d1bc67cf",
@@ -273,7 +403,7 @@
       "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "published_at": "2026-12-16",
       "first_seen": "2026-12-17T08:08:45+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "5990ad6c0fac84585b90c64c",
@@ -286,7 +416,7 @@
       "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "published_at": "2026-12-16",
       "first_seen": "2026-12-17T08:08:45+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "56c32347b2e20470a34215e6",
@@ -299,7 +429,7 @@
       "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "published_at": "2026-12-16",
       "first_seen": "2026-12-17T08:08:45+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "525dc5efc120756fa9aef9da",
@@ -312,7 +442,7 @@
       "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "published_at": "2026-12-16",
       "first_seen": "2026-12-17T08:08:45+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "4d3231d899e566ddff8871a3",
@@ -325,7 +455,7 @@
       "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "published_at": "2026-12-16",
       "first_seen": "2026-12-17T08:08:45+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "3ef42e4cd654160f9ef789c3",
@@ -338,7 +468,7 @@
       "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "published_at": "2026-12-16",
       "first_seen": "2026-12-17T08:08:45+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "17f61f1580df6728b28b0d81",
@@ -351,7 +481,7 @@
       "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "published_at": "2026-12-16",
       "first_seen": "2026-12-17T08:08:45+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "1761975f952842f013a66cd4",
@@ -364,7 +494,7 @@
       "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "published_at": "2026-12-16",
       "first_seen": "2026-12-17T08:08:45+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "1440bc1aabeb009efe051a9d",
@@ -377,7 +507,7 @@
       "action": "Apply mitigations per vendor instructions, follow applicable BOD 22-01 guidance for cloud services, or discontinue use of the product if mitigations are unavailable.",
       "published_at": "2026-12-16",
       "first_seen": "2026-12-17T08:08:45+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "a45ef11aa2c43a0759a06dec",
@@ -390,7 +520,7 @@
       "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "published_at": "2026-12-15",
       "first_seen": "2026-12-16T08:07:19+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "9965df5b58fbb613e1b48386",
@@ -403,7 +533,7 @@
       "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "published_at": "2026-12-15",
       "first_seen": "2026-12-16T08:07:19+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "ed2fd5687888a031e6e19657",
@@ -416,7 +546,7 @@
       "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "published_at": "2026-12-11",
       "first_seen": "2026-12-12T08:07:15+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "fa233fbef092fae13709f87e",
@@ -429,7 +559,7 @@
       "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "published_at": "2026-12-10",
       "first_seen": "2026-12-11T08:07:14+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "fa079e18da999ad3f87f43e2",
@@ -442,7 +572,7 @@
       "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "published_at": "2026-12-10",
       "first_seen": "2026-12-11T08:07:14+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "e2abfedd41e44f84380d2662",
@@ -455,7 +585,7 @@
       "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "published_at": "2026-12-10",
       "first_seen": "2026-12-11T08:07:14+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "3d849bf3b5a078152a2228c7",
@@ -468,7 +598,7 @@
       "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "published_at": "2026-12-10",
       "first_seen": "2026-12-11T08:07:14+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "aea0b261fc848c976519e228",
@@ -481,7 +611,7 @@
       "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "published_at": "2026-12-09",
       "first_seen": "2026-12-10T08:08:57+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "6a45ccf19b37989c86aa9e77",
@@ -494,7 +624,7 @@
       "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "published_at": "2026-12-09",
       "first_seen": "2026-12-10T08:08:57+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "5e7b06a9e23218e226c07021",
@@ -507,7 +637,7 @@
       "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "published_at": "2026-12-09",
       "first_seen": "2026-12-10T08:08:57+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "4ccac590593d5fb0de7d9bd0",
@@ -520,7 +650,7 @@
       "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "published_at": "2026-12-09",
       "first_seen": "2026-12-10T08:08:57+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "2720a9c39db8e165e99094cc",
@@ -533,7 +663,7 @@
       "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "published_at": "2026-12-09",
       "first_seen": "2026-12-10T08:08:57+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "0e3054afce77828daccca0a4",
@@ -546,7 +676,7 @@
       "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "published_at": "2026-12-09",
       "first_seen": "2026-12-10T08:08:57+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "f1afbdd37df6e12c0c07b5ee",
@@ -559,7 +689,7 @@
       "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "published_at": "2026-12-07",
       "first_seen": "2026-12-08T08:10:27+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "91ffce1cc2058b47954b5810",
@@ -572,33 +702,7 @@
       "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "published_at": "2026-12-04",
       "first_seen": "2026-12-05T08:09:12+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
-    },
-    {
-      "id": "52679e94f2646d3f04c4339f",
-      "source": "cisa-kev",
-      "source_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
-      "kind": "vulnerability",
-      "value": "CVE-2026-80326",
-      "title": "Ping Identity PingIDM Improper Preservation of Permissions Vulnerability",
-      "description": "Ping Identity PingIDM contains an improper preservation of permissions vulnerability that allows a lower privileged user to bypass field-level access controls through managed object copying. This could allow a user to obtain elevated privileges or gain unauthorized control over the application.",
-      "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
-      "published_at": "2026-12-04",
-      "first_seen": "2026-12-05T08:09:12+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
-    },
-    {
-      "id": "13c232da9ad1af91d81d89b7",
-      "source": "cisa-kev",
-      "source_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
-      "kind": "vulnerability",
-      "value": "CVE-2026-80325",
-      "title": "Ping Identity PingIDM Incorrect Permission Assignment for Critical Resource Vulnerability",
-      "description": "Ping Identity PingIDM contains an incorrect permission assignment for critical resource vulnerability that allows an authenticated user to use policy object validation to execute arbitrary scripts on the IDM server. This could allow a user to gain unauthorized control over the application.",
-      "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
-      "published_at": "2026-12-04",
-      "first_seen": "2026-12-05T08:09:12+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "e31af8284271f65ae2a42e5c",
@@ -611,7 +715,7 @@
       "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "published_at": "2026-12-03",
       "first_seen": "2026-12-04T08:08:54+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "b6b89dfe375f472eee38f254",
@@ -624,7 +728,7 @@
       "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "published_at": "2026-11-30",
       "first_seen": "2026-12-01T08:06:26+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "1ea845941891eae712051ec4",
@@ -637,7 +741,7 @@
       "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "published_at": "2026-11-30",
       "first_seen": "2026-12-01T08:06:26+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "fc5edcd25c87363c91e67027",
@@ -650,7 +754,7 @@
       "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "published_at": "2026-11-27",
       "first_seen": "2026-11-28T08:07:56+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "d4ff2f963f4b5d7dbb786907",
@@ -663,7 +767,7 @@
       "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "published_at": "2026-11-27",
       "first_seen": "2026-11-28T08:07:56+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "483b2ca3b6cc02b57a696fe9",
@@ -676,7 +780,7 @@
       "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "published_at": "2026-11-27",
       "first_seen": "2026-11-28T08:07:56+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "ef161b1065774aabe60e3281",
@@ -689,7 +793,7 @@
       "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "published_at": "2026-11-25",
       "first_seen": "2026-11-26T08:09:07+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "c2799df40b27736e6ade7a27",
@@ -702,7 +806,7 @@
       "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "published_at": "2026-11-25",
       "first_seen": "2026-11-26T08:09:07+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "b03c9f3921489cd2423eba36",
@@ -715,7 +819,7 @@
       "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "published_at": "2026-11-25",
       "first_seen": "2026-11-26T08:09:07+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "a7050cd386036dace01cc789",
@@ -728,7 +832,7 @@
       "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "published_at": "2026-11-25",
       "first_seen": "2026-11-26T08:09:07+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "782ebc0cd7f10d864297b681",
@@ -741,7 +845,7 @@
       "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "published_at": "2026-11-25",
       "first_seen": "2026-11-26T08:09:07+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "6e98cf0852793ced66d60359",
@@ -754,7 +858,7 @@
       "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "published_at": "2026-11-25",
       "first_seen": "2026-11-26T08:09:07+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "5228c59a8ef25cfd8cfefa25",
@@ -767,7 +871,7 @@
       "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "published_at": "2026-11-25",
       "first_seen": "2026-11-26T08:09:07+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "4c90b6e3b8dbd7637e6a49d4",
@@ -780,7 +884,7 @@
       "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "published_at": "2026-11-25",
       "first_seen": "2026-11-26T08:09:07+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "32ca12ce001315434cc99d46",
@@ -793,7 +897,7 @@
       "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "published_at": "2026-11-25",
       "first_seen": "2026-11-26T08:09:07+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "0a8a148f6c620ad59d3d971b",
@@ -806,7 +910,7 @@
       "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "published_at": "2026-11-25",
       "first_seen": "2026-11-26T08:09:07+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "e8738d5957141b11a5245cc8",
@@ -819,7 +923,7 @@
       "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "published_at": "2026-11-24",
       "first_seen": "2026-11-25T08:06:42+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "c9bb5c43fea58b89615f58a0",
@@ -832,7 +936,7 @@
       "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "published_at": "2026-11-24",
       "first_seen": "2026-11-25T08:06:42+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "c12d08e676989a9eb08f0ec7",
@@ -845,7 +949,7 @@
       "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "published_at": "2026-11-24",
       "first_seen": "2026-11-25T08:06:42+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "7d96d713dc8c4e9ef986c8d0",
@@ -858,7 +962,7 @@
       "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "published_at": "2026-11-23",
       "first_seen": "2026-11-24T08:08:55+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "79f7f3d9545fe69e8e9b24d4",
@@ -871,7 +975,7 @@
       "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "published_at": "2026-11-23",
       "first_seen": "2026-11-24T08:08:55+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "f7afe9f739757023a562fb44",
@@ -884,7 +988,7 @@
       "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "published_at": "2026-11-20",
       "first_seen": "2026-11-21T08:09:04+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "f198cac345623ec10e1f6d83",
@@ -897,7 +1001,7 @@
       "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "published_at": "2026-11-20",
       "first_seen": "2026-11-21T08:09:04+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "a33868e576cdf7db46ba1c4c",
@@ -910,7 +1014,7 @@
       "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines",
       "published_at": "2026-11-20",
       "first_seen": "2026-11-21T08:09:04+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "591031dc79f1e606c2b38bd8",
@@ -923,7 +1027,7 @@
       "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "published_at": "2026-11-20",
       "first_seen": "2026-11-21T08:09:04+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "d6509f22d031f88b305e482a",
@@ -936,7 +1040,7 @@
       "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "published_at": "2026-11-18",
       "first_seen": "2026-11-19T08:10:27+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "c7517a67988eea1fe60edd1b",
@@ -949,7 +1053,7 @@
       "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "published_at": "2026-11-18",
       "first_seen": "2026-11-19T08:10:27+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "a9265bf6d3b7bc033cb929b7",
@@ -962,7 +1066,7 @@
       "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "published_at": "2026-11-18",
       "first_seen": "2026-11-19T08:10:27+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "3b909a3e42f5d9061b9ca244",
@@ -975,7 +1079,7 @@
       "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "published_at": "2026-11-18",
       "first_seen": "2026-11-19T08:10:27+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "b46377e18ead0c0150e631d3",
@@ -988,7 +1092,7 @@
       "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "published_at": "2026-11-17",
       "first_seen": "2026-11-17T18:55:41+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "48fe41f041a9ba8625de0333",
@@ -1001,7 +1105,7 @@
       "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "published_at": "2026-11-13",
       "first_seen": "2026-11-14T08:08:51+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "141819b72291fc8e028654df",
@@ -1014,7 +1118,7 @@
       "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "published_at": "2026-11-13",
       "first_seen": "2026-11-14T08:08:51+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "cea934ce87e42249edfabb78",
@@ -1027,7 +1131,7 @@
       "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "published_at": "2026-11-10",
       "first_seen": "2026-11-11T14:35:07+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "b193fc7d58051f7385d04007",
@@ -1040,7 +1144,7 @@
       "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "published_at": "2026-11-10",
       "first_seen": "2026-11-11T14:35:07+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "9135bdaf8352835d47e7206a",
@@ -1053,7 +1157,7 @@
       "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "published_at": "2026-11-10",
       "first_seen": "2026-11-11T14:35:07+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "68f85310275d859436ffdc54",
@@ -1066,7 +1170,7 @@
       "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "published_at": "2026-11-10",
       "first_seen": "2026-11-11T14:35:07+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "625de03b9c92af210e5a5949",
@@ -1079,7 +1183,7 @@
       "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "published_at": "2026-11-10",
       "first_seen": "2026-11-11T14:35:07+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "14c4f6698b77b4b0fc153fed",
@@ -1092,7 +1196,7 @@
       "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "published_at": "2026-11-10",
       "first_seen": "2026-11-11T14:35:07+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "fb18be59d718eca8706a1129",
@@ -1105,7 +1209,7 @@
       "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "published_at": "2026-11-09",
       "first_seen": "2026-11-11T14:35:07+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "9e9b73466e3056d21a523819",
@@ -1118,7 +1222,7 @@
       "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "published_at": "2026-11-09",
       "first_seen": "2026-11-11T14:35:07+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "97165fba576c41de6a39555f",
@@ -1131,7 +1235,7 @@
       "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "published_at": "2026-11-09",
       "first_seen": "2026-11-11T14:35:07+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "4268b109f310bb23d49c894a",
@@ -1144,7 +1248,7 @@
       "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "published_at": "2026-11-09",
       "first_seen": "2026-11-11T14:35:07+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "c8744fddf7fa8ed091bdee13",
@@ -1157,7 +1261,7 @@
       "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "published_at": "2026-11-06",
       "first_seen": "2026-11-11T14:35:07+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "f50d407b108944b46e89fdae",
@@ -1170,7 +1274,7 @@
       "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "published_at": "2026-11-04",
       "first_seen": "2026-11-11T14:35:07+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "54b8a6c400b55a39f7fd0417",
@@ -1183,7 +1287,7 @@
       "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "published_at": "2026-11-03",
       "first_seen": "2026-11-11T14:35:07+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "fea8e4139cafc8c35d289cdf",
@@ -1196,7 +1300,7 @@
       "action": "Review indicator against local telemetry before taking action.",
       "published_at": "2026-11-01T00:23:22+00:00",
       "first_seen": "2026-11-11T14:35:07+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "f81cf373484c823319b42926",
@@ -1209,7 +1313,7 @@
       "action": "Review indicator against local telemetry before taking action.",
       "published_at": "2026-11-01T00:23:22+00:00",
       "first_seen": "2026-11-11T14:35:07+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "f3d99df40b083cd4b07b4ce5",
@@ -1222,7 +1326,7 @@
       "action": "Review indicator against local telemetry before taking action.",
       "published_at": "2026-11-01T00:23:22+00:00",
       "first_seen": "2026-11-11T14:35:07+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "b90e79030ee4ec730d033638",
@@ -1235,7 +1339,7 @@
       "action": "Review indicator against local telemetry before taking action.",
       "published_at": "2026-11-01T00:23:22+00:00",
       "first_seen": "2026-11-11T14:35:07+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "9b8e02bd58d318488858a376",
@@ -1248,7 +1352,7 @@
       "action": "Review indicator against local telemetry before taking action.",
       "published_at": "2026-11-01T00:23:22+00:00",
       "first_seen": "2026-11-11T14:35:07+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "8fe6681ee76135e6d1dd4665",
@@ -1261,7 +1365,7 @@
       "action": "Review indicator against local telemetry before taking action.",
       "published_at": "2026-11-01T00:23:22+00:00",
       "first_seen": "2026-11-11T14:35:07+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "8f29bb5c4b20a311d6490db8",
@@ -1274,7 +1378,7 @@
       "action": "Review indicator against local telemetry before taking action.",
       "published_at": "2026-11-01T00:23:22+00:00",
       "first_seen": "2026-11-11T14:35:07+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "86d148ec6054f501ced304d5",
@@ -1287,7 +1391,7 @@
       "action": "Review indicator against local telemetry before taking action.",
       "published_at": "2026-11-01T00:23:22+00:00",
       "first_seen": "2026-11-11T14:35:07+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "735875c1e837d72a82d9e093",
@@ -1300,7 +1404,7 @@
       "action": "Review indicator against local telemetry before taking action.",
       "published_at": "2026-11-01T00:23:22+00:00",
       "first_seen": "2026-11-11T14:35:07+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "622d08cd61afe6a78ff90c6d",
@@ -1313,7 +1417,7 @@
       "action": "Review indicator against local telemetry before taking action.",
       "published_at": "2026-11-01T00:23:22+00:00",
       "first_seen": "2026-11-11T14:35:07+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "5a33b1e3f7d93412e022bc64",
@@ -1326,7 +1430,7 @@
       "action": "Review indicator against local telemetry before taking action.",
       "published_at": "2026-11-01T00:23:22+00:00",
       "first_seen": "2026-11-11T14:35:07+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "598a593bd2dd6b12e8c3d1ef",
@@ -1339,7 +1443,7 @@
       "action": "Review indicator against local telemetry before taking action.",
       "published_at": "2026-11-01T00:23:22+00:00",
       "first_seen": "2026-11-11T14:35:07+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "4e0206f943d4d3dc0705f9a6",
@@ -1352,7 +1456,7 @@
       "action": "Review indicator against local telemetry before taking action.",
       "published_at": "2026-11-01T00:23:22+00:00",
       "first_seen": "2026-11-11T14:35:07+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "48acbe7ac7c5f3001678420d",
@@ -1365,7 +1469,7 @@
       "action": "Review indicator against local telemetry before taking action.",
       "published_at": "2026-11-01T00:23:22+00:00",
       "first_seen": "2026-11-11T14:35:07+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "3b548b674832acce7545b76f",
@@ -1378,7 +1482,7 @@
       "action": "Review indicator against local telemetry before taking action.",
       "published_at": "2026-11-01T00:23:22+00:00",
       "first_seen": "2026-11-11T14:35:07+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "3513c5b45c084a1eec495a34",
@@ -1391,7 +1495,7 @@
       "action": "Review indicator against local telemetry before taking action.",
       "published_at": "2026-11-01T00:23:22+00:00",
       "first_seen": "2026-11-11T14:35:07+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "26b06964573b378f3cffb6fc",
@@ -1404,7 +1508,7 @@
       "action": "Review indicator against local telemetry before taking action.",
       "published_at": "2026-11-01T00:23:22+00:00",
       "first_seen": "2026-11-11T14:35:07+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "25fd54db550c400557178ae8",
@@ -1417,7 +1521,7 @@
       "action": "Review indicator against local telemetry before taking action.",
       "published_at": "2026-11-01T00:23:22+00:00",
       "first_seen": "2026-11-11T14:35:07+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "185ab4038686589673820cda",
@@ -1430,7 +1534,7 @@
       "action": "Review indicator against local telemetry before taking action.",
       "published_at": "2026-11-01T00:23:22+00:00",
       "first_seen": "2026-11-11T14:35:07+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "08bf1b0784eabfe883b7a89b",
@@ -1443,7 +1547,7 @@
       "action": "Review indicator against local telemetry before taking action.",
       "published_at": "2026-11-01T00:23:22+00:00",
       "first_seen": "2026-11-11T14:35:07+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "f3126e0af1f3e52161aa6ef5",
@@ -1456,7 +1560,7 @@
       "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "published_at": "2026-10-30",
       "first_seen": "2026-11-11T14:35:07+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "a955cf136d72656ae98b9135",
@@ -1469,7 +1573,7 @@
       "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "published_at": "2026-10-30",
       "first_seen": "2026-11-11T14:35:07+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "fd2660ccbe53494e8f7bdce4",
@@ -1482,7 +1586,7 @@
       "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "published_at": "2026-10-29",
       "first_seen": "2026-11-11T14:35:07+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "b44e70787fe1e03687f2706e",
@@ -1495,7 +1599,7 @@
       "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "published_at": "2026-10-29",
       "first_seen": "2026-11-11T14:35:07+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "938f80e6b826b3914aa18345",
@@ -1508,7 +1612,7 @@
       "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "published_at": "2026-10-28",
       "first_seen": "2026-11-11T14:35:07+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "8f277cab6b597733d752291f",
@@ -1521,7 +1625,7 @@
       "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "published_at": "2026-10-28",
       "first_seen": "2026-11-11T14:35:07+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "e2bc89839ab9746b63b425c4",
@@ -1534,7 +1638,7 @@
       "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "published_at": "2026-10-27",
       "first_seen": "2026-11-11T14:35:07+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "9a3bc4d800fb12039ed3b777",
@@ -1547,7 +1651,7 @@
       "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "published_at": "2026-10-27",
       "first_seen": "2026-11-11T14:35:07+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "4e628e18ab9932a1c4aaaf54",
@@ -1560,7 +1664,7 @@
       "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "published_at": "2026-10-26",
       "first_seen": "2026-11-11T14:35:07+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "1083fecfdcdeee6a2421a282",
@@ -1573,7 +1677,7 @@
       "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "published_at": "2026-10-26",
       "first_seen": "2026-11-11T14:35:07+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "f78936585161d313c65084d9",
@@ -1586,7 +1690,7 @@
       "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "published_at": "2026-10-23",
       "first_seen": "2026-11-11T14:35:07+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "7e67e64c540a695150472b69",
@@ -1599,7 +1703,7 @@
       "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "published_at": "2026-10-23",
       "first_seen": "2026-11-11T14:35:07+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "effb413095b2e25912d0c40b",
@@ -1612,7 +1716,7 @@
       "action": "Review indicator against local telemetry before taking action.",
       "published_at": "2026-10-21T02:17:23+00:00",
       "first_seen": "2026-11-11T14:35:07+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "d9bc898aedec288fc0270c9a",
@@ -1625,7 +1729,7 @@
       "action": "Review indicator against local telemetry before taking action.",
       "published_at": "2026-10-21T02:17:23+00:00",
       "first_seen": "2026-11-11T14:35:07+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "b4740072828c302ce14f461e",
@@ -1638,7 +1742,7 @@
       "action": "Review indicator against local telemetry before taking action.",
       "published_at": "2026-10-21T02:17:23+00:00",
       "first_seen": "2026-11-11T14:35:07+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "a3f983d86a160487b1722d49",
@@ -1651,7 +1755,7 @@
       "action": "Review indicator against local telemetry before taking action.",
       "published_at": "2026-10-21T02:17:23+00:00",
       "first_seen": "2026-11-11T14:35:07+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "9a75fc28b192c9d490152bff",
@@ -1664,7 +1768,7 @@
       "action": "Review indicator against local telemetry before taking action.",
       "published_at": "2026-10-21T02:17:23+00:00",
       "first_seen": "2026-11-11T14:35:07+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "90a4a60d8ce930540920d255",
@@ -1677,7 +1781,7 @@
       "action": "Review indicator against local telemetry before taking action.",
       "published_at": "2026-10-21T02:17:23+00:00",
       "first_seen": "2026-11-11T14:35:07+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "8e9f4e2ea18415b7cb0a710d",
@@ -1690,7 +1794,7 @@
       "action": "Review indicator against local telemetry before taking action.",
       "published_at": "2026-10-21T02:17:23+00:00",
       "first_seen": "2026-11-11T14:35:07+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "89fcc1f49a47666b4ebbdfaf",
@@ -1703,7 +1807,7 @@
       "action": "Review indicator against local telemetry before taking action.",
       "published_at": "2026-10-21T02:17:23+00:00",
       "first_seen": "2026-11-11T14:35:07+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "5cc4fed54171e553e3264732",
@@ -1716,7 +1820,7 @@
       "action": "Review indicator against local telemetry before taking action.",
       "published_at": "2026-10-21T02:17:23+00:00",
       "first_seen": "2026-11-11T14:35:07+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "417fd2f86ec1b66d9923f710",
@@ -1729,7 +1833,7 @@
       "action": "Review indicator against local telemetry before taking action.",
       "published_at": "2026-10-21T02:17:23+00:00",
       "first_seen": "2026-11-11T14:35:07+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "2f753148970ff4c84df778bd",
@@ -1742,7 +1846,7 @@
       "action": "Review indicator against local telemetry before taking action.",
       "published_at": "2026-10-21T02:17:23+00:00",
       "first_seen": "2026-11-11T14:35:07+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "2e6b6241a28367c678439f13",
@@ -1755,7 +1859,7 @@
       "action": "Review indicator against local telemetry before taking action.",
       "published_at": "2026-10-21T02:17:23+00:00",
       "first_seen": "2026-11-11T14:35:07+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "17776ad2693a5e8873f1309a",
@@ -1768,7 +1872,7 @@
       "action": "Review indicator against local telemetry before taking action.",
       "published_at": "2026-10-21T02:17:23+00:00",
       "first_seen": "2026-11-11T14:35:07+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "10783719eb628aaf1559bb9a",
@@ -1781,7 +1885,7 @@
       "action": "Review indicator against local telemetry before taking action.",
       "published_at": "2026-10-21T02:17:23+00:00",
       "first_seen": "2026-11-11T14:35:07+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "df68ba389ce218954cc44653",
@@ -1794,7 +1898,7 @@
       "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "published_at": "2026-10-20",
       "first_seen": "2026-11-11T14:35:07+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "acdf0d7531a4da1b2b0b9111",
@@ -1807,7 +1911,7 @@
       "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "published_at": "2026-10-20",
       "first_seen": "2026-11-11T14:35:07+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "690d16ea19df2fa7a9e8395c",
@@ -1820,7 +1924,7 @@
       "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "published_at": "2026-10-20",
       "first_seen": "2026-11-11T14:35:07+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "52439db93eb4777a8250cac2",
@@ -1833,7 +1937,7 @@
       "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "published_at": "2026-10-20",
       "first_seen": "2026-11-11T14:35:07+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "40fc0862805a7f833bf5db93",
@@ -1846,7 +1950,7 @@
       "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "published_at": "2026-10-20",
       "first_seen": "2026-11-11T14:35:07+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "0b189fb9b1188029453d4789",
@@ -1859,7 +1963,7 @@
       "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "published_at": "2026-10-20",
       "first_seen": "2026-11-11T14:35:07+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "fac62b347b16a05c16b13bdb",
@@ -1872,7 +1976,7 @@
       "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "published_at": "2026-10-16",
       "first_seen": "2026-11-11T14:35:07+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "10037c11f46a8eba48e120ba",
@@ -1885,7 +1989,7 @@
       "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "published_at": "2026-10-16",
       "first_seen": "2026-11-11T14:35:07+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "71cb3b0204824c02f7329bac",
@@ -1898,7 +2002,7 @@
       "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "published_at": "2026-10-15",
       "first_seen": "2026-11-11T14:35:07+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "f0db4fdb6d5013b27a42d3c7",
@@ -1911,7 +2015,7 @@
       "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "published_at": "2026-10-14",
       "first_seen": "2026-11-11T14:35:07+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "d8e8bbbd37bb22f0d7298fa9",
@@ -1924,7 +2028,7 @@
       "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "published_at": "2026-10-14",
       "first_seen": "2026-11-11T14:35:07+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "be74a5fdc79193f5da8d9fbd",
@@ -1937,7 +2041,7 @@
       "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "published_at": "2026-10-14",
       "first_seen": "2026-11-11T14:35:07+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "7922ef5f83a128ba0f192a93",
@@ -1950,7 +2054,7 @@
       "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "published_at": "2026-10-14",
       "first_seen": "2026-11-11T14:35:07+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "2df6bfb957d3ada9774b3860",
@@ -1963,7 +2067,7 @@
       "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "published_at": "2026-10-13",
       "first_seen": "2026-11-11T14:35:07+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "2202e3bef3cf0f318a7e8913",
@@ -1976,7 +2080,7 @@
       "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "published_at": "2026-10-13",
       "first_seen": "2026-11-11T14:35:07+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "c27f070343ab03160b195c8c",
@@ -1989,7 +2093,7 @@
       "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "published_at": "2026-10-08",
       "first_seen": "2026-11-11T14:35:07+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "8fc180ea7d3cb857aa1c6c24",
@@ -2002,7 +2106,7 @@
       "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "published_at": "2026-10-08",
       "first_seen": "2026-11-11T14:35:07+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "72b860f11e503f76f6e326e0",
@@ -2015,7 +2119,7 @@
       "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "published_at": "2026-10-08",
       "first_seen": "2026-11-11T14:35:07+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "656ce059371fe413e0330ba1",
@@ -2028,7 +2132,7 @@
       "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "published_at": "2026-10-08",
       "first_seen": "2026-11-11T14:35:07+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "292a2687cd7aafa51e1fdb77",
@@ -2041,7 +2145,7 @@
       "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "published_at": "2026-10-08",
       "first_seen": "2026-11-11T14:35:07+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "9634b51ca1bbbde84f8a6443",
@@ -2054,7 +2158,7 @@
       "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "published_at": "2026-10-04",
       "first_seen": "2026-11-11T14:35:07+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "aa98f956d30ff59334d5e2d6",
@@ -2067,7 +2171,7 @@
       "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "published_at": "2026-10-02",
       "first_seen": "2026-11-11T14:35:07+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "7a5f9954135bf543f0503126",
@@ -2080,7 +2184,7 @@
       "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "published_at": "2026-10-02",
       "first_seen": "2026-11-11T14:35:07+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "068e2399661d73ac20e2bb86",
@@ -2093,7 +2197,7 @@
       "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "published_at": "2026-10-01",
       "first_seen": "2026-11-11T14:35:07+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "c57887f4c2baa2fe698a7c79",
@@ -2106,7 +2210,7 @@
       "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "published_at": "2026-09-30",
       "first_seen": "2026-11-11T14:35:07+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "65cbf9a6b6654fcca9cb16b0",
@@ -2119,7 +2223,7 @@
       "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "published_at": "2026-09-29",
       "first_seen": "2026-11-11T14:35:07+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "f53b408957d541c45631c8db",
@@ -2132,7 +2236,7 @@
       "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "published_at": "2026-09-27",
       "first_seen": "2026-11-11T14:35:07+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "657518d21bd6acb19c2f7d02",
@@ -2145,7 +2249,7 @@
       "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "published_at": "2026-09-27",
       "first_seen": "2026-11-11T14:35:07+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "ecaf516c5a00aaabc2df9b8c",
@@ -2158,7 +2262,7 @@
       "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "published_at": "2026-09-25",
       "first_seen": "2026-11-11T14:35:07+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "996e94d000959affa25f195a",
@@ -2171,7 +2275,7 @@
       "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "published_at": "2026-09-25",
       "first_seen": "2026-11-11T14:35:07+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "19b47aa9439c00c9c1ca2107",
@@ -2184,7 +2288,7 @@
       "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "published_at": "2026-09-25",
       "first_seen": "2026-11-11T14:35:07+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "795adc77f4bffb4c4f130293",
@@ -2197,7 +2301,7 @@
       "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "published_at": "2026-09-24",
       "first_seen": "2026-11-11T14:35:07+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "46e3b351d3322268b0f3465e",
@@ -2210,7 +2314,7 @@
       "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "published_at": "2026-09-24",
       "first_seen": "2026-11-11T14:35:07+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "d556aa98838e7aa9235ade0f",
@@ -2223,7 +2327,7 @@
       "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "published_at": "2026-09-22",
       "first_seen": "2026-11-11T14:35:07+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "b238282ea816859d82067da3",
@@ -2236,7 +2340,7 @@
       "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "published_at": "2026-09-22",
       "first_seen": "2026-11-11T14:35:07+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "949696409ef86d1074dfe5aa",
@@ -2249,7 +2353,7 @@
       "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "published_at": "2026-09-22",
       "first_seen": "2026-11-11T14:35:07+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "7c878a273511e4e752e56cc6",
@@ -2262,7 +2366,7 @@
       "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "published_at": "2026-09-22",
       "first_seen": "2026-11-11T14:35:07+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     },
     {
       "id": "808a1b2d884608d8207b3b8e",
@@ -2275,10 +2379,20 @@
       "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
       "published_at": "2026-09-21",
       "first_seen": "2026-11-11T14:35:07+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00"
+      "last_seen": "2026-12-19T08:08:51+00:00"
     }
   ],
   "news": [
+    {
+      "id": "74d895ac5f3515e825d3d8d8",
+      "source": "cisa-advisories",
+      "source_url": "https://www.cisa.gov/news-events/alerts/2026/12/18/cisa-adds-10-known-exploited-vulnerabilities-catalog",
+      "title": "CISA Adds 10 Known Exploited Vulnerabilities to Catalog",
+      "excerpt": "CISA has added 10 new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog , based on evidence of active exploitation.",
+      "published_at": "2026-12-18T12:00:00+00:00",
+      "category": "Exploitation watch",
+      "artwork": "exploitation.svg"
+    },
     {
       "id": "91b78feda1ea927d6c9fb8b0",
       "source": "sans-isc",
@@ -2293,7 +2407,7 @@
       "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
       "modified_at": null,
       "first_seen": "2026-12-18T08:07:53+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00",
+      "last_seen": "2026-12-19T08:08:51+00:00",
       "content_changed_at": null,
       "source_id": "https://isc.sans.edu/diary/rss/33636",
       "references": [
@@ -2434,7 +2548,7 @@
       "license": "https://creativecommons.org/licenses/by/4.0/",
       "modified_at": null,
       "first_seen": "2026-12-18T08:07:53+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00",
+      "last_seen": "2026-12-19T08:08:51+00:00",
       "content_changed_at": null,
       "source_id": "security-advisories-10966",
       "references": [
@@ -2455,7 +2569,7 @@
       "license": "https://creativecommons.org/licenses/by/4.0/",
       "modified_at": null,
       "first_seen": "2026-12-18T08:07:53+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00",
+      "last_seen": "2026-12-19T08:08:51+00:00",
       "content_changed_at": null,
       "source_id": "security-advisories-10965",
       "references": [
@@ -2486,7 +2600,7 @@
       "license": "https://www.cisco.com/c/en/us/about/legal/terms-conditions.html",
       "modified_at": null,
       "first_seen": "2026-12-17T08:08:45+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00",
+      "last_seen": "2026-12-19T08:08:51+00:00",
       "content_changed_at": null,
       "source_id": "6b203f156c846b000190afb4",
       "references": [
@@ -2507,7 +2621,7 @@
       "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
       "modified_at": null,
       "first_seen": "2026-12-16T08:07:19+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00",
+      "last_seen": "2026-12-19T08:08:51+00:00",
       "content_changed_at": null,
       "source_id": "https://isc.sans.edu/diary/rss/33626",
       "references": [
@@ -2515,21 +2629,21 @@
       ]
     },
     {
-      "id": "aa5e65d6468daaa04d9a8896",
+      "id": "c42b52eaaadd27d19c093f41",
       "source": "cisa-advisories",
-      "source_url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-17",
-      "title": "Siemens WIBU CodeMeter Runtime",
-      "excerpt": "WIBU Systems published information about multiple vulnerabilities and associated fix releases of CodeMeter Runtime, a product provided by WIBU Systems and used in several Siemens industrial products.",
+      "source_url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-15",
+      "title": "Siemens SIMATIC S7-1500",
+      "excerpt": "SIMATIC S7-1500 devices contain two vulnerabilities in PUT/GET and BRCV SFB that could allow an unauthenticated remote attacker to disclose unintended memory contents or cause a denial-of-service condition, potentially compromising the confidentiality and availability of affected devices.",
       "published_at": "2026-12-15T12:00:00+00:00",
       "category": "Security advisory",
       "artwork": "advisory.svg"
     },
     {
-      "id": "a8971dc375bcd8a26a94204d",
+      "id": "bbbd8e791a18819a4627bdb6",
       "source": "cisa-advisories",
-      "source_url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-02",
-      "title": "Mitsubishi Electric GX Works3",
-      "excerpt": "A security bypass vulnerability exists in the Block Password function of GX Works3.",
+      "source_url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-09",
+      "title": "Siemens Private Mendix Platform",
+      "excerpt": "On November 17, 2026, the OpenJDK project released security updates addressing a critical vulnerability in the hardware-accelerated Base64 decoder in the OpenJDK HotSpot JVM, commonly referred to as \"Java4Shell\" (tracked as CVE-2026-114938).",
       "published_at": "2026-12-15T12:00:00+00:00",
       "category": "Security advisory",
       "artwork": "advisory.svg"
@@ -2543,16 +2657,6 @@
       "published_at": "2026-12-15T12:00:00+00:00",
       "category": "Security advisory",
       "artwork": "advisory.svg"
-    },
-    {
-      "id": "4c54a2c7e8508ba133b56951",
-      "source": "cisa-advisories",
-      "source_url": "https://www.cisa.gov/news-events/alerts/2026/12/15/cisa-adds-two-known-exploited-vulnerabilities-catalog",
-      "title": "CISA Adds Two Known Exploited Vulnerabilities to Catalog",
-      "excerpt": "CISA has added two new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog , based on evidence of active exploitation.",
-      "published_at": "2026-12-15T12:00:00+00:00",
-      "category": "Exploitation watch",
-      "artwork": "exploitation.svg"
     },
     {
       "id": "05f7bb79e195b8f41e9ca6fe",
@@ -2578,7 +2682,7 @@
       "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
       "modified_at": null,
       "first_seen": "2026-12-14T08:07:35+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00",
+      "last_seen": "2026-12-19T08:08:51+00:00",
       "content_changed_at": null,
       "source_id": "https://isc.sans.edu/diary/rss/33622",
       "references": [
@@ -2683,7 +2787,7 @@
       "license": "https://www.cisco.com/c/en/us/about/legal/terms-conditions.html",
       "modified_at": null,
       "first_seen": "2026-12-11T08:07:14+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00",
+      "last_seen": "2026-12-19T08:08:51+00:00",
       "content_changed_at": "2026-12-12T08:07:15+00:00",
       "source_id": "6b1b3047352aaa0001f40651",
       "references": [
@@ -2725,7 +2829,7 @@
       "license": "https://creativecommons.org/licenses/by/4.0/",
       "modified_at": null,
       "first_seen": "2026-12-12T08:07:15+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00",
+      "last_seen": "2026-12-19T08:08:51+00:00",
       "content_changed_at": null,
       "source_id": "security-advisories-10964",
       "references": [
@@ -2746,7 +2850,7 @@
       "license": "https://creativecommons.org/licenses/by/4.0/",
       "modified_at": null,
       "first_seen": "2026-12-12T08:07:15+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00",
+      "last_seen": "2026-12-19T08:08:51+00:00",
       "content_changed_at": null,
       "source_id": "security-advisories-10961",
       "references": [
@@ -2788,7 +2892,7 @@
       "license": "https://creativecommons.org/licenses/by/4.0/",
       "modified_at": null,
       "first_seen": "2026-12-12T08:07:15+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00",
+      "last_seen": "2026-12-19T08:08:51+00:00",
       "content_changed_at": null,
       "source_id": "security-advisories-10963",
       "references": [
@@ -2809,7 +2913,7 @@
       "license": "https://creativecommons.org/licenses/by/4.0/",
       "modified_at": null,
       "first_seen": "2026-12-12T08:07:15+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00",
+      "last_seen": "2026-12-19T08:08:51+00:00",
       "content_changed_at": null,
       "source_id": "security-advisories-10962",
       "references": [
@@ -2830,7 +2934,7 @@
       "license": "https://policies.google.com/terms",
       "modified_at": null,
       "first_seen": "2026-12-11T08:07:14+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00",
+      "last_seen": "2026-12-19T08:08:51+00:00",
       "content_changed_at": null,
       "source_id": "https://cloud.google.com/blog/topics/threat-intelligence/from-edge-appliances-to-fileless-windows-residency-plume-castle-deploys-flashhill-bootkit-and-coldstart-memory-only-framework/",
       "references": [
@@ -2851,7 +2955,7 @@
       "license": "https://www.cisco.com/c/en/us/about/legal/terms-conditions.html",
       "modified_at": null,
       "first_seen": "2026-12-10T08:08:57+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00",
+      "last_seen": "2026-12-19T08:08:51+00:00",
       "content_changed_at": "2026-12-11T08:07:14+00:00",
       "source_id": "6b19bbd5ea808500012e57dc",
       "references": [
@@ -2893,7 +2997,7 @@
       "license": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
       "modified_at": null,
       "first_seen": "2026-12-10T08:08:57+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00",
+      "last_seen": "2026-12-19T08:08:51+00:00",
       "content_changed_at": null,
       "source_id": "https://www.ncsc.gov.uk/news/active-exploitation-of-vulnerability-affecting-microsoft-net-framework-aspnet",
       "references": [
@@ -2935,7 +3039,7 @@
       "license": "https://www.cisco.com/c/en/us/about/legal/terms-conditions.html",
       "modified_at": null,
       "first_seen": "2026-12-09T08:07:28+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00",
+      "last_seen": "2026-12-19T08:08:51+00:00",
       "content_changed_at": null,
       "source_id": "6b186e132c78b00001804522",
       "references": [
@@ -2956,7 +3060,7 @@
       "license": "https://creativecommons.org/licenses/by/4.0/",
       "modified_at": null,
       "first_seen": "2026-12-08T08:10:27+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00",
+      "last_seen": "2026-12-19T08:08:51+00:00",
       "content_changed_at": null,
       "source_id": "security-advisories-10960",
       "references": [
@@ -2998,7 +3102,7 @@
       "license": "https://www.cisco.com/c/en/us/about/legal/terms-conditions.html",
       "modified_at": null,
       "first_seen": "2026-12-04T08:08:54+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00",
+      "last_seen": "2026-12-19T08:08:51+00:00",
       "content_changed_at": null,
       "source_id": "6b048c2c0be76e0001e94618",
       "references": [
@@ -3040,7 +3144,7 @@
       "license": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
       "modified_at": null,
       "first_seen": "2026-12-02T18:44:16+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00",
+      "last_seen": "2026-12-19T08:08:51+00:00",
       "content_changed_at": null,
       "source_id": "https://www.ncsc.gov.uk/news/ncsc-advises-urgent-action-on-migration-to-post-quantum-cryptography",
       "references": [
@@ -3061,7 +3165,7 @@
       "license": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
       "modified_at": null,
       "first_seen": "2026-12-02T18:44:16+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00",
+      "last_seen": "2026-12-19T08:08:51+00:00",
       "content_changed_at": null,
       "source_id": "https://www.ncsc.gov.uk/news/ncsc-statement-on-recent-post-quantum-cryptography-research",
       "references": [
@@ -3082,7 +3186,7 @@
       "license": "https://www.cisco.com/c/en/us/about/legal/terms-conditions.html",
       "modified_at": null,
       "first_seen": "2026-12-02T08:08:22+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00",
+      "last_seen": "2026-12-19T08:08:51+00:00",
       "content_changed_at": null,
       "source_id": "6b0dc2b626bb940001f78ed7",
       "references": [
@@ -3145,7 +3249,7 @@
       "license": "https://www.cisco.com/c/en/us/about/legal/terms-conditions.html",
       "modified_at": null,
       "first_seen": "2026-11-26T08:09:07+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00",
+      "last_seen": "2026-12-19T08:08:51+00:00",
       "content_changed_at": null,
       "source_id": "6b06e221937fdc0001652344",
       "references": [
@@ -3166,7 +3270,7 @@
       "license": "https://www.cisco.com/c/en/us/about/legal/terms-conditions.html",
       "modified_at": null,
       "first_seen": "2026-11-20T08:10:12+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00",
+      "last_seen": "2026-12-19T08:08:51+00:00",
       "content_changed_at": null,
       "source_id": "6afe073c9433b60001713f12",
       "references": [
@@ -3187,95 +3291,11 @@
       "license": "https://policies.google.com/terms",
       "modified_at": null,
       "first_seen": "2026-11-20T08:10:12+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00",
+      "last_seen": "2026-12-19T08:08:51+00:00",
       "content_changed_at": null,
       "source_id": "https://cloud.google.com/blog/topics/threat-intelligence/armory-castle-exploits-vsphere/",
       "references": [
         "https://cloud.google.com/blog/topics/threat-intelligence/armory-castle-exploits-vsphere/"
-      ]
-    },
-    {
-      "id": "fb98039a3f6f8d214bf4d643",
-      "source": "sans-isc",
-      "source_url": "https://isc.sans.edu/diary/rss/33532",
-      "title": "Java4Shell, NGINX2Shell and more: Why we are not at \"Yellow\", (Wed, Nov 18th)",
-      "excerpt": "About a month ago, we went to Infocon Yellow for the first time in a few years. We decided to address the php2shell vulnerability and alert our readers to its significant impact. Following php2shell, we had a number of vulnerabilities and events that may also have scored high enough to trigger an Infocon \"Yellow\" [infocon].",
-      "published_at": "2026-11-18T19:54:50+00:00",
-      "category": "Vulnerability research",
-      "artwork": "advisory.svg",
-      "publisher": "SANS Technology Institute, Internet Storm Center",
-      "author": "",
-      "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
-      "modified_at": null,
-      "first_seen": "2026-11-19T08:10:27+00:00",
-      "last_seen": "2026-11-29T08:10:46+00:00",
-      "content_changed_at": null,
-      "source_id": "https://isc.sans.edu/diary/rss/33532",
-      "references": [
-        "https://isc.sans.edu/diary/rss/33532"
-      ]
-    },
-    {
-      "id": "b82fa404dbc62b4dc34ea625",
-      "source": "cert-eu",
-      "source_url": "https://cert.europa.eu/publications/security-advisories/2026-022/",
-      "title": "2026-022: Critical vulnerabilities in Nginx",
-      "excerpt": "On 18 November 2026, F5 published an advisory addressing five vulnerabilities in NGINX that allow an unauthenticated remote attacker to execute code with the privileges of the NGINX worker process. While researchers managed to successfully demonstrate the use of CVE-2026-123007, no exploitation in the wild has been reported yet. It is recommended to swiftly update NGINX as soon as possible, prioritising internet facing appliances.",
-      "published_at": "2026-11-18T17:30:42+00:00",
-      "category": "Vulnerability research",
-      "artwork": "advisory.svg",
-      "publisher": "CERT-EU",
-      "author": "",
-      "license": "https://creativecommons.org/licenses/by/4.0/",
-      "modified_at": null,
-      "first_seen": "2026-12-02T18:44:16+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00",
-      "content_changed_at": null,
-      "source_id": "security-advisories-10959",
-      "references": [
-        "https://cert.europa.eu/publications/security-advisories/2026-022/"
-      ]
-    },
-    {
-      "id": "fd0c162c42613792f643c05a",
-      "source": "cisco-talos",
-      "source_url": "https://blog.talosintelligence.com/the-challenge-of-defending-against-bulletproof-dead-drops-on-public-blockchains/",
-      "title": "The challenge of defending against bulletproof dead drops on public blockchains",
-      "excerpt": "The evolution of malware command-and-control (C2) infrastructure has shifted away from fragile, centralized servers and hardcoded domains toward resilient, decentralized blockchain networks that eliminate single points of failure.",
-      "published_at": "2026-11-18T11:00:00+00:00",
-      "category": "Malware research",
-      "artwork": "advisory.svg",
-      "publisher": "Cisco Talos",
-      "author": "Chetan Raghuprasad",
-      "license": "https://www.cisco.com/c/en/us/about/legal/terms-conditions.html",
-      "modified_at": null,
-      "first_seen": "2026-11-19T08:10:27+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00",
-      "content_changed_at": null,
-      "source_id": "6af42ca66df0700001a1f52c",
-      "references": [
-        "https://blog.talosintelligence.com/the-challenge-of-defending-against-bulletproof-dead-drops-on-public-blockchains/"
-      ]
-    },
-    {
-      "id": "55ffaf7ef3c49b93cc7d36d1",
-      "source": "cert-eu",
-      "source_url": "https://cert.europa.eu/publications/security-advisories/2026-021/",
-      "title": "2026-021: High Severity Vulnerability in Java SE and OpenJDK",
-      "excerpt": "On 17 November 2026, Oracle and the OpenJDK project released fixes for CVE-2026-114938, a high severity vulnerability in OpenJDK which could lead, under certain circumstances, in unauthenticated Remote Code Execution (RCE). CERT-EU recommends updating vulnerable version of OpenJDK, prioritising internet facing applications.",
-      "published_at": "2026-11-18T09:11:05+00:00",
-      "category": "Vulnerability research",
-      "artwork": "advisory.svg",
-      "publisher": "CERT-EU",
-      "author": "",
-      "license": "https://creativecommons.org/licenses/by/4.0/",
-      "modified_at": null,
-      "first_seen": "2026-12-02T18:44:16+00:00",
-      "last_seen": "2026-12-18T08:07:53+00:00",
-      "content_changed_at": null,
-      "source_id": "security-advisories-10958",
-      "references": [
-        "https://cert.europa.eu/publications/security-advisories/2026-021/"
       ]
     }
   ],
@@ -3742,7 +3762,7 @@
   ],
   "stix": {
     "source": "mitre-enterprise",
-    "collected_at": "2026-12-18T08:02:13+00:00",
+    "collected_at": "2026-12-19T08:03:31+00:00",
     "status": "ok",
     "objects": [
       {
@@ -3755,19 +3775,6 @@
         "tactics": [
           "privilege-escalation",
           "stealth"
-        ]
-      },
-      {
-        "id": "attack-pattern--005a06c6-14bf-4118-afa0-ebcd8aebb0c9",
-        "type": "attack-pattern",
-        "name": "Scheduled Task",
-        "external_id": "T1053.005",
-        "url": "https://attack.mitre.org/techniques/T1053/005/",
-        "modified": "2026-05-12T15:12:00.618Z",
-        "tactics": [
-          "execution",
-          "persistence",
-          "privilege-escalation"
         ]
       },
       {
@@ -3880,6 +3887,17 @@
         "tactics": [
           "execution",
           "stealth"
+        ]
+      },
+      {
+        "id": "attack-pattern--19bf235b-8620-4997-b5b4-94e0659ed7c3",
+        "type": "attack-pattern",
+        "name": "Cloud Instance Metadata API",
+        "external_id": "T1552.005",
+        "url": "https://attack.mitre.org/techniques/T1552/005/",
+        "modified": "2026-05-12T15:12:00.622Z",
+        "tactics": [
+          "credential-access"
         ]
       },
       {
@@ -4960,6 +4978,20 @@
         ]
       },
       {
+        "id": "attack-pattern--c3d4bdd9-2cfe-4a80-9d0c-07a29ecdce8f",
+        "type": "attack-pattern",
+        "name": "Domain Accounts",
+        "external_id": "T1078.002",
+        "url": "https://attack.mitre.org/techniques/T1078/002/",
+        "modified": "2026-05-12T15:12:00.714Z",
+        "tactics": [
+          "initial-access",
+          "persistence",
+          "privilege-escalation",
+          "stealth"
+        ]
+      },
+      {
         "id": "attack-pattern--c48a67ee-b657-45c1-91bf-6cdbe27205f8",
         "type": "attack-pattern",
         "name": "Regsvcs/Regasm",
@@ -5196,6 +5228,18 @@
         ]
       },
       {
+        "id": "attack-pattern--ebb42bbe-62d7-47d7-a55f-3b08b61d792d",
+        "type": "attack-pattern",
+        "name": "Domain or Tenant Policy Modification",
+        "external_id": "T1484",
+        "url": "https://attack.mitre.org/techniques/T1484/",
+        "modified": "2026-11-04T00:11:54.291Z",
+        "tactics": [
+          "defense-impairment",
+          "privilege-escalation"
+        ]
+      },
+      {
         "id": "attack-pattern--ebbe170d-aa74-4946-8511-9921243415a3",
         "type": "attack-pattern",
         "name": "XSL Script Processing",
@@ -5344,17 +5388,6 @@
         ]
       },
       {
-        "id": "attack-pattern--fb75213f-cfb0-40bf-a02f-3bad93d6601e",
-        "type": "attack-pattern",
-        "name": "Messaging Applications",
-        "external_id": "T1213.005",
-        "url": "https://attack.mitre.org/techniques/T1213/005/",
-        "modified": "2026-05-12T15:12:00.726Z",
-        "tactics": [
-          "collection"
-        ]
-      },
-      {
         "id": "attack-pattern--fc74ba38-dc98-461f-8611-b3dbf9978e3d",
         "type": "attack-pattern",
         "name": "Downgrade System Image",
@@ -5408,15 +5441,6 @@
         "external_id": "S9058",
         "url": "https://attack.mitre.org/software/S9058/",
         "modified": "2026-10-01T22:15:12.580Z",
-        "tactics": []
-      },
-      {
-        "id": "malware--73526d60-8813-4895-88ac-915c68dfe8dd",
-        "type": "malware",
-        "name": "The Gentlemen Ransomware",
-        "external_id": "S9051",
-        "url": "https://attack.mitre.org/software/S9051/",
-        "modified": "2026-09-30T20:43:14.935Z",
         "tactics": []
       },
       {
@@ -5524,427 +5548,427 @@
         "source_ref": "malware--0a6ec267-83a9-41a5-98c7-57c3ff81e11f",
         "relationship_type": "uses",
         "id": "relationship--15a63ae2-08d7-4771-9537-276835d7513f",
-        "modified": "2026-11-02T21:09:13.904Z",
-        "target_ref": "attack-pattern--f5946b5e-9408-485f-a7f7-b5efc88909b6"
+        "target_ref": "attack-pattern--f5946b5e-9408-485f-a7f7-b5efc88909b6",
+        "modified": "2026-11-02T21:09:13.904Z"
       },
       {
         "source_ref": "malware--0a6ec267-83a9-41a5-98c7-57c3ff81e11f",
         "relationship_type": "uses",
         "id": "relationship--3e93955a-ad40-4e94-b2c6-7676a18571f7",
-        "modified": "2026-11-02T21:09:13.904Z",
-        "target_ref": "attack-pattern--be2dcee9-a7a7-4e38-afd6-21b31ecc3d63"
+        "target_ref": "attack-pattern--be2dcee9-a7a7-4e38-afd6-21b31ecc3d63",
+        "modified": "2026-11-02T21:09:13.904Z"
       },
       {
         "source_ref": "intrusion-set--174279b4-399f-4ddb-966e-5efedd1dd5f2",
         "relationship_type": "uses",
         "id": "relationship--49d855a1-c53c-4a96-a25c-d746964b7d37",
-        "modified": "2026-11-02T21:09:13.904Z",
-        "target_ref": "malware--0a6ec267-83a9-41a5-98c7-57c3ff81e11f"
+        "target_ref": "malware--0a6ec267-83a9-41a5-98c7-57c3ff81e11f",
+        "modified": "2026-11-02T21:09:13.904Z"
       },
       {
         "source_ref": "malware--947119be-4875-49aa-8247-776c34233063",
         "relationship_type": "uses",
         "id": "relationship--047f365d-28bd-4db5-96a2-408b97a42c32",
-        "modified": "2026-10-14T18:25:05.294Z",
-        "target_ref": "attack-pattern--120d5519-3098-4e1c-9191-2aa61232f073"
+        "target_ref": "attack-pattern--120d5519-3098-4e1c-9191-2aa61232f073",
+        "modified": "2026-10-14T18:25:05.294Z"
+      },
+      {
+        "source_ref": "malware--ab183324-4634-45bc-98af-9458bb94bcef",
+        "relationship_type": "uses",
+        "id": "relationship--5a1a3534-7e40-4179-8240-bcd52188152f",
+        "target_ref": "attack-pattern--19bf235b-8620-4997-b5b4-94e0659ed7c3",
+        "modified": "2026-10-09T00:56:40.966Z"
       },
       {
         "source_ref": "malware--bcd0f2cd-0b21-4109-8310-8a90be320514",
         "relationship_type": "uses",
         "id": "relationship--114934d2-1f35-461f-9a18-1ae434695b30",
-        "modified": "2026-10-08T22:19:20.252Z",
-        "target_ref": "attack-pattern--3ccef7ae-cb5e-48f6-8302-897105fbf55c"
+        "target_ref": "attack-pattern--3ccef7ae-cb5e-48f6-8302-897105fbf55c",
+        "modified": "2026-10-08T22:19:20.252Z"
       },
       {
         "source_ref": "malware--bcd0f2cd-0b21-4109-8310-8a90be320514",
         "relationship_type": "uses",
         "id": "relationship--415d2462-fe5c-44b1-9ffb-62b51c51b8e0",
-        "modified": "2026-10-08T22:18:38.340Z",
-        "target_ref": "attack-pattern--03d7999c-1f4c-42cc-8373-e7690d318104"
+        "target_ref": "attack-pattern--03d7999c-1f4c-42cc-8373-e7690d318104",
+        "modified": "2026-10-08T22:18:38.340Z"
       },
       {
         "source_ref": "malware--53450019-1b2f-4912-bb3a-004bb1d7f177",
         "relationship_type": "uses",
         "id": "relationship--1df35a7c-a7e9-45cb-b569-422e88f6c029",
-        "modified": "2026-10-01T22:06:05.914Z",
-        "target_ref": "attack-pattern--3c4a2599-71ee-4405-ba1e-0e28414b4bc5"
+        "target_ref": "attack-pattern--3c4a2599-71ee-4405-ba1e-0e28414b4bc5",
+        "modified": "2026-10-01T22:06:05.914Z"
       },
       {
         "source_ref": "malware--86adfd9a-6092-4714-9c5a-a05c5e3f63b5",
         "relationship_type": "uses",
         "id": "relationship--2fc39af3-0bc7-4b72-a5f1-e193ae86a5d2",
-        "modified": "2026-10-01T21:55:12.073Z",
-        "target_ref": "attack-pattern--d1fcf083-a721-4223-aedf-bf8960798d62"
+        "target_ref": "attack-pattern--d1fcf083-a721-4223-aedf-bf8960798d62",
+        "modified": "2026-10-01T21:55:12.073Z"
       },
       {
         "source_ref": "malware--86adfd9a-6092-4714-9c5a-a05c5e3f63b5",
         "relationship_type": "uses",
         "id": "relationship--09a27a67-29f5-4ecf-ac38-b0acd0041105",
-        "modified": "2026-10-01T21:53:17.547Z",
-        "target_ref": "attack-pattern--354a7f88-63fb-41b5-a801-ce3b377b36f1"
+        "target_ref": "attack-pattern--354a7f88-63fb-41b5-a801-ce3b377b36f1",
+        "modified": "2026-10-01T21:53:17.547Z"
       },
       {
         "source_ref": "malware--86adfd9a-6092-4714-9c5a-a05c5e3f63b5",
         "relationship_type": "uses",
         "id": "relationship--2cfd020b-e6e7-40aa-963d-12d1dc4a2d6b",
-        "modified": "2026-10-01T21:51:30.966Z",
-        "target_ref": "attack-pattern--04fd5427-79c7-44ea-ae13-11b24778ff1c"
+        "target_ref": "attack-pattern--04fd5427-79c7-44ea-ae13-11b24778ff1c",
+        "modified": "2026-10-01T21:51:30.966Z"
       },
       {
         "source_ref": "malware--86adfd9a-6092-4714-9c5a-a05c5e3f63b5",
         "relationship_type": "uses",
         "id": "relationship--12ac0bbc-25b8-4f37-a9b8-d9f41538ae84",
-        "modified": "2026-10-01T21:50:42.355Z",
-        "target_ref": "attack-pattern--0d91b3c0-5e50-47c3-949a-2a796f04d144"
+        "target_ref": "attack-pattern--0d91b3c0-5e50-47c3-949a-2a796f04d144",
+        "modified": "2026-10-01T21:50:42.355Z"
       },
       {
         "source_ref": "intrusion-set--318cf2c8-160b-4de7-be51-ecc3ded2705f",
         "relationship_type": "uses",
         "id": "relationship--2ed9bf1f-0fd9-4e11-b510-dbf3f7312385",
-        "modified": "2026-10-01T21:43:40.698Z",
-        "target_ref": "attack-pattern--7de1f7ac-5d0c-4c9c-8873-627202205331"
+        "target_ref": "attack-pattern--7de1f7ac-5d0c-4c9c-8873-627202205331",
+        "modified": "2026-10-01T21:43:40.698Z"
       },
       {
         "source_ref": "intrusion-set--318cf2c8-160b-4de7-be51-ecc3ded2705f",
         "relationship_type": "uses",
         "id": "relationship--2d39b438-6af9-4b7e-a086-277241642c9e",
-        "modified": "2026-10-01T21:43:17.347Z",
-        "target_ref": "attack-pattern--7e150503-88e7-4861-866b-ff1ac82c4475"
+        "target_ref": "attack-pattern--7e150503-88e7-4861-866b-ff1ac82c4475",
+        "modified": "2026-10-01T21:43:17.347Z"
       },
       {
         "source_ref": "intrusion-set--318cf2c8-160b-4de7-be51-ecc3ded2705f",
         "relationship_type": "uses",
         "id": "relationship--34c63b13-dfd5-4b44-9c74-37068cbe46da",
-        "modified": "2026-10-01T21:42:40.749Z",
-        "target_ref": "attack-pattern--8f4a33ec-8b1f-4b80-a2f6-642b2e479580"
+        "target_ref": "attack-pattern--8f4a33ec-8b1f-4b80-a2f6-642b2e479580",
+        "modified": "2026-10-01T21:42:40.749Z"
       },
       {
         "source_ref": "intrusion-set--318cf2c8-160b-4de7-be51-ecc3ded2705f",
         "relationship_type": "uses",
         "id": "relationship--4d750754-c9cf-4e1f-a21e-9ed72765151b",
-        "modified": "2026-10-01T21:41:58.738Z",
-        "target_ref": "attack-pattern--8f452cb4-cbf4-4522-8b11-448787be95c4"
+        "target_ref": "attack-pattern--8f452cb4-cbf4-4522-8b11-448787be95c4",
+        "modified": "2026-10-01T21:41:58.738Z"
       },
       {
         "source_ref": "intrusion-set--318cf2c8-160b-4de7-be51-ecc3ded2705f",
         "relationship_type": "uses",
         "id": "relationship--24a8acc7-3c91-44d9-a521-d1380eda581f",
-        "modified": "2026-10-01T21:40:25.581Z",
-        "target_ref": "attack-pattern--4f9ca633-15c5-463c-9724-bdcd54fde541"
+        "target_ref": "attack-pattern--4f9ca633-15c5-463c-9724-bdcd54fde541",
+        "modified": "2026-10-01T21:40:25.581Z"
       },
       {
         "source_ref": "intrusion-set--318cf2c8-160b-4de7-be51-ecc3ded2705f",
         "relationship_type": "uses",
         "id": "relationship--232bde84-f259-4159-bc53-cee3c18b6304",
-        "modified": "2026-10-01T21:39:29.891Z",
-        "target_ref": "attack-pattern--3975dbb5-0e1e-4f5b-bae1-cf2ab84b46dc"
+        "target_ref": "attack-pattern--3975dbb5-0e1e-4f5b-bae1-cf2ab84b46dc",
+        "modified": "2026-10-01T21:39:29.891Z"
       },
       {
         "source_ref": "intrusion-set--318cf2c8-160b-4de7-be51-ecc3ded2705f",
         "relationship_type": "uses",
         "id": "relationship--24967b0e-9ab4-4589-92fe-3179d6821dc3",
-        "modified": "2026-10-01T21:38:34.190Z",
-        "target_ref": "malware--b7c4047f-d56b-43b7-a0c8-65088a70d0cc"
+        "target_ref": "malware--b7c4047f-d56b-43b7-a0c8-65088a70d0cc",
+        "modified": "2026-10-01T21:38:34.190Z"
       },
       {
         "source_ref": "intrusion-set--318cf2c8-160b-4de7-be51-ecc3ded2705f",
         "relationship_type": "uses",
         "id": "relationship--47959896-6190-43f5-b449-55c67883b389",
-        "modified": "2026-10-01T21:37:16.919Z",
-        "target_ref": "attack-pattern--25659dd6-ea12-45c4-97e6-381e3e4b593e"
+        "target_ref": "attack-pattern--25659dd6-ea12-45c4-97e6-381e3e4b593e",
+        "modified": "2026-10-01T21:37:16.919Z"
       },
       {
         "source_ref": "malware--fa6cfe4c-e83b-4e19-b687-bd26e2b656e5",
         "relationship_type": "uses",
         "id": "relationship--3685dee0-ca65-4d35-b73d-e15db1ba8e79",
-        "modified": "2026-10-01T21:35:30.884Z",
-        "target_ref": "attack-pattern--df8b2a25-8bdf-4856-953c-a04372b1c161"
+        "target_ref": "attack-pattern--df8b2a25-8bdf-4856-953c-a04372b1c161",
+        "modified": "2026-10-01T21:35:30.884Z"
       },
       {
         "source_ref": "intrusion-set--318cf2c8-160b-4de7-be51-ecc3ded2705f",
         "relationship_type": "uses",
         "id": "relationship--0b6d7542-bf54-4a14-a1e8-55a39c99ce02",
-        "modified": "2026-10-01T21:32:38.427Z",
-        "target_ref": "attack-pattern--e0033c16-a07e-48aa-8204-7c3ca669998c"
+        "target_ref": "attack-pattern--e0033c16-a07e-48aa-8204-7c3ca669998c",
+        "modified": "2026-10-01T21:32:38.427Z"
       },
       {
         "source_ref": "intrusion-set--318cf2c8-160b-4de7-be51-ecc3ded2705f",
         "relationship_type": "uses",
         "id": "relationship--570b767f-bf48-4902-aae8-9510dcad5bfc",
-        "modified": "2026-10-01T21:26:31.708Z",
-        "target_ref": "attack-pattern--f232fa7a-025c-4d43-abc7-318e81a73d65"
+        "target_ref": "attack-pattern--f232fa7a-025c-4d43-abc7-318e81a73d65",
+        "modified": "2026-10-01T21:26:31.708Z"
+      },
+      {
+        "source_ref": "intrusion-set--318cf2c8-160b-4de7-be51-ecc3ded2705f",
+        "relationship_type": "uses",
+        "id": "relationship--5b675a26-550f-44a0-a15d-908bdc8703ff",
+        "target_ref": "attack-pattern--c3d4bdd9-2cfe-4a80-9d0c-07a29ecdce8f",
+        "modified": "2026-10-01T21:25:54.587Z"
       },
       {
         "source_ref": "intrusion-set--318cf2c8-160b-4de7-be51-ecc3ded2705f",
         "relationship_type": "uses",
         "id": "relationship--2e451e48-c991-440d-b83c-320f709ceebd",
-        "modified": "2026-10-01T21:25:27.429Z",
-        "target_ref": "attack-pattern--a10641f4-87b4-45a3-a906-92a149cb2c27"
+        "target_ref": "attack-pattern--a10641f4-87b4-45a3-a906-92a149cb2c27",
+        "modified": "2026-10-01T21:25:27.429Z"
       },
       {
         "source_ref": "intrusion-set--318cf2c8-160b-4de7-be51-ecc3ded2705f",
         "relationship_type": "uses",
         "id": "relationship--3f715d2b-8353-408f-9e2b-d68bbd8b50f0",
-        "modified": "2026-10-01T21:24:32.952Z",
-        "target_ref": "attack-pattern--a1df809c-7d0e-459f-8fe5-25474bab770b"
+        "target_ref": "attack-pattern--a1df809c-7d0e-459f-8fe5-25474bab770b",
+        "modified": "2026-10-01T21:24:32.952Z"
       },
       {
         "source_ref": "malware--e6de8db2-092a-476c-a683-ad6e042a3265",
         "relationship_type": "uses",
         "id": "relationship--01e2c7fd-2fca-4ba0-81cb-ad0a3db779a9",
-        "modified": "2026-10-01T21:24:05.114Z",
-        "target_ref": "attack-pattern--1c4e5d32-1fe9-4116-9d9d-59e3925bd6a2"
+        "target_ref": "attack-pattern--1c4e5d32-1fe9-4116-9d9d-59e3925bd6a2",
+        "modified": "2026-10-01T21:24:05.114Z"
       },
       {
         "source_ref": "intrusion-set--318cf2c8-160b-4de7-be51-ecc3ded2705f",
         "relationship_type": "uses",
         "id": "relationship--34f9ecb9-69ac-46a1-9d02-6d5bb0d746b9",
-        "modified": "2026-10-01T21:13:58.140Z",
-        "target_ref": "attack-pattern--3ee16395-03f0-4690-a32e-69ce9ada0f9e"
+        "target_ref": "attack-pattern--3ee16395-03f0-4690-a32e-69ce9ada0f9e",
+        "modified": "2026-10-01T21:13:58.140Z"
       },
       {
         "source_ref": "intrusion-set--318cf2c8-160b-4de7-be51-ecc3ded2705f",
         "relationship_type": "uses",
         "id": "relationship--3c566ad3-26e5-45e6-bf2d-20700ca9528c",
-        "modified": "2026-10-01T21:06:45.687Z",
-        "target_ref": "malware--8b325e28-6ea1-4094-929b-966d5db4ee4c"
+        "target_ref": "malware--8b325e28-6ea1-4094-929b-966d5db4ee4c",
+        "modified": "2026-10-01T21:06:45.687Z"
       },
       {
         "source_ref": "malware--e60b857a-afe6-4f3a-b308-664d51768610",
         "relationship_type": "uses",
         "id": "relationship--3c4f4b33-5d07-4447-9ff1-6f1f8d817bdb",
-        "modified": "2026-10-01T21:01:04.312Z",
-        "target_ref": "attack-pattern--a2029942-0a85-4947-b23c-ca434698171d"
+        "target_ref": "attack-pattern--a2029942-0a85-4947-b23c-ca434698171d",
+        "modified": "2026-10-01T21:01:04.312Z"
       },
       {
         "source_ref": "intrusion-set--318cf2c8-160b-4de7-be51-ecc3ded2705f",
         "relationship_type": "uses",
         "id": "relationship--1cfd8afe-772b-45ee-9c3d-58188b709bf4",
-        "modified": "2026-10-01T21:00:43.554Z",
-        "target_ref": "attack-pattern--9fa07bef-9c81-421e-a8e5-ad4366c5a925"
+        "target_ref": "attack-pattern--9fa07bef-9c81-421e-a8e5-ad4366c5a925",
+        "modified": "2026-10-01T21:00:43.554Z"
       },
       {
         "source_ref": "intrusion-set--318cf2c8-160b-4de7-be51-ecc3ded2705f",
         "relationship_type": "uses",
         "id": "relationship--1df1d28c-9de3-4d1b-8c86-ac50175a1e69",
-        "modified": "2026-10-01T19:30:16.745Z",
-        "target_ref": "attack-pattern--f870408c-b1cd-49c7-a5c7-0ef0fc496cc6"
+        "target_ref": "attack-pattern--f870408c-b1cd-49c7-a5c7-0ef0fc496cc6",
+        "modified": "2026-10-01T19:30:16.745Z"
       },
       {
         "source_ref": "intrusion-set--318cf2c8-160b-4de7-be51-ecc3ded2705f",
         "relationship_type": "uses",
         "id": "relationship--4fd0e9f0-cf27-48fe-a868-00b4291b025a",
-        "modified": "2026-10-01T19:29:45.389Z",
-        "target_ref": "attack-pattern--b1ccd744-3f78-4a0e-9bb2-2002057f7928"
+        "target_ref": "attack-pattern--b1ccd744-3f78-4a0e-9bb2-2002057f7928",
+        "modified": "2026-10-01T19:29:45.389Z"
       },
       {
         "source_ref": "intrusion-set--318cf2c8-160b-4de7-be51-ecc3ded2705f",
         "relationship_type": "uses",
         "id": "relationship--13db5e06-ca37-4cdc-81a0-972ede455234",
-        "modified": "2026-10-01T19:29:13.147Z",
-        "target_ref": "attack-pattern--0ff4bd68-aebb-4039-9e00-9f92c705edf4"
+        "target_ref": "attack-pattern--0ff4bd68-aebb-4039-9e00-9f92c705edf4",
+        "modified": "2026-10-01T19:29:13.147Z"
       },
       {
         "source_ref": "intrusion-set--318cf2c8-160b-4de7-be51-ecc3ded2705f",
         "relationship_type": "uses",
         "id": "relationship--13bcc487-1088-4f58-8d06-025a1c0522ed",
-        "modified": "2026-10-01T18:36:34.756Z",
-        "target_ref": "attack-pattern--391d824f-0ef1-47a0-b0ee-c59a75e27670"
+        "target_ref": "attack-pattern--391d824f-0ef1-47a0-b0ee-c59a75e27670",
+        "modified": "2026-10-01T18:36:34.756Z"
       },
       {
         "source_ref": "malware--8460166d-ba74-405b-9944-c6f0365bc085",
         "relationship_type": "uses",
         "id": "relationship--0a04902b-be91-45d9-94de-3ccc3b7c6cbd",
-        "modified": "2026-10-01T18:30:01.506Z",
-        "target_ref": "attack-pattern--f24faf46-3b26-4dbb-98f2-63460498e433"
+        "target_ref": "attack-pattern--f24faf46-3b26-4dbb-98f2-63460498e433",
+        "modified": "2026-10-01T18:30:01.506Z"
       },
       {
         "source_ref": "malware--8460166d-ba74-405b-9944-c6f0365bc085",
         "relationship_type": "uses",
         "id": "relationship--1a82f449-eb3f-4b9a-9eaa-f30a66f1d0ef",
-        "modified": "2026-10-01T18:25:59.976Z",
-        "target_ref": "attack-pattern--04fd5427-79c7-44ea-ae13-11b24778ff1c"
+        "target_ref": "attack-pattern--04fd5427-79c7-44ea-ae13-11b24778ff1c",
+        "modified": "2026-10-01T18:25:59.976Z"
       },
       {
         "source_ref": "intrusion-set--318cf2c8-160b-4de7-be51-ecc3ded2705f",
         "relationship_type": "uses",
         "id": "relationship--038059c4-ff9c-4d4e-982e-632e1f27d254",
-        "modified": "2026-10-01T18:23:46.413Z",
-        "target_ref": "attack-pattern--7bdca9d5-d500-4d7d-8c52-5fd47baf4c0c"
+        "target_ref": "attack-pattern--7bdca9d5-d500-4d7d-8c52-5fd47baf4c0c",
+        "modified": "2026-10-01T18:23:46.413Z"
       },
       {
         "source_ref": "malware--8460166d-ba74-405b-9944-c6f0365bc085",
         "relationship_type": "uses",
         "id": "relationship--0e6418d5-a827-4a88-adb2-af4f26b4502b",
-        "modified": "2026-10-01T18:22:11.464Z",
-        "target_ref": "attack-pattern--03d7999c-1f4c-42cc-8373-e7690d318104"
+        "target_ref": "attack-pattern--03d7999c-1f4c-42cc-8373-e7690d318104",
+        "modified": "2026-10-01T18:22:11.464Z"
       },
       {
         "source_ref": "malware--8460166d-ba74-405b-9944-c6f0365bc085",
         "relationship_type": "uses",
         "id": "relationship--253ab349-abb6-48de-8679-c7a9a702c58a",
-        "modified": "2026-10-01T18:17:08.892Z",
-        "target_ref": "attack-pattern--a1df809c-7d0e-459f-8fe5-25474bab770b"
+        "target_ref": "attack-pattern--a1df809c-7d0e-459f-8fe5-25474bab770b",
+        "modified": "2026-10-01T18:17:08.892Z"
       },
       {
         "source_ref": "malware--8460166d-ba74-405b-9944-c6f0365bc085",
         "relationship_type": "uses",
         "id": "relationship--1f5fcc10-0902-4395-8dff-0353f7ae6189",
-        "modified": "2026-10-01T18:15:06.347Z",
-        "target_ref": "attack-pattern--7bc57495-ea59-4380-be31-a64af124ef18"
+        "target_ref": "attack-pattern--7bc57495-ea59-4380-be31-a64af124ef18",
+        "modified": "2026-10-01T18:15:06.347Z"
       },
       {
         "source_ref": "malware--ab183324-4634-45bc-98af-9458bb94bcef",
         "relationship_type": "uses",
         "id": "relationship--12a69be7-09b4-4188-9b78-a035d0b622ee",
-        "modified": "2026-10-01T17:34:02.266Z",
-        "target_ref": "attack-pattern--354a7f88-63fb-41b5-a801-ce3b377b36f1"
+        "target_ref": "attack-pattern--354a7f88-63fb-41b5-a801-ce3b377b36f1",
+        "modified": "2026-10-01T17:34:02.266Z"
       },
       {
         "source_ref": "malware--ab183324-4634-45bc-98af-9458bb94bcef",
         "relationship_type": "uses",
         "id": "relationship--1508970d-75b0-4a48-aba1-258439f4f349",
-        "modified": "2026-10-01T17:32:13.851Z",
-        "target_ref": "attack-pattern--e3a12395-188d-4051-9a16-ea8e14d07b88"
+        "target_ref": "attack-pattern--e3a12395-188d-4051-9a16-ea8e14d07b88",
+        "modified": "2026-10-01T17:32:13.851Z"
       },
       {
         "source_ref": "malware--8b325e28-6ea1-4094-929b-966d5db4ee4c",
         "relationship_type": "uses",
         "id": "relationship--570bed8d-56fc-4d63-bad3-87dc08ac9cb1",
-        "modified": "2026-10-01T15:27:46.141Z",
-        "target_ref": "attack-pattern--2fee9321-3e71-4cf4-af24-d4d40d355b34"
+        "target_ref": "attack-pattern--2fee9321-3e71-4cf4-af24-d4d40d355b34",
+        "modified": "2026-10-01T15:27:46.141Z"
       },
       {
         "source_ref": "malware--8b325e28-6ea1-4094-929b-966d5db4ee4c",
         "relationship_type": "uses",
         "id": "relationship--303e4d4b-2dcb-4cce-8962-427353ee456c",
-        "modified": "2026-10-01T15:26:53.166Z",
-        "target_ref": "attack-pattern--e6919abc-99f9-4c6c-95a5-14761e7b2add"
+        "target_ref": "attack-pattern--e6919abc-99f9-4c6c-95a5-14761e7b2add",
+        "modified": "2026-10-01T15:26:53.166Z"
       },
       {
         "source_ref": "malware--8b325e28-6ea1-4094-929b-966d5db4ee4c",
         "relationship_type": "uses",
         "id": "relationship--14098193-5125-4aef-8684-2cddb8755b1e",
-        "modified": "2026-10-01T15:26:05.165Z",
-        "target_ref": "attack-pattern--df8b2a25-8bdf-4856-953c-a04372b1c161"
+        "target_ref": "attack-pattern--df8b2a25-8bdf-4856-953c-a04372b1c161",
+        "modified": "2026-10-01T15:26:05.165Z"
       },
       {
         "source_ref": "malware--8c8b765a-fba0-4551-ae83-b12e2a8b8937",
         "relationship_type": "uses",
         "id": "relationship--4e51d058-8955-4d08-afb1-a7c3ad0cd433",
-        "modified": "2026-10-01T13:54:57.874Z",
-        "target_ref": "attack-pattern--0d91b3c0-5e50-47c3-949a-2a796f04d144"
+        "target_ref": "attack-pattern--0d91b3c0-5e50-47c3-949a-2a796f04d144",
+        "modified": "2026-10-01T13:54:57.874Z"
       },
       {
         "source_ref": "malware--8c8b765a-fba0-4551-ae83-b12e2a8b8937",
         "relationship_type": "uses",
         "id": "relationship--32ebbca7-d489-4810-a129-6019dccf42a0",
-        "modified": "2026-10-01T13:50:34.754Z",
-        "target_ref": "attack-pattern--acd0ba37-7ba9-4cc5-ac61-796586cd856d"
+        "target_ref": "attack-pattern--acd0ba37-7ba9-4cc5-ac61-796586cd856d",
+        "modified": "2026-10-01T13:50:34.754Z"
       },
       {
         "source_ref": "malware--8c8b765a-fba0-4551-ae83-b12e2a8b8937",
         "relationship_type": "uses",
         "id": "relationship--20b43c4b-c97d-4f5f-a004-07f38a9851e1",
-        "modified": "2026-10-01T13:47:57.348Z",
-        "target_ref": "attack-pattern--03d7999c-1f4c-42cc-8373-e7690d318104"
+        "target_ref": "attack-pattern--03d7999c-1f4c-42cc-8373-e7690d318104",
+        "modified": "2026-10-01T13:47:57.348Z"
       },
       {
         "source_ref": "malware--8c8b765a-fba0-4551-ae83-b12e2a8b8937",
         "relationship_type": "uses",
         "id": "relationship--151d1f28-13c0-4186-a636-f3131b6a6869",
-        "modified": "2026-10-01T13:05:51.037Z",
-        "target_ref": "attack-pattern--58a3e6aa-4453-4cc8-a51f-4befe80b31a8"
+        "target_ref": "attack-pattern--58a3e6aa-4453-4cc8-a51f-4befe80b31a8",
+        "modified": "2026-10-01T13:05:51.037Z"
       },
       {
         "source_ref": "intrusion-set--00f67a77-86a4-4adf-be26-1a54fc713340",
         "relationship_type": "uses",
         "id": "relationship--28c7f7cf-1490-4f78-9d5b-a26fd86198a1",
-        "modified": "2026-09-30T21:34:41.887Z",
-        "target_ref": "attack-pattern--a1df809c-7d0e-459f-8fe5-25474bab770b"
+        "target_ref": "attack-pattern--a1df809c-7d0e-459f-8fe5-25474bab770b",
+        "modified": "2026-09-30T21:34:41.887Z"
       },
       {
         "source_ref": "intrusion-set--00f67a77-86a4-4adf-be26-1a54fc713340",
         "relationship_type": "uses",
         "id": "relationship--3f2be4a4-b7fb-4845-af50-34ca28f03ab3",
-        "modified": "2026-09-30T21:29:24.664Z",
-        "target_ref": "attack-pattern--3ccef7ae-cb5e-48f6-8302-897105fbf55c"
+        "target_ref": "attack-pattern--3ccef7ae-cb5e-48f6-8302-897105fbf55c",
+        "modified": "2026-09-30T21:29:24.664Z"
       },
       {
         "source_ref": "intrusion-set--00f67a77-86a4-4adf-be26-1a54fc713340",
         "relationship_type": "uses",
         "id": "relationship--355060ad-0dfe-441f-ac72-d0b722e23c33",
-        "modified": "2026-09-30T21:26:42.280Z",
-        "target_ref": "attack-pattern--3aef9463-9a7a-43ba-8957-a867e07c1e6a"
+        "target_ref": "attack-pattern--3aef9463-9a7a-43ba-8957-a867e07c1e6a",
+        "modified": "2026-09-30T21:26:42.280Z"
       },
       {
         "source_ref": "intrusion-set--00f67a77-86a4-4adf-be26-1a54fc713340",
         "relationship_type": "uses",
         "id": "relationship--2012985d-6529-4944-a2d2-892d56751b94",
-        "modified": "2026-09-30T21:23:41.922Z",
-        "target_ref": "attack-pattern--2959d63f-73fd-46a1-abd2-109d7dcede32"
+        "target_ref": "attack-pattern--2959d63f-73fd-46a1-abd2-109d7dcede32",
+        "modified": "2026-09-30T21:23:41.922Z"
       },
       {
         "source_ref": "intrusion-set--00f67a77-86a4-4adf-be26-1a54fc713340",
         "relationship_type": "uses",
         "id": "relationship--1c327eb2-e0af-45c2-a9ea-784252ad34b0",
-        "modified": "2026-09-30T21:20:22.500Z",
-        "target_ref": "attack-pattern--cba37adb-d6fb-4610-b069-dd04c0643384"
+        "target_ref": "attack-pattern--cba37adb-d6fb-4610-b069-dd04c0643384",
+        "modified": "2026-09-30T21:20:22.500Z"
       },
       {
         "source_ref": "intrusion-set--00f67a77-86a4-4adf-be26-1a54fc713340",
         "relationship_type": "uses",
         "id": "relationship--1997b1ee-3028-4871-8f78-b55a840e5809",
-        "modified": "2026-09-30T21:00:10.097Z",
-        "target_ref": "attack-pattern--3ee16395-03f0-4690-a32e-69ce9ada0f9e"
+        "target_ref": "attack-pattern--3ee16395-03f0-4690-a32e-69ce9ada0f9e",
+        "modified": "2026-09-30T21:00:10.097Z"
       },
       {
         "source_ref": "intrusion-set--00f67a77-86a4-4adf-be26-1a54fc713340",
         "relationship_type": "uses",
         "id": "relationship--2eb4f9b7-7b13-4b26-bcbd-ffe931e4bbbc",
-        "modified": "2026-09-30T20:53:45.707Z",
-        "target_ref": "attack-pattern--a542bac9-7bc1-4da7-9a09-96f69e23cc21"
+        "target_ref": "attack-pattern--a542bac9-7bc1-4da7-9a09-96f69e23cc21",
+        "modified": "2026-09-30T20:53:45.707Z"
       },
       {
         "source_ref": "intrusion-set--00f67a77-86a4-4adf-be26-1a54fc713340",
         "relationship_type": "uses",
         "id": "relationship--42d82e3f-b6cf-4624-a2bc-22e32c665f2e",
-        "modified": "2026-09-30T20:48:13.464Z",
-        "target_ref": "attack-pattern--65013dd2-bc61-43e3-afb5-a14c4fa7437a"
+        "target_ref": "attack-pattern--65013dd2-bc61-43e3-afb5-a14c4fa7437a",
+        "modified": "2026-09-30T20:48:13.464Z"
       },
       {
         "source_ref": "intrusion-set--00f67a77-86a4-4adf-be26-1a54fc713340",
         "relationship_type": "uses",
         "id": "relationship--4618019f-219d-4a50-be6b-434568bd97d0",
-        "modified": "2026-09-30T20:43:30.292Z",
-        "target_ref": "attack-pattern--1c34f7aa-9341-4a48-bfab-af22e51aca6c"
+        "target_ref": "attack-pattern--1c34f7aa-9341-4a48-bfab-af22e51aca6c",
+        "modified": "2026-09-30T20:43:30.292Z"
       },
       {
         "source_ref": "intrusion-set--00f67a77-86a4-4adf-be26-1a54fc713340",
         "relationship_type": "uses",
         "id": "relationship--21d98f1d-9d9f-446d-9437-ead5a148bff7",
-        "modified": "2026-09-30T20:42:07.497Z",
-        "target_ref": "attack-pattern--248d3fe1-7fe1-4d71-91c7-8bb7ef35cad3"
-      },
-      {
-        "source_ref": "intrusion-set--00f67a77-86a4-4adf-be26-1a54fc713340",
-        "relationship_type": "uses",
-        "id": "relationship--330756e3-8bb1-4002-8626-1feef655ba8d",
-        "modified": "2026-09-30T20:35:26.390Z",
-        "target_ref": "attack-pattern--fb75213f-cfb0-40bf-a02f-3bad93d6601e"
-      },
-      {
-        "source_ref": "malware--73526d60-8813-4895-88ac-915c68dfe8dd",
-        "relationship_type": "uses",
-        "id": "relationship--3df5e4b3-a26b-4c8f-bf77-8ae3c602f958",
-        "modified": "2026-09-30T20:27:27.748Z",
-        "target_ref": "attack-pattern--005a06c6-14bf-4118-afa0-ebcd8aebb0c9"
+        "target_ref": "attack-pattern--248d3fe1-7fe1-4d71-91c7-8bb7ef35cad3",
+        "modified": "2026-09-30T20:42:07.497Z"
       }
     ],
     "counts": {
-      "attack-pattern": 143,
+      "attack-pattern": 144,
       "intrusion-set": 3,
-      "malware": 14
+      "malware": 13
     },
     "license": "https://attack.mitre.org/resources/terms-of-use/"
   },
@@ -7758,7 +7782,7 @@
     }
   ],
   "collection": {
-    "checked_at": "2026-12-18T08:07:53+00:00",
+    "checked_at": "2026-12-19T08:08:51+00:00",
     "status": "quiet",
     "last_substantive_at": "2026-12-14T08:08:09+00:00",
     "weekly_window_end": "2026-12-14T08:00:00+00:00"
