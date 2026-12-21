@@ -5920,6 +5920,656 @@
   "editions": [
     {
       "version": 6,
+      "id": "370f29a85f97dc5a2d9a31ec",
+      "publication_kind": "weekly",
+      "generated_at": "2026-12-21T08:06:59+00:00",
+      "published_at": "2026-12-21T08:07:30+00:00",
+      "revised_at": null,
+      "window_start": "2026-12-14T08:00:00+00:00",
+      "window_end": "2026-12-21T08:00:00+00:00",
+      "input_digest": "1d5ca1cd6737c250097367d117b8cbeaead9049ef0c222f8cbb8944140c1456f",
+      "input": {
+        "generated_at": "2026-12-21T08:06:59+00:00",
+        "sources": [
+          {
+            "id": "cisa-kev",
+            "status": "ok",
+            "attempted_at": "2026-12-21T08:06:59+00:00",
+            "last_success_at": "2026-12-21T08:06:59+00:00"
+          },
+          {
+            "id": "circl-osint",
+            "status": "ok",
+            "attempted_at": "2026-12-21T08:06:59+00:00",
+            "last_success_at": "2026-12-21T08:06:59+00:00"
+          },
+          {
+            "id": "cisa-advisories",
+            "status": "ok",
+            "attempted_at": "2026-12-21T08:06:59+00:00",
+            "last_success_at": "2026-12-21T08:06:59+00:00"
+          },
+          {
+            "id": "cert-eu",
+            "status": "cached",
+            "attempted_at": "2026-12-21T08:06:59+00:00",
+            "last_success_at": "2026-12-19T08:08:51+00:00"
+          },
+          {
+            "id": "ncsc-uk",
+            "status": "ok",
+            "attempted_at": "2026-12-21T08:06:59+00:00",
+            "last_success_at": "2026-12-21T08:06:59+00:00"
+          },
+          {
+            "id": "sans-isc",
+            "status": "ok",
+            "attempted_at": "2026-12-21T08:06:59+00:00",
+            "last_success_at": "2026-12-21T08:06:59+00:00"
+          },
+          {
+            "id": "cisco-talos",
+            "status": "ok",
+            "attempted_at": "2026-12-21T08:06:59+00:00",
+            "last_success_at": "2026-12-21T08:06:59+00:00"
+          },
+          {
+            "id": "google-gti",
+            "status": "ok",
+            "attempted_at": "2026-12-21T08:06:59+00:00",
+            "last_success_at": "2026-12-21T08:06:59+00:00"
+          }
+        ],
+        "records": [
+          {
+            "id": "efe03e941bbb2c79a6711ef5",
+            "source": "cisa-kev",
+            "source_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+            "kind": "vulnerability",
+            "value": "CVE-2026-146868",
+            "title": "Mitel MiCollab and MiVoice Unrestricted Upload of File with Dangerous Type Vulnerability",
+            "description": "Mitel MiCollab and MiVoice Business Solution Virtual Instance (MiVB SVI) contain an unrestricted upload of file with dangerous type vulnerability in the MiCollab Client Service component that could allow an authenticated remote attacker to upload a specially crafted file due to insufficient validation of uploaded content. Successful exploitation could allow arbitrary code execution in the context of the web server, potentially resulting in unauthorized access to sensitive information, modification of system configuration and application data, and disruption of services.",
+            "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+            "published_at": "2026-12-18",
+            "first_seen": "2026-12-19T08:08:51+00:00",
+            "last_seen": "2026-12-21T08:06:59+00:00"
+          },
+          {
+            "id": "d31cc08db74ec44a4976bc65",
+            "source": "cisa-kev",
+            "source_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+            "kind": "vulnerability",
+            "value": "CVE-2026-146857",
+            "title": "Mitel MiCollab SQL Injection Vulnerability",
+            "description": "Mitel MiCollab contains a SQL injection vulnerability in the Audio, Web and Video Conferencing (AWV) component that could allow an authenticated remote attacker with administrative privileges to conduct a SQL injection attack due to insufficient input validation. Successful exploitation could allow an attacker to execute arbitrary operating system commands, potentially impacting the confidentiality, integrity, and availability of the system.",
+            "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+            "published_at": "2026-12-18",
+            "first_seen": "2026-12-19T08:08:51+00:00",
+            "last_seen": "2026-12-21T08:06:59+00:00"
+          },
+          {
+            "id": "cc482d874432521839568c63",
+            "source": "cisa-kev",
+            "source_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+            "kind": "vulnerability",
+            "value": "CVE-2026-146888",
+            "title": "Mitel MiCollab OS Command Injection Vulnerability",
+            "description": "Mitel MiCollab contains an OS command injection vulnerability that could allow an unauthenticated remote attacker to execute arbitrary commands on the affected system due to insufficient validation of attacker-controlled input.",
+            "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+            "published_at": "2026-12-18",
+            "first_seen": "2026-12-19T08:08:51+00:00",
+            "last_seen": "2026-12-21T08:06:59+00:00"
+          },
+          {
+            "id": "ab2d4204e5bac7d4575a548c",
+            "source": "cisa-kev",
+            "source_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+            "kind": "vulnerability",
+            "value": "CVE-2026-146879",
+            "title": "Mitel MiCollab Use of Hard-coded Credentials Vulnerability",
+            "description": "Mitel MiCollab contains a use of hard-coded credentials vulnerability in the Audio, Web and Video Conferencing (AWV) component that could allow an unauthenticated remote attacker to gain unauthorized access to conferencing functionality due to embedded service account credentials. Successful exploitation could allow an attacker to create and schedule conferences, resulting in unauthorized use of conferencing resources and access to conference metadata.",
+            "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+            "published_at": "2026-12-18",
+            "first_seen": "2026-12-19T08:08:51+00:00",
+            "last_seen": "2026-12-21T08:06:59+00:00"
+          },
+          {
+            "id": "a4af8d54b0f8e3e123ec47e8",
+            "source": "cisa-kev",
+            "source_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+            "kind": "vulnerability",
+            "value": "CVE-2026-155111",
+            "title": "Mitel MiCollab Initialization of a Resource with an Insecure Default Vulnerability",
+            "description": "Mitel MiCollab contains an initialization of a resource with an insecure default vulnerability in the Audio, Web and Video Conferencing (AWV) component that could allow an unauthenticated attacker to execute pre-staged malicious content due to an insecure web server configuration. Successful exploitation could allow arbitrary code execution in the context of the web server, potentially resulting in access to sensitive information, modification of system configuration and application data, and disruption of services.",
+            "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+            "published_at": "2026-12-18",
+            "first_seen": "2026-12-19T08:08:51+00:00",
+            "last_seen": "2026-12-21T08:06:59+00:00"
+          },
+          {
+            "id": "a2cc0e4f18f9729e9636bc47",
+            "source": "cisa-kev",
+            "source_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+            "kind": "vulnerability",
+            "value": "CVE-2026-146859",
+            "title": "Mitel MiCollab OS Command Injection Vulnerability",
+            "description": "Mitel MiCollab contains an OS command injection vulnerability in the Audio, Web and Video Conferencing (AWV) component that could allow an authenticated remote attacker with administrative privileges to execute arbitrary commands within the context of the system due to improper handling of user-controlled input. Successful exploitation could allow remote code execution, potentially impacting the confidentiality, integrity, and availability of the system.",
+            "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+            "published_at": "2026-12-18",
+            "first_seen": "2026-12-19T08:08:51+00:00",
+            "last_seen": "2026-12-21T08:06:59+00:00"
+          },
+          {
+            "id": "62101c994574176295b62eb0",
+            "source": "cisa-kev",
+            "source_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+            "kind": "vulnerability",
+            "value": "CVE-2026-155112",
+            "title": "Mitel MiCollab OS Command Injection Vulnerability",
+            "description": "Mitel MiCollab contains an OS command injection vulnerability in the Audio, Web and Video Conferencing (AWV) component that could allow an authenticated attacker to execute arbitrary commands within the context of the system due to insufficient parameter sanitization. Successful exploitation could allow the attacker to achieve remote code execution, impacting the confidentiality, integrity, and availability of the system.",
+            "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+            "published_at": "2026-12-18",
+            "first_seen": "2026-12-19T08:08:51+00:00",
+            "last_seen": "2026-12-21T08:06:59+00:00"
+          },
+          {
+            "id": "536a3c0f569aea6591b23ca8",
+            "source": "cisa-kev",
+            "source_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+            "kind": "vulnerability",
+            "value": "CVE-2026-152079",
+            "title": "Acronis Backup OS Command Injection Vulnerability",
+            "description": "Acronis Backup plugin for cPanel & WHM contains an OS command injection vulnerability that allows for local privilege escalation.",
+            "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+            "published_at": "2026-12-18",
+            "first_seen": "2026-12-19T08:08:51+00:00",
+            "last_seen": "2026-12-21T08:06:59+00:00"
+          },
+          {
+            "id": "4698dda5a12fbf10c2e4c6e1",
+            "source": "cisa-kev",
+            "source_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+            "kind": "vulnerability",
+            "value": "CVE-2026-152070",
+            "title": "Acronis Backup Improper Authorization Vulnerability",
+            "description": "Acronis Backup plugin for cPanel & WHM contains an improper authorization vulnerability in the system log collectioon that allows for local privilege escalation.",
+            "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+            "published_at": "2026-12-18",
+            "first_seen": "2026-12-19T08:08:51+00:00",
+            "last_seen": "2026-12-21T08:06:59+00:00"
+          },
+          {
+            "id": "45c2112f4cd804df28836e66",
+            "source": "cisa-kev",
+            "source_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+            "kind": "vulnerability",
+            "value": "CVE-2026-155117",
+            "title": "Mitel MiCollab Untrusted Search Path Vulnerability",
+            "description": "Mitel MiCollab contains an untrusted search path vulnerability in the NuPoint Unified Messaging (NPM) component that could allow an authenticated local attacker to execute arbitrary commands with elevated privileges due to improper validation of externally supplied configuration files.",
+            "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+            "published_at": "2026-12-18",
+            "first_seen": "2026-12-19T08:08:51+00:00",
+            "last_seen": "2026-12-21T08:06:59+00:00"
+          },
+          {
+            "id": "e3a8d2af31739fe347bb6d59",
+            "source": "cisa-kev",
+            "source_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+            "kind": "vulnerability",
+            "value": "CVE-2026-151754",
+            "title": "Barracuda Email Security Gateway OS Command Injection Vulnerability",
+            "description": "Barracuda Email Security Gateway (ESG) contains an OS command injection vulnerability that allows an unauthenticated remote attacker with access to the web interface to execute arbitrary operating system commands. Successful exploitation may result in root-level access to the appliance.",
+            "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+            "published_at": "2026-12-17",
+            "first_seen": "2026-12-18T08:07:53+00:00",
+            "last_seen": "2026-12-21T08:06:59+00:00"
+          },
+          {
+            "id": "de840237d26750f15059a551",
+            "source": "cisa-kev",
+            "source_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+            "kind": "vulnerability",
+            "value": "CVE-2026-154269",
+            "title": "Drupal Core Missing Authorization Vulnerability",
+            "description": "Drupal Core contains a missing authorization vulnerability in the JSON:API component that does not sufficiently enforce access restrictions on certain data and values. An unauthenticated remote attacker could exploit this vulnerability to access and disclose information that should otherwise be restricted.",
+            "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+            "published_at": "2026-12-17",
+            "first_seen": "2026-12-18T08:07:53+00:00",
+            "last_seen": "2026-12-21T08:06:59+00:00"
+          },
+          {
+            "id": "5be9c46786df8bcb43b0b900",
+            "source": "cisa-kev",
+            "source_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+            "kind": "vulnerability",
+            "value": "CVE-2026-133146",
+            "title": "Ping Identity PingAM Incomplete List of Disallowed Inputs Vulnerability",
+            "description": "Ping Identity PingAM contains an incomplete list of disallowed inputs vulnerability that could allow an attacker to register a username matching a reserved identity and gain temporary, unintended elevated access. The issue affects default, unhardened self-hosted deployments when self-service registration is exposed in the top-level realm, including certain deployments using PingIDM or ForgeOps.",
+            "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+            "published_at": "2026-12-17",
+            "first_seen": "2026-12-18T08:07:53+00:00",
+            "last_seen": "2026-12-21T08:06:59+00:00"
+          },
+          {
+            "id": "e1bba1128d0da083723aad06",
+            "source": "cisa-kev",
+            "source_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+            "kind": "vulnerability",
+            "value": "CVE-2024-38474",
+            "title": "Apache HTTP Server Improper Encoding or Escaping of Output Vulnerability",
+            "description": "Apache HTTP Server contains an improper encoding or escaping of output vulnerability in mod_rewrite that could allow an attacker to execute scripts in directories permitted by the server configuration but not directly reachable by a URL, or disclose the source of scripts intended to execute as CGI. Exploitability depends on the server’s rewrite rules and configuration.",
+            "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+            "published_at": "2026-12-16",
+            "first_seen": "2026-12-17T08:08:45+00:00",
+            "last_seen": "2026-12-21T08:06:59+00:00"
+          },
+          {
+            "id": "d9bd28f9afeead0bf7db7a92",
+            "source": "cisa-kev",
+            "source_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+            "kind": "vulnerability",
+            "value": "CVE-2026-58072",
+            "title": "Veeam Service Provider Console Path Traversal Vulnerability",
+            "description": "Veeam Service Provider Console contains a path traversal vulnerability that could allow an attacker to write arbitrary files to the management server, potentially resulting in remote code execution.",
+            "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+            "published_at": "2026-12-16",
+            "first_seen": "2026-12-17T08:08:45+00:00",
+            "last_seen": "2026-12-21T08:06:59+00:00"
+          },
+          {
+            "id": "d3ca9643298d3d7f990e1d51",
+            "source": "cisa-kev",
+            "source_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+            "kind": "vulnerability",
+            "value": "CVE-2024-3157",
+            "title": "Google Chromium Out-of-Bounds Write Vulnerability",
+            "description": "Google Chromium contains an out-of-bounds write vulnerability in the Compositing component that may allow a remote attacker who has compromised the GPU process to potentially perform a sandbox escape via specific UI gestures. This vulnerability could affect multiple web browsers that utilize Chromium, including, but not limited to, Google Chrome, Microsoft Edge, and Opera.",
+            "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+            "published_at": "2026-12-16",
+            "first_seen": "2026-12-17T08:08:45+00:00",
+            "last_seen": "2026-12-21T08:06:59+00:00"
+          },
+          {
+            "id": "ca45230b82bec7fdec9dcc72",
+            "source": "cisa-kev",
+            "source_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+            "kind": "vulnerability",
+            "value": "CVE-2026-86934",
+            "title": "Claris FileMaker Server Authorization Bypass Through User-Controlled Key Vulnerability",
+            "description": "Claris FileMaker Server contains an authorization bypass vulnerability that could allow a request containing an extended privilege header to bypass the disabled Custom Web Publishing with XML setting and access the XML Web Publishing interface.",
+            "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+            "published_at": "2026-12-16",
+            "first_seen": "2026-12-17T08:08:45+00:00",
+            "last_seen": "2026-12-21T08:06:59+00:00"
+          },
+          {
+            "id": "c59ac07749b71715e89bc073",
+            "source": "cisa-kev",
+            "source_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+            "kind": "vulnerability",
+            "value": "CVE-2026-58073",
+            "title": "Veeam Service Provider Console Authentication Bypass Using an Alternate Path or Channel Vulnerability",
+            "description": "Veeam Service Provider Console contains an authentication bypass using an alternate path or channel vulnerability that could allow an unauthenticated attacker to impersonate a managed agent and obtain that agent’s credentials.",
+            "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+            "published_at": "2026-12-16",
+            "first_seen": "2026-12-17T08:08:45+00:00",
+            "last_seen": "2026-12-21T08:06:59+00:00"
+          },
+          {
+            "id": "a7d3c6706a359ae413a59308",
+            "source": "cisa-kev",
+            "source_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+            "kind": "vulnerability",
+            "value": "CVE-2022-26771",
+            "title": "Apple Multiple Products Out-of-Bounds Write Vulnerability",
+            "description": "Apple iOS, iPadOS, watchOS, and tvOS contain a memory corruption vulnerability that could allow a malicious application to execute arbitrary code with kernel privileges. Apple identifies the affected component as IOSurfaceAccelerator.",
+            "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+            "published_at": "2026-12-16",
+            "first_seen": "2026-12-17T08:08:45+00:00",
+            "last_seen": "2026-12-21T08:06:59+00:00"
+          },
+          {
+            "id": "a2670653236e4adbf4252304",
+            "source": "cisa-kev",
+            "source_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+            "kind": "vulnerability",
+            "value": "CVE-2025-4576",
+            "title": "Liferay Portal and DXP Cross-Site Scripting Vulnerability",
+            "description": "Liferay Portal and Liferay DXP contain a reflected cross-site scripting vulnerability in the blogs component that could allow an unauthenticated remote attacker to inject JavaScript into a blog entry’s cover image caption. The script could execute in a user’s browser.",
+            "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+            "published_at": "2026-12-16",
+            "first_seen": "2026-12-17T08:08:45+00:00",
+            "last_seen": "2026-12-21T08:06:59+00:00"
+          },
+          {
+            "id": "9b234f44310494a66cb20632",
+            "source": "cisa-kev",
+            "source_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+            "kind": "vulnerability",
+            "value": "CVE-2025-4123",
+            "title": "Grafana Cross-Site Scripting and Open Redirect Vulnerability",
+            "description": "Grafana contains a cross-site scripting involving client-side path traversal and an open redirect vulnerability where an attacker could redirect a user to a site hosting a malicious frontend plugin, resulting in arbitrary JavaScript execution in the user’s browser. If the Grafana Image Renderer plugin is installed, the open redirect could also enable server-side request forgery and unauthorized reading of resources.",
+            "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+            "published_at": "2026-12-16",
+            "first_seen": "2026-12-17T08:08:45+00:00",
+            "last_seen": "2026-12-21T08:06:59+00:00"
+          },
+          {
+            "id": "87e65a41e2274edf284c9c76",
+            "source": "cisa-kev",
+            "source_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+            "kind": "vulnerability",
+            "value": "CVE-2024-37152",
+            "title": "Argo Project Argo CD Improper Authentication Vulnerability",
+            "description": "Argo CD contains an improper authentication vulnerability that could allow an unauthenticated attacker to access settings through the /api/v1/settings endpoint. The affected response hides other sensitive settings but exposes the passwordPattern setting.",
+            "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+            "published_at": "2026-12-16",
+            "first_seen": "2026-12-17T08:08:45+00:00",
+            "last_seen": "2026-12-21T08:06:59+00:00"
+          },
+          {
+            "id": "83b2ffaa5ba9db397ac7a628",
+            "source": "cisa-kev",
+            "source_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+            "kind": "vulnerability",
+            "value": "CVE-2022-0342",
+            "title": "Zyxel Multiple Firewalls Improper Authentication Vulnerability",
+            "description": "Zyxel USG/ZyWALL, USG FLEX, ATP, VPN, and NSG series firewalls contain an improper authentication vulnerability in the CGI program due to a lack of a proper access control mechanism. An unauthenticated remote attacker could exploit this vulnerability to bypass web authentication and obtain administrative access to an affected device.",
+            "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+            "published_at": "2026-12-16",
+            "first_seen": "2026-12-17T08:08:45+00:00",
+            "last_seen": "2026-12-21T08:06:59+00:00"
+          },
+          {
+            "id": "77bf2e9f49b75956927ae86a",
+            "source": "cisa-kev",
+            "source_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+            "kind": "vulnerability",
+            "value": "CVE-2025-46337",
+            "title": "ADOdb SQL Injection Vulnerability",
+            "description": "ADOdb contains an SQL injection vulnerability that could allow an attacker to execute arbitrary SQL statements when an application connects to a PostgreSQL database and passes user-supplied data to the affected pg_insert_id() method.",
+            "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+            "published_at": "2026-12-16",
+            "first_seen": "2026-12-17T08:08:45+00:00",
+            "last_seen": "2026-12-21T08:06:59+00:00"
+          },
+          {
+            "id": "6ea1743eebd409a770594710",
+            "source": "cisa-kev",
+            "source_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+            "kind": "vulnerability",
+            "value": "CVE-2026-142383",
+            "title": "Fortinet FortiWeb Path Traversal Vulnerability",
+            "description": "Fortinet FortiWeb contains a path traversal vulnerability in the GUI that may allow an unauthenticated remote attacker to bypass authentication and execute requests as an administrator.",
+            "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+            "published_at": "2026-12-16",
+            "first_seen": "2026-12-17T08:08:45+00:00",
+            "last_seen": "2026-12-21T08:06:59+00:00"
+          },
+          {
+            "id": "6e43a07c3e8ae22540dec67e",
+            "source": "cisa-kev",
+            "source_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+            "kind": "vulnerability",
+            "value": "CVE-2025-54249",
+            "title": "Adobe Experience Manager Server-Side Request Forgery Vulnerability",
+            "description": "Adobe Experience Manager contains a server-side request forgery vulnerability that could allow a low-privileged attacker to manipulate server-side requests, bypass security controls, and obtain unauthorized read access",
+            "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+            "published_at": "2026-12-16",
+            "first_seen": "2026-12-17T08:08:45+00:00",
+            "last_seen": "2026-12-21T08:06:59+00:00"
+          },
+          {
+            "id": "69f7c52fa51ff872d1bc67cf",
+            "source": "cisa-kev",
+            "source_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+            "kind": "vulnerability",
+            "value": "CVE-2026-120017",
+            "title": "SAP NetWeaver AS ABAP and ABAP Platform Improper Verification of Cryptographic Signature Vulnerability",
+            "description": "SAP NetWeaver AS ABAP and ABAP Platform contain an improper verification of cryptographic signature vulnerability that, under certain configurations, could allow an unauthenticated attacker to bypass authentication and impersonate users, including privileged accounts. Successful exploitation could result in full system compromise, potentially affecting connected systems.",
+            "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+            "published_at": "2026-12-16",
+            "first_seen": "2026-12-17T08:08:45+00:00",
+            "last_seen": "2026-12-21T08:06:59+00:00"
+          },
+          {
+            "id": "5990ad6c0fac84585b90c64c",
+            "source": "cisa-kev",
+            "source_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+            "kind": "vulnerability",
+            "value": "CVE-2023-45648",
+            "title": "Apache Tomcat Improper Input Validation Vulnerability",
+            "description": "Apache Tomcat contains an improper input validation vulnerability in the parsing of HTTP trailer headers. An unauthenticated remote attacker can submit a specially crafted invalid trailer header that may cause Tomcat to treat a single request as multiple requests, potentially enabling HTTP request smuggling when Tomcat is deployed behind a reverse proxy.",
+            "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+            "published_at": "2026-12-16",
+            "first_seen": "2026-12-17T08:08:45+00:00",
+            "last_seen": "2026-12-21T08:06:59+00:00"
+          },
+          {
+            "id": "56c32347b2e20470a34215e6",
+            "source": "cisa-kev",
+            "source_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+            "kind": "vulnerability",
+            "value": "CVE-2025-4388",
+            "title": "Liferay Portal and DXP Cross-Site Scripting Vulnerability",
+            "description": "Liferay Portal and Liferay DXP contain a reflected cross-site scripting vulnerability in the Marketplace App Manager component that could allow an unauthenticated remote attacker to inject JavaScript that executes in a user’s browser.",
+            "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+            "published_at": "2026-12-16",
+            "first_seen": "2026-12-17T08:08:45+00:00",
+            "last_seen": "2026-12-21T08:06:59+00:00"
+          },
+          {
+            "id": "525dc5efc120756fa9aef9da",
+            "source": "cisa-kev",
+            "source_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+            "kind": "vulnerability",
+            "value": "CVE-2026-41225",
+            "title": "F5 BIG-IP Incorrect Use of Privileged APIs Vulnerability",
+            "description": "F5 BIG-IP contains an incorrect use of privileged APIs vulnerability in iControl REST that could allow a highly privileged, authenticated attacker with at least the Manager role to create configuration objects that run arbitrary commands.",
+            "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+            "published_at": "2026-12-16",
+            "first_seen": "2026-12-17T08:08:45+00:00",
+            "last_seen": "2026-12-21T08:06:59+00:00"
+          },
+          {
+            "id": "4d3231d899e566ddff8871a3",
+            "source": "cisa-kev",
+            "source_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+            "kind": "vulnerability",
+            "value": "CVE-2026-145705",
+            "title": "Microsoft Windows Out-of-bounds Read Vulnerability",
+            "description": "Microsoft Windows contains an out-of-bounds read vulnerability in HTTP.sys that allows an unauthenticated remote attacker to disclose sensitive memory by sending crafted HTTP requests.",
+            "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+            "published_at": "2026-12-16",
+            "first_seen": "2026-12-17T08:08:45+00:00",
+            "last_seen": "2026-12-21T08:06:59+00:00"
+          },
+          {
+            "id": "3ef42e4cd654160f9ef789c3",
+            "source": "cisa-kev",
+            "source_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+            "kind": "vulnerability",
+            "value": "CVE-2022-32793",
+            "title": "Apple Multiple Products Out-of-Bounds Write Vulnerability",
+            "description": "Apple iOS, iPadOS, macOS, tvOS, and watchOS contain an out-of-bounds write vulnerability in the GPU Drivers component that may allow an application to disclose kernel memory.",
+            "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+            "published_at": "2026-12-16",
+            "first_seen": "2026-12-17T08:08:45+00:00",
+            "last_seen": "2026-12-21T08:06:59+00:00"
+          },
+          {
+            "id": "17f61f1580df6728b28b0d81",
+            "source": "cisa-kev",
+            "source_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+            "kind": "vulnerability",
+            "value": "CVE-2026-131524",
+            "title": "Cisco Secure Firewall Adaptive Security Appliance (ASA) Software and Secure Firewall Threat Defense (FTD) Software Heap-based Buffer Overflow Vulnerability",
+            "description": "Cisco Secure Firewall ASA Software and Secure Firewall FTD Software contain a heap-based buffer overflow vulnerability that could allow an unauthenticated, remote attacker to execute arbitrary code on an affected device.",
+            "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+            "published_at": "2026-12-16",
+            "first_seen": "2026-12-17T08:08:45+00:00",
+            "last_seen": "2026-12-21T08:06:59+00:00"
+          },
+          {
+            "id": "1761975f952842f013a66cd4",
+            "source": "cisa-kev",
+            "source_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+            "kind": "vulnerability",
+            "value": "CVE-2024-25608",
+            "title": "Liferay Portal and DXP Open Redirect Vulnerability",
+            "description": "Liferay Portal and Liferay DXP contain an open redirect vulnerability that could allow a remote attacker to bypass redirect validation and send users to an arbitrary external URL.",
+            "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+            "published_at": "2026-12-16",
+            "first_seen": "2026-12-17T08:08:45+00:00",
+            "last_seen": "2026-12-21T08:06:59+00:00"
+          },
+          {
+            "id": "1440bc1aabeb009efe051a9d",
+            "source": "cisa-kev",
+            "source_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+            "kind": "vulnerability",
+            "value": "CVE-2025-29927",
+            "title": "Vercel Next.js Improper Authorization Vulnerability",
+            "description": "\"Vercel Next.js contains an improper authorization vulnerability that could allow an attacker to bypass authorization checks when an application relies on Next.js middleware to enforce them. This could allow unauthorized access to protected application resources.",
+            "action": "Apply mitigations per vendor instructions, follow applicable BOD 22-01 guidance for cloud services, or discontinue use of the product if mitigations are unavailable.",
+            "published_at": "2026-12-16",
+            "first_seen": "2026-12-17T08:08:45+00:00",
+            "last_seen": "2026-12-21T08:06:59+00:00"
+          },
+          {
+            "id": "a45ef11aa2c43a0759a06dec",
+            "source": "cisa-kev",
+            "source_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+            "kind": "vulnerability",
+            "value": "CVE-2026-142119",
+            "title": "ONLYOFFICE Workspace Insufficient Verification of Data Authenticity Vulnerability",
+            "description": "ONLYOFFICE Workspace contains an insufficient verification of data authenticity vulnerability in Linux deployments running on Mono. The affected authentication page does not validate the integrity of ViewState data, allowing an unauthenticated remote attacker to execute arbitrary commands with the privileges of the ONLYOFFICE service account.",
+            "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+            "published_at": "2026-12-15",
+            "first_seen": "2026-12-16T08:07:19+00:00",
+            "last_seen": "2026-12-21T08:06:59+00:00"
+          }
+        ],
+        "news": [],
+        "updates": [],
+        "context": [],
+        "publication_kind": "weekly",
+        "window_start": "2026-12-14T08:00:00+00:00",
+        "window_end": "2026-12-21T08:00:00+00:00",
+        "covered_story_ids": [],
+        "executive_version": 2
+      },
+      "topics": [
+        {
+          "id": "f14c564f7232b23c8f2ff1d4",
+          "evidence_ids": [
+            "a2cc0e4f18f9729e9636bc47",
+            "a4af8d54b0f8e3e123ec47e8",
+            "ab2d4204e5bac7d4575a548c",
+            "cc482d874432521839568c63",
+            "d31cc08db74ec44a4976bc65",
+            "efe03e941bbb2c79a6711ef5"
+          ],
+          "kind": "catalog",
+          "freshness": "catalog-added",
+          "published_at": "2026-12-18",
+          "context_ids": [],
+          "headline": "Known-exploited vulnerabilities to review"
+        }
+      ],
+      "headline": "Weekly exposure review",
+      "plan": {
+        "headline": "Weekly exposure review",
+        "overview": [
+          [
+            {
+              "text": "Selected CISA KEV additions cover 6 vulnerabilities affecting Mitel MiCollab and MiVoice Business Solution Virtual Instance (MiVB SVI); Mitel MiCollab.",
+              "evidence_ids": [
+                "efe03e941bbb2c79a6711ef5",
+                "d31cc08db74ec44a4976bc65",
+                "cc482d874432521839568c63",
+                "ab2d4204e5bac7d4575a548c",
+                "a4af8d54b0f8e3e123ec47e8",
+                "a2cc0e4f18f9729e9636bc47"
+              ]
+            }
+          ],
+          [
+            {
+              "text": "CISA describes this exposure: Mitel MiCollab and MiVoice Business Solution Virtual Instance (MiVB SVI) contain an unrestricted upload of file with dangerous type vulnerability in the MiCollab Client Service component that could allow an authenticated remote attacker to upload a specially crafted file due to insufficient validation of uploaded content. Successful exploitation could allow arbitrary code execution in the context of the web server, potentially resulting in unauthorized access to sensitive information, modification of system configuration and application data, and disruption of services.",
+              "evidence_ids": [
+                "efe03e941bbb2c79a6711ef5"
+              ]
+            },
+            {
+              "text": "CISA describes this exposure: Mitel MiCollab contains a SQL injection vulnerability in the Audio, Web and Video Conferencing (AWV) component that could allow an authenticated remote attacker with administrative privileges to conduct a SQL injection attack due to insufficient input validation. Successful exploitation could allow an attacker to execute arbitrary operating system commands, potentially impacting the confidentiality, integrity, and availability of the system.",
+              "evidence_ids": [
+                "d31cc08db74ec44a4976bc65"
+              ]
+            },
+            {
+              "text": "CISA describes this exposure: Mitel MiCollab contains an OS command injection vulnerability that could allow an unauthenticated remote attacker to execute arbitrary commands on the affected system due to insufficient validation of attacker-controlled input.",
+              "evidence_ids": [
+                "cc482d874432521839568c63"
+              ]
+            },
+            {
+              "text": "CISA describes this exposure: Mitel MiCollab contains a use of hard-coded credentials vulnerability in the Audio, Web and Video Conferencing (AWV) component that could allow an unauthenticated remote attacker to gain unauthorized access to conferencing functionality due to embedded service account credentials. Successful exploitation could allow an attacker to create and schedule conferences, resulting in unauthorized use of conferencing resources and access to conference metadata.",
+              "evidence_ids": [
+                "ab2d4204e5bac7d4575a548c"
+              ]
+            },
+            {
+              "text": "CISA describes this exposure: Mitel MiCollab contains an initialization of a resource with an insecure default vulnerability in the Audio, Web and Video Conferencing (AWV) component that could allow an unauthenticated attacker to execute pre-staged malicious content due to an insecure web server configuration. Successful exploitation could allow arbitrary code execution in the context of the web server, potentially resulting in access to sensitive information, modification of system configuration and application data, and disruption of services.",
+              "evidence_ids": [
+                "a4af8d54b0f8e3e123ec47e8"
+              ]
+            },
+            {
+              "text": "CISA describes this exposure: Mitel MiCollab contains an OS command injection vulnerability in the Audio, Web and Video Conferencing (AWV) component that could allow an authenticated remote attacker with administrative privileges to execute arbitrary commands within the context of the system due to improper handling of user-controlled input. Successful exploitation could allow remote code execution, potentially impacting the confidentiality, integrity, and availability of the system.",
+              "evidence_ids": [
+                "a2cc0e4f18f9729e9636bc47"
+              ]
+            }
+          ]
+        ],
+        "topics": [
+          {
+            "topic_id": "f14c564f7232b23c8f2ff1d4",
+            "headline": "Known-exploited vulnerabilities to review",
+            "summary": {
+              "text": "6 selected catalog additions; check the listed products against your inventory.",
+              "evidence_ids": [
+                "a2cc0e4f18f9729e9636bc47",
+                "a4af8d54b0f8e3e123ec47e8",
+                "ab2d4204e5bac7d4575a548c",
+                "cc482d874432521839568c63",
+                "d31cc08db74ec44a4976bc65",
+                "efe03e941bbb2c79a6711ef5"
+              ]
+            }
+          }
+        ],
+        "checks": [
+          {
+            "text": "CISA calls for vendor-directed mitigations and assessment of each asset’s internet exposure.",
+            "evidence_ids": [
+              "efe03e941bbb2c79a6711ef5",
+              "d31cc08db74ec44a4976bc65",
+              "cc482d874432521839568c63",
+              "ab2d4204e5bac7d4575a548c",
+              "a4af8d54b0f8e3e123ec47e8",
+              "a2cc0e4f18f9729e9636bc47"
+            ]
+          }
+        ]
+      },
+      "mode": "source-grounded-weekly",
+      "approval_id": null,
+      "evidence_digest": "a0bcbfe632c25b735b2d924c415e0217771ef379fa299cf55250b4a0e5b0ae4f"
+    },
+    {
+      "version": 6,
       "id": "66dc6dfdaa03d727e786bcc4",
       "publication_kind": "weekly",
       "generated_at": "2026-12-14T08:07:35+00:00",
@@ -7728,8 +8378,8 @@
   ],
   "collection": {
     "checked_at": "2026-12-21T08:06:59+00:00",
-    "status": "ready",
-    "last_substantive_at": "2026-12-14T08:08:09+00:00",
+    "status": "published",
+    "last_substantive_at": "2026-12-21T08:07:30+00:00",
     "weekly_window_end": "2026-12-21T08:00:00+00:00"
   }
 }
