@@ -330,3 +330,15 @@ test('issue week labels do not change the evidence reporting window',()=>{
   assert.equal(weeklyIssue({window_end:'2026-12-28T08:00:00Z'}),'Dec 28 2026 – Jan 4 2027');
   assert.equal(weeklyIssue({window_end:'invalid'}),'');
 });
+
+test('brief paragraph formatting preserves conditions and all source words',async()=>{
+ const {briefParagraphs}=await import('../website/presentation.js');
+ const sentence='An authenticated user could affect this component if the documented conditions are met.';
+ const source=Array(12).fill(sentence).join(' ');
+ const paragraphs=briefParagraphs([{text:source},{text:'A separate source finding.'}]);
+ assert(paragraphs.length>2);assert.equal(paragraphs.join(' '),source+' A separate source finding.');
+ assert(paragraphs.every(p=>p.split(/\s+/).length<=95));
+ const single='Only if '+Array(110).fill('condition').join(' ')+' is satisfied.';
+ assert.deepEqual(briefParagraphs([{text:single}]),[single]);
+ assert.deepEqual(briefParagraphs([{text:''}]),[]);
+});

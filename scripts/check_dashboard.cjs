@@ -38,7 +38,10 @@ const output = process.argv[3];
 
     if(selected){
       const edition=selected;
-      assert.deepEqual(await page.locator('.brief-impact .brief-overview').allTextContents(),edition.plan.overview.slice(1).map(p=>p.map(c=>c.text).join(' ')));
+      const impactText=edition.plan.overview.slice(1).flat().map(c=>edition.version===6?c.text.replace(/^CISA describes this exposure: /,''):c.text).join(' ').replace(/\s+/g,' ').trim();
+      assert.equal((await page.locator('.brief-impact .brief-overview').allTextContents()).join(' ').replace(/\s+/g,' ').trim(),impactText);
+      if(edition.version===6)assert(await page.locator('.brief-finding').count()>=edition.plan.overview.slice(1).flat().length);
+      assert.equal(await page.locator('.brief-flow').evaluate(n=>getComputedStyle(n).columnCount),'2');
       assert.equal(await page.locator('.edition-date').innerText(),analytics.weeklyIssue(edition));
       assert.equal(await page.locator('.coverage-period').textContent(),'Reporting window: '+analytics.weeklyPeriod(edition.window_start,edition.window_end));
       assert.equal(await page.locator('.weekly-illustration,.edition-number,.health-strip,.original-title').count(),0);
@@ -268,6 +271,7 @@ const output = process.argv[3];
         const boxes=await page.locator('.radar article').evaluateAll(nodes=>nodes.map(n=>({x:n.getBoundingClientRect().x,y:n.getBoundingClientRect().y})));
         if(boxes.length>1){if(width>650)assert(Math.abs(boxes[0].y-boxes[1].y)<2);else assert(boxes[1].y>boxes[0].y);}
         assert.equal(await page.locator('#brief > .section-head .edition-date').count(),1);
+        assert.equal(await page.locator('.brief-flow').evaluate(n=>getComputedStyle(n).columnCount),width<=900?'1':'2');
       }
 
       await page.mouse.move(0,0);await page.evaluate(()=>{document.activeElement?.blur();window.scrollTo(0,0);});
@@ -315,7 +319,7 @@ const output = process.argv[3];
       await page.locator('#archive > summary').click();assert.equal(await page.locator('#archive [data-archive]').count(),1);
       assert((await page.locator('#archive [data-archive]').innerText()).includes(analytics.weeklyPeriod(old.window_start,old.window_end)));
       assert.equal(await page.locator('.archive-headline').innerText(),old.headline);
-      assert.deepEqual(await page.locator('#archived-report .report-overview').allTextContents(),old.plan.overview.map(p=>p.map(c=>c.text).join(' ')));
+      assert.equal((await page.locator('#archived-report .report-overview').allTextContents()).join(' ').replace(/\s+/g,' ').trim(),old.plan.overview.flat().map(c=>c.text).join(' ').replace(/\s+/g,' ').trim());
       assert.equal(await page.locator('#archived-report img').count(),0);
       await page.unroute('**/snapshot.json');if(art)await page.unroute('**/assets/briefs/*');
     }
@@ -349,6 +353,28 @@ const output = process.argv[3];
         await touch.touchscreen.tap(2,2);await touch.waitForFunction(()=>!document.querySelector('dialog[open]'));
         assert.equal(await touch.locator('.weekly-illustration').count(),0);
       }finally{await touch.close();}
+    }
+    if(selected){
+      const long=structuredClone(snapshot);long.synthetic=true;
+      const edition=structuredClone(selected);edition.version=6;edition.plan.checks=[{text:'Review the linked vendor guidance.',evidence_ids:[]}];
+      const sentence='An authenticated user could affect the listed component when the source conditions are met.';
+      const body=Array.from({length:9},()=>sentence).join(' ');
+      edition.plan.overview=[[{text:'Selected source findings for this synthetic layout check.',evidence_ids:[]}],Array.from({length:6},()=>({text:'CISA describes this exposure: '+body,evidence_ids:[]}))];
+      long.editions=[edition];await page.unroute('**/snapshot.json');await page.route('**/snapshot.json',route=>route.fulfill({json:long}));
+      await page.setViewportSize({width:1440,height:1050});await page.goto(base);await page.locator('.brief-flow').waitFor();
+      assert.equal(await page.locator('.brief-finding').count(),6);assert(await page.locator('.brief-impact .brief-overview').count()>6,'Long findings break at sentence boundaries');
+      const layout=await page.locator('.brief-flow').evaluate(n=>{const outer=n.getBoundingClientRect(),paragraphs=[...n.querySelectorAll('.brief-overview')].map(p=>p.getBoundingClientRect());return {mid:outer.x+outer.width/2,left:outer.x,paragraphs:paragraphs.map(p=>({x:p.x,bottom:p.bottom,width:p.width})),height:outer.height};});
+      assert(layout.paragraphs.some(p=>p.x>layout.mid),'Findings flow into the second column');
+      assert(layout.paragraphs.some(p=>p.x<layout.mid),'Findings also use the first column');
+      assert(layout.paragraphs.every(p=>p.width<620),'Paragraphs stay within readable columns');
+      assert.equal((await page.locator('.brief-impact .brief-overview').allTextContents()).join(' '),Array(6).fill(body).join(' '));
+      if(output){await page.screenshot({path:path.join(output,'brief-balanced-long.png'),fullPage:true});}
+      // A retained-source notice explains its date and does not imply every feed failed.
+      const retained=structuredClone(snapshot);retained.synthetic=false;retained.collected_at=new Date().toISOString();
+      retained.sources=[{id:'cert-eu',status:'cached',last_success_at:'2026-12-19T08:00:00Z'},{id:'cisa-kev',status:'ok',last_success_at:new Date().toISOString()}];
+      await page.unroute('**/snapshot.json');await page.route('**/snapshot.json',route=>route.fulfill({json:retained}));await page.goto(base);await page.getByRole('status').filter({hasText:'CERT-EU'}).waitFor();
+      const notice=await page.locator('.notice').innerText();assert(notice.includes('saved data from 19 Dec 2026'));assert(notice.includes('Other sources are updating'));
+      await page.unroute('**/snapshot.json');
     }
     await page.route('**/snapshot.json',route=>route.fulfill({json:{invalid:true}}));
     await page.goto(base);await page.getByRole('heading',{name:'Intelligence unavailable',exact:true}).waitFor();
