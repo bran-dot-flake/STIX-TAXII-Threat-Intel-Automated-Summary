@@ -2,7 +2,7 @@
 
 This is a private defensive lab. Bind both UIs to VM loopback and use SSH forwarding. There are no exposed database, cache, broker, S3, or Ollama ports in Compose. The pipeline runs as an ordinary user and cannot execute model tools. It never opens URLs found inside intelligence.
 
-Treat feeds, source recommendations, platform search results and model responses as untrusted. Private excerpt selection accepts known evidence IDs and complete approved source excerpts. The separate editorial path drafts cited claims from a sanitized public fact ledger; independent checks retain names, numbers, qualifiers, chronology and supported relationships. An ID or valid JSON alone does not establish factual grounding. Unsupported narrative stays private or receives a checked source fallback. These controls do not establish source truth or make quoted source instructions safe to follow. No actor/technique relationship is inferred from matching names. Markdown/HTML is escaped and indicators remain defanged. [Grounding contract](docs/briefing.md).
+Treat feeds, source recommendations, platform search results and model responses as untrusted. Private excerpt selection accepts known evidence IDs and complete approved source excerpts. The separate editorial path drafts cited claims from a sanitized public fact ledger; independent checks retain names, numbers, qualifiers, chronology and supported relationships. An ID or valid JSON alone does not establish factual grounding. Unsupported narrative stays private or receives a checked source fallback. These controls do not establish source truth or make quoted source instructions safe to follow. No actor/technique relationship is inferred from matching names. Markdown/HTML is escaped and indicators remain defanged. [Grounding contract](docs/methodology.md#model-grounding-and-independent-review).
 
 HTTP enforces response/time limits, verifies TLS, rejects redirects and embedded URL credentials, and retries only reads. Credentials are sent only to explicitly configured platform URLs. Use HTTP platform URLs only on VM loopback or the isolated Compose bridge; use HTTPS with valid certificates elsewhere. No certificate-verification bypass is provided. Malicious indicator URLs are never fetched.
 
@@ -21,7 +21,7 @@ address, field, and exact-evidence checks. `publish.py` writes one sanitized JSO
 file to an isolated branch using existing GitHub CLI authentication. It never
 uploads the working tree or exports a credential. The static build validates the
 snapshot again and copies only allowlisted frontend files. See
-[publication operations](docs/publication.md) for the contract and failure behavior.
+[publication operations](docs/methodology.md#publication-boundary) for the contract and failure behavior.
 
 Do not extend the publisher to accept private MISP events or remove marking checks
 to make a missing report appear. Add a source-specific adapter and tests before
@@ -40,4 +40,4 @@ Public STIX data requires resolved permissive markings and the reviewed source
 license. Unknown/granular/restricted markings, inactive objects, and dangling edges
 are withheld. Only original IDs and source-supported relationships are projected;
 no LLM attribution is added. The optional OpenCTI catalog bridge remains private
-and uses read-back before checkpointing. See [STIX operations](docs/stix-taxii.md).
+and uses read-back before checkpointing. See [STIX operations](docs/methodology.md#stix-and-taxii).
