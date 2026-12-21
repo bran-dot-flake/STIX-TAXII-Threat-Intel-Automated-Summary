@@ -1,114 +1,53 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="400" viewBox="0 0 1200 400" role="img" aria-labelledby="title desc" font-family="Arial,'Helvetica Neue',Helvetica,sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="400" viewBox="0 0 1200 400" role="img" aria-labelledby="title desc" font-family="Arial,'Helvetica Neue',Helvetica,sans-serif" xmlns:c2pa="http://c2pa.org/manifest">
 <title id="title">PARALLAX architecture</title>
-<desc id="desc">Eight public sources are fetched by a public exporter on the Ubuntu lab VM, which writes only snapshot.json to the intel-data branch. GitHub Actions validates it again and builds the GitHub Pages site. A drafting client on the VM can optionally call the OpenAI API or local Ollama; model prose is held for source review. Separately, CISA KEV and CIRCL records pass through Python, MISP and OpenCTI into private reports, and optional MITRE ATT&amp;CK TAXII data goes into a STIX store. Only eligible ATT&amp;CK context crosses from the private lab to the exporter.</desc>
+<desc id="desc">Public sources feed an exporter, which publishes snapshot.json. GitHub Actions validates it and builds the PARALLAX website. A private lab runs MISP, OpenCTI and a STIX store; only ATT&amp;CK catalog context goes from the lab to the exporter.</desc>
 <defs><marker id="c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L9 5L1 9Z" fill="#5bd5ef"/></marker><marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L9 5L1 9Z" fill="#66738a"/></marker><marker id="w" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L9 5L1 9Z" fill="#f2bd75"/></marker><marker id="m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L9 5L1 9Z" fill="#6de0b4"/></marker><linearGradient id="bar"><stop offset="0" stop-color="#141c4e"/><stop offset=".6" stop-color="#315feb"/><stop offset="1" stop-color="#15c4df"/></linearGradient></defs>
 <rect width="1200" height="400" rx="12" fill="#080b12"/>
-<rect x="262" y="8" width="620" height="386" rx="14" fill="none" stroke="#66738a" stroke-width="1.5" stroke-dasharray="7 6"/>
-<text x="282" y="30" font-size="14" fill="#949ead" font-weight="700" text-anchor="start" letter-spacing="1.5">UBUNTU LAB VM</text>
-<path d="M560 25H590" fill="none" stroke="#5bd5ef" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#c)"/>
-<text x="598" y="30" font-size="14" fill="#949ead" font-weight="400" text-anchor="start">published</text>
-<path d="M706 25H736" fill="none" stroke="#66738a" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#g)"/>
-<text x="744" y="30" font-size="14" fill="#949ead" font-weight="400" text-anchor="start">stays private</text>
-<rect x="896" y="8" width="294" height="386" rx="14" fill="none" stroke="#2a303c" stroke-width="1.5"/>
-<text x="1172" y="30" font-size="14" fill="#949ead" font-weight="700" text-anchor="end" letter-spacing="1.5">GITHUB</text>
-<rect x="10" y="8" width="226" height="324" rx="10" fill="#10151f" stroke="#2a303c" stroke-width="1.5"/>
-<text x="24" y="33" font-size="15" fill="#f1f4f9" font-weight="700" text-anchor="start">8 public sources</text>
-<rect x="20" y="48" width="100" height="40" rx="6" fill="#192130" stroke="#2a303c" stroke-width="1.5"/>
-<text x="70" y="73" font-size="12" fill="#c4cad5" font-weight="400" text-anchor="middle">CISA advisories</text>
-<rect x="126" y="48" width="100" height="40" rx="6" fill="#192130" stroke="#2a303c" stroke-width="1.5"/>
-<text x="176" y="73" font-size="13.5" fill="#c4cad5" font-weight="400" text-anchor="middle">Google GTI</text>
-<rect x="20" y="96" width="100" height="40" rx="6" fill="#192130" stroke="#2a303c" stroke-width="1.5"/>
-<text x="70" y="121" font-size="13.5" fill="#c4cad5" font-weight="400" text-anchor="middle">SANS ISC</text>
-<rect x="126" y="96" width="100" height="40" rx="6" fill="#192130" stroke="#2a303c" stroke-width="1.5"/>
-<text x="176" y="121" font-size="13.5" fill="#c4cad5" font-weight="400" text-anchor="middle">CERT-EU</text>
-<rect x="20" y="144" width="100" height="40" rx="6" fill="#192130" stroke="#2a303c" stroke-width="1.5"/>
-<text x="70" y="169" font-size="13.5" fill="#c4cad5" font-weight="400" text-anchor="middle">Cisco Talos</text>
-<rect x="126" y="144" width="100" height="40" rx="6" fill="#192130" stroke="#2a303c" stroke-width="1.5"/>
-<text x="176" y="169" font-size="13.5" fill="#c4cad5" font-weight="400" text-anchor="middle">UK NCSC</text>
-<rect x="16" y="262" width="214" height="64" rx="8" fill="none" stroke="#66738a" stroke-width="1.4" stroke-dasharray="4 3"/>
-<rect x="22" y="268" width="99" height="52" rx="6" fill="#192130" stroke="#2a303c" stroke-width="1.5"/>
-<text x="71.5" y="290" font-size="14" fill="#f1f4f9" font-weight="700" text-anchor="middle">CISA</text>
-<text x="71.5" y="310" font-size="13" fill="#c4cad5" font-weight="400" text-anchor="middle">KEV</text>
-<rect x="125" y="268" width="99" height="52" rx="6" fill="#192130" stroke="#2a303c" stroke-width="1.5"/>
-<text x="174.5" y="290" font-size="14" fill="#f1f4f9" font-weight="700" text-anchor="middle">CIRCL</text>
-<text x="174.5" y="310" font-size="13" fill="#c4cad5" font-weight="400" text-anchor="middle">OSINT</text>
-<rect x="10" y="342" width="226" height="52" rx="10" fill="#10151f" stroke="#2a303c" stroke-width="1.5"/>
-<g transform="translate(36 368) scale(0.75)" fill="none" stroke="#949ead" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M0-15L17-7L0 1L-17-7ZM-17 1L0 9L17 1M-17 9L0 17L17 9"/></g>
-<text x="60" y="364" font-size="15" fill="#f1f4f9" font-weight="700" text-anchor="start">MITRE ATT&amp;CK®</text>
-<text x="60" y="384" font-size="13" fill="#949ead" font-weight="400" text-anchor="start">TAXII 2.1, optional</text>
-<rect x="280" y="42" width="582" height="108" rx="12" fill="#10151f" stroke="#5bd5ef" stroke-width="2"/>
-<g transform="translate(322 96) scale(1.2)" fill="none" stroke="#5bd5ef" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M-18-16H18L5 0V14L-5 18V0Z"/></g>
-<text x="360" y="91" font-size="20" fill="#f1f4f9" font-weight="700" text-anchor="start">Public exporter</text>
-<text x="360" y="116" font-size="14" fill="#949ead" font-weight="400" text-anchor="start">fetches all 8 sources itself</text>
-<path d="M606 66l5 5l9-10" fill="none" stroke="#6de0b4" stroke-width="2.4"/>
-<text x="630" y="71" font-size="15" fill="#c4cad5" font-weight="400" text-anchor="start">approved sources only</text>
-<path d="M606 95l5 5l9-10" fill="none" stroke="#6de0b4" stroke-width="2.4"/>
-<text x="630" y="100" font-size="15" fill="#c4cad5" font-weight="400" text-anchor="start">markings checked</text>
-<path d="M606 124l5 5l9-10" fill="none" stroke="#6de0b4" stroke-width="2.4"/>
-<text x="630" y="129" font-size="15" fill="#c4cad5" font-weight="400" text-anchor="start">safe fields only</text>
-<rect x="300" y="176" width="262" height="44" rx="10" fill="#10151f" stroke="#f2bd75" stroke-width="1.5" stroke-dasharray="6 5"/>
-<g transform="translate(326 198) scale(0.7)" fill="none" stroke="#f2bd75" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="-11" y="-11" width="22" height="22" rx="3"/><rect x="-4" y="-4" width="8" height="8"/><path d="M-5-17V-11M5-17V-11M-5 11V17M5 11V17M-17-5H-11M-17 5H-11M11-5H17M11 5H17"/></g>
-<text x="350" y="195" font-size="15" fill="#f1f4f9" font-weight="700" text-anchor="start">Weekly draft client</text>
-<text x="350" y="212" font-size="12.5" fill="#949ead" font-weight="400" text-anchor="start">OpenAI API / Ollama, optional</text>
-<path d="M410 152V172" fill="none" stroke="#f2bd75" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#w)" stroke-dasharray="5 4"/>
-<rect x="280" y="232" width="582" height="154" rx="12" fill="#0c1019" stroke="#2a303c" stroke-width="1.5"/>
-<g transform="translate(300 249) scale(0.8)" fill="none" stroke="#949ead" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="-8" y="-1" width="16" height="12" rx="2"/><path d="M-5-1V-5A5 5 0 0 1 5-5V-1"/></g>
-<text x="314" y="254" font-size="13" fill="#949ead" font-weight="400" text-anchor="start">Private lab</text>
-<rect x="297" y="264" width="92" height="90" rx="10" fill="#10151f" stroke="#2a303c" stroke-width="1.5"/>
-<g transform="translate(343 288) scale(0.75)" fill="none" stroke="#c4cad5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M-6-13L-17 0L-6 13M6-13L17 0L6 13"/></g>
-<text x="343" y="326" font-size="15" fill="#f1f4f9" font-weight="700" text-anchor="middle">Python</text>
-<text x="343" y="345" font-size="13" fill="#949ead" font-weight="400" text-anchor="middle">normalize</text>
-<rect x="405" y="264" width="92" height="90" rx="10" fill="#10151f" stroke="#2a303c" stroke-width="1.5"/>
-<g transform="translate(451 288) scale(0.75)" fill="none" stroke="#c4cad5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="0" cy="-12" rx="14" ry="5"/><path d="M-14-12V12C-14 19 14 19 14 12V-12M-14 0C-14 7 14 7 14 0"/></g>
-<text x="451" y="326" font-size="15" fill="#f1f4f9" font-weight="700" text-anchor="middle">MISP</text>
-<text x="451" y="345" font-size="13" fill="#949ead" font-weight="400" text-anchor="middle">events</text>
-<rect x="513" y="264" width="92" height="90" rx="10" fill="#10151f" stroke="#2a303c" stroke-width="1.5"/>
-<g transform="translate(559 288) scale(0.75)" fill="none" stroke="#c4cad5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M-11 9L0-11L13 5ZM0-11L13 5"/><circle cx="0" cy="-12" r="4.5" fill="#10151f"/><circle cx="-12" cy="10" r="4.5" fill="#10151f"/><circle cx="13" cy="6" r="4.5" fill="#10151f"/></g>
-<text x="559" y="326" font-size="15" fill="#f1f4f9" font-weight="700" text-anchor="middle">OpenCTI</text>
-<text x="559" y="345" font-size="13" fill="#949ead" font-weight="400" text-anchor="middle">correlate</text>
-<rect x="621" y="264" width="92" height="90" rx="10" fill="#10151f" stroke="#2a303c" stroke-width="1.5"/>
-<g transform="translate(667 288) scale(0.75)" fill="none" stroke="#c4cad5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M-13-17H5L13-9V17H-13ZM5-17V-9H13"/></g>
-<text x="667" y="326" font-size="15" fill="#f1f4f9" font-weight="700" text-anchor="middle">Report</text>
-<text x="667" y="345" font-size="13" fill="#949ead" font-weight="400" text-anchor="middle">private</text>
-<rect x="750" y="264" width="92" height="90" rx="10" fill="#10151f" stroke="#2a303c" stroke-width="1.5"/>
-<g transform="translate(796 288) scale(0.75)" fill="none" stroke="#c4cad5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M0-15L17-7L0 1L-17-7ZM-17 1L0 9L17 1M-17 9L0 17L17 9"/></g>
-<text x="796" y="326" font-size="15" fill="#f1f4f9" font-weight="700" text-anchor="middle">STIX store</text>
-<text x="796" y="345" font-size="13" fill="#949ead" font-weight="400" text-anchor="middle">versioned</text>
-<path d="M391 309H403" fill="none" stroke="#66738a" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#g)"/>
-<path d="M499 309H511" fill="none" stroke="#66738a" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#g)"/>
-<path d="M607 309H619" fill="none" stroke="#66738a" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#g)"/>
-<path d="M230 309H295" fill="none" stroke="#66738a" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#g)"/>
-<path d="M236 96H278" fill="none" stroke="#5bd5ef" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#c)"/>
-<path d="M236 370H268V392H796V358" fill="none" stroke="#66738a" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#g)"/>
-<path d="M796 262V154" fill="none" stroke="#5bd5ef" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#c)"/>
-<text x="786" y="202" font-size="14" fill="#5bd5ef" font-weight="400" text-anchor="end">eligible ATT&amp;CK context only</text>
-<path d="M864 96H912" fill="none" stroke="#5bd5ef" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#c)"/>
-<rect x="914" y="60" width="258" height="72" rx="10" fill="#10151f" stroke="#5bd5ef" stroke-width="1.5"/>
-<g transform="translate(948 96) scale(0.95)" fill="none" stroke="#5bd5ef" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M-13-17H5L13-9V17H-13ZM5-17V-9H13"/></g>
-<text x="976" y="92" font-size="17" fill="#f1f4f9" font-weight="700" text-anchor="start">snapshot.json</text>
-<text x="976" y="114" font-size="14" fill="#949ead" font-weight="400" text-anchor="start">intel-data branch only</text>
-<path d="M1043 132V166" fill="none" stroke="#5bd5ef" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#c)"/>
-<rect x="914" y="170" width="258" height="72" rx="10" fill="#10151f" stroke="#2a303c" stroke-width="1.5"/>
-<g transform="translate(948 206) scale(0.95)" fill="none" stroke="#6de0b4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M0-18L15-12V0C15 9 8 15 0 18C-8 15-15 9-15 0V-12ZM-7 0L-2 5L8-6"/></g>
-<text x="976" y="202" font-size="17" fill="#f1f4f9" font-weight="700" text-anchor="start">GitHub Actions</text>
-<text x="976" y="224" font-size="14" fill="#949ead" font-weight="400" text-anchor="start">revalidates, builds assets</text>
-<path d="M1043 242V274" fill="none" stroke="#5bd5ef" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#c)"/>
-<rect x="914" y="278" width="258" height="106" rx="8" fill="#0b0f18" stroke="#5bd5ef" stroke-width="1.5"/>
-<rect x="915" y="300" width="256" height="2.5" fill="url(#bar)"/>
-<g transform="translate(930 290) scale(0.23) translate(-32 -32)" fill="none" stroke="#5bd5ef" stroke-width="3.5"><ellipse cx="32" cy="32" rx="15" ry="29" transform="rotate(45 32 32)"/><ellipse cx="32" cy="32" rx="15" ry="29" transform="rotate(-45 32 32)"/><circle cx="32" cy="32" r="6" fill="#5bd5ef" stroke="none"/></g>
-<text x="944" y="294" font-size="10" fill="#f1f4f9" font-weight="700" text-anchor="start" letter-spacing="1.2">PARALLAX</text>
-<text x="1160" y="294" font-size="13" fill="#5bd5ef" font-weight="700" text-anchor="end">GitHub Pages</text>
-<rect x="928" y="314" width="86" height="8" rx="2" fill="#f1f4f9"/>
-<rect x="928" y="330" width="108" height="4" rx="2" fill="#66738a"/>
-<rect x="928" y="340" width="98" height="4" rx="2" fill="#66738a"/>
-<rect x="928" y="350" width="112" height="4" rx="2" fill="#66738a"/>
-<rect x="1056" y="314" width="52" height="4" rx="2" fill="#5bd5ef"/>
-<rect x="1056" y="326" width="102" height="4" rx="2" fill="#66738a"/>
-<rect x="1056" y="336" width="94" height="4" rx="2" fill="#66738a"/>
-<rect x="1056" y="346" width="98" height="4" rx="2" fill="#66738a"/>
-<rect x="928" y="364" width="26" height="10" rx="2" fill="#f1f4f9" opacity=".85"/>
-<rect x="990" y="364" width="26" height="10" rx="2" fill="#f1f4f9" opacity=".85"/>
-<rect x="1052" y="364" width="26" height="10" rx="2" fill="#f1f4f9" opacity=".85"/>
-<rect x="1114" y="364" width="26" height="10" rx="2" fill="#f1f4f9" opacity=".85"/>
-<text x="298" y="376" font-size="11" fill="#949ead">Exact read-back → prepared evidence → local Ollama report</text>
-</svg>
+<rect x="20" y="20" width="220" height="284" rx="10" fill="#10151f" stroke="#2a303c" stroke-width="1.5"/>
+<text x="44" y="56" font-size="21" fill="#f1f4f9" font-weight="700" text-anchor="start">Sources</text>
+<circle cx="49" cy="86" r="4" fill="#5bd5ef"/>
+<text x="64" y="92" font-size="18" fill="#c4cad5" font-weight="400" text-anchor="start">CISA</text>
+<circle cx="49" cy="116" r="4" fill="#5bd5ef"/>
+<text x="64" y="122" font-size="18" fill="#c4cad5" font-weight="400" text-anchor="start">CIRCL</text>
+<circle cx="49" cy="146" r="4" fill="#5bd5ef"/>
+<text x="64" y="152" font-size="18" fill="#c4cad5" font-weight="400" text-anchor="start">SANS ISC</text>
+<circle cx="49" cy="176" r="4" fill="#5bd5ef"/>
+<text x="64" y="182" font-size="18" fill="#c4cad5" font-weight="400" text-anchor="start">Cisco Talos</text>
+<circle cx="49" cy="206" r="4" fill="#5bd5ef"/>
+<text x="64" y="212" font-size="18" fill="#c4cad5" font-weight="400" text-anchor="start">Google GTI</text>
+<circle cx="49" cy="236" r="4" fill="#5bd5ef"/>
+<text x="64" y="242" font-size="18" fill="#c4cad5" font-weight="400" text-anchor="start">CERT-EU</text>
+<circle cx="49" cy="266" r="4" fill="#5bd5ef"/>
+<text x="64" y="272" font-size="18" fill="#c4cad5" font-weight="400" text-anchor="start">UK NCSC</text>
+<rect x="320" y="55" width="190" height="110" rx="12" fill="#10151f" stroke="#5bd5ef" stroke-width="2"/>
+<g transform="translate(415.0 96.0) scale(0.9)" fill="none" stroke="#5bd5ef" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M-18-16H18L5 0V14L-5 18V0Z"/></g>
+<text x="415.0" y="148" font-size="19" fill="#f1f4f9" font-weight="700" text-anchor="middle">Exporter</text>
+<rect x="690" y="55" width="200" height="110" rx="12" fill="#10151f" stroke="#2a303c" stroke-width="2"/>
+<g transform="translate(790.0 96.0) scale(0.9)" fill="none" stroke="#6de0b4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M0-18L15-12V0C15 9 8 15 0 18C-8 15-15 9-15 0V-12ZM-7 0L-2 5L8-6"/></g>
+<text x="790.0" y="148" font-size="19" fill="#f1f4f9" font-weight="700" text-anchor="middle">GitHub Actions</text>
+<path d="M240 110H316" fill="none" stroke="#5bd5ef" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#c)"/>
+<path d="M510 110H686" fill="none" stroke="#5bd5ef" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#c)"/>
+<text x="598" y="96" font-size="17" fill="#5bd5ef" font-weight="400" text-anchor="middle">snapshot.json</text>
+<path d="M890 110H936" fill="none" stroke="#5bd5ef" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#c)"/>
+<g transform="translate(940 37) scale(1.0000 0.9733)"><rect x="0" y="0" width="240" height="150" rx="10" fill="#0b0f18" stroke="#5bd5ef" stroke-width="2"/><g transform="translate(22 22) scale(0.3) translate(-32 -32)" fill="none" stroke="#5bd5ef" stroke-width="3.5"><ellipse cx="32" cy="32" rx="15" ry="29" transform="rotate(45 32 32)"/><ellipse cx="32" cy="32" rx="15" ry="29" transform="rotate(-45 32 32)"/><circle cx="32" cy="32" r="6" fill="#5bd5ef" stroke="none"/></g><text x="40" y="27" font-size="15" fill="#f1f4f9" font-weight="700" text-anchor="start" letter-spacing="1.8">PARALLAX</text><rect x="1.5" y="42" width="237" height="3" fill="url(#bar)"/><rect x="16" y="62" width="84" height="9" rx="2.5" fill="#f1f4f9"/><rect x="16" y="80" width="100" height="5" rx="2.5" fill="#66738a"/><rect x="16" y="92" width="92" height="5" rx="2.5" fill="#66738a"/><rect x="16" y="104" width="104" height="5" rx="2.5" fill="#66738a"/><rect x="16" y="116" width="70" height="5" rx="2.5" fill="#66738a"/><rect x="136" y="62" width="52" height="6" rx="2.5" fill="#5bd5ef"/><rect x="136" y="78" width="88" height="5" rx="2.5" fill="#66738a"/><rect x="136" y="90" width="80" height="5" rx="2.5" fill="#66738a"/><rect x="136" y="102" width="86" height="5" rx="2.5" fill="#66738a"/><rect x="136" y="114" width="62" height="5" rx="2.5" fill="#66738a"/></g>
+<rect x="300" y="222" width="590" height="158" rx="14" fill="#0c1019" stroke="#66738a" stroke-width="1.5" stroke-dasharray="7 6"/>
+<g transform="translate(846 250) scale(0.9)" fill="none" stroke="#949ead" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="-8" y="-1" width="16" height="12" rx="2"/><path d="M-5-1V-5A5 5 0 0 1 5-5V-1"/></g>
+<text x="824" y="256" font-size="17" fill="#949ead" font-weight="400" text-anchor="end">Private lab</text>
+<rect x="330" y="266" width="170" height="96" rx="12" fill="#10151f" stroke="#2a303c" stroke-width="2"/>
+<g transform="translate(415.0 300.0) scale(0.9)" fill="none" stroke="#c4cad5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M0-15L17-7L0 1L-17-7ZM-17 1L0 9L17 1M-17 9L0 17L17 9"/></g>
+<text x="415.0" y="345" font-size="19" fill="#f1f4f9" font-weight="700" text-anchor="middle">STIX store</text>
+<rect x="550" y="266" width="120" height="96" rx="12" fill="#10151f" stroke="#2a303c" stroke-width="2"/>
+<g transform="translate(610.0 300.0) scale(0.9)" fill="none" stroke="#c4cad5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="0" cy="-12" rx="14" ry="5"/><path d="M-14-12V12C-14 19 14 19 14 12V-12M-14 0C-14 7 14 7 14 0"/></g>
+<text x="610.0" y="345" font-size="19" fill="#f1f4f9" font-weight="700" text-anchor="middle">MISP</text>
+<rect x="730" y="266" width="130" height="96" rx="12" fill="#10151f" stroke="#2a303c" stroke-width="2"/>
+<g transform="translate(795.0 300.0) scale(0.9)" fill="none" stroke="#c4cad5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M-11 9L0-11L13 5ZM0-11L13 5"/><circle cx="0" cy="-12" r="4.5" fill="#10151f"/><circle cx="-12" cy="10" r="4.5" fill="#10151f"/><circle cx="13" cy="6" r="4.5" fill="#10151f"/></g>
+<text x="795.0" y="345" font-size="19" fill="#f1f4f9" font-weight="700" text-anchor="middle">OpenCTI</text>
+<rect x="20" y="316" width="220" height="52" rx="10" fill="#10151f" stroke="#2a303c" stroke-width="1.5"/>
+<text x="130" y="349" font-size="19" fill="#f1f4f9" font-weight="700" text-anchor="middle">MITRE ATT&amp;CK®</text>
+<path d="M240 342H326" fill="none" stroke="#66738a" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#g)"/>
+<path d="M670 314H726" fill="none" stroke="#66738a" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#g)"/>
+<path d="M240 241H296" fill="none" stroke="#66738a" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#g)"/>
+<text x="310" y="247" font-size="15" fill="#949ead" font-weight="400" text-anchor="start">KEV + CIRCL</text>
+<path d="M415 266V169" fill="none" stroke="#5bd5ef" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#c)"/>
+<text x="429" y="202" font-size="17" fill="#5bd5ef" font-weight="400" text-anchor="start">ATT&amp;CK only</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo3Yjk0OTM2MS1jZDk0LTRjNGYtOTdlZC05ZmYwMjYwNGQ4ZmIAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaIRMEJqqD+bb+M0BRUesyU8AAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDowMWZkNGU1Zi01MDVjLTQ3YmEtYTcyNi0zMTE4NWYxMjk4MjJscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNooApuBopzxn72lL4Yb2QJhQAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFgg3/nme7GjdzI0URTG+AEtgH8BJHSHewDwHWiFWAzrfEKkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaOxAMqyZm+2Fq1dzZYf5zjoAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIP0Q3kDIgX9OGqM98upMzxryM7IZjxq9AGmyK3VtRBYRZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GSBDZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjdiOTQ5MzYxLWNkOTQtNGM0Zi05N2VkLTlmZjAyNjA0ZDhmYi9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjZlYjBhMDQ0LWY2YzEtNDRmNS1hYTQzLTA1OTRiYmJmZTgyZnJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCDf+eZ7saN3MjRRFMb4AS2AfwEkdId7APAdaIVYDOt8QqJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggLRe9JVwTuHjDNFuG4D0/mzxEXBa/1yrRg+GFOwCLOmSiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggu2cEEc33Ym7/Yf6pQMIrHuzSxdyQuXhp6BWVxPe3Lvt0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQIyFiypDzhp+ljE2GQXDOMVgB7RnvONXO5Xvb5fuv0x4HAualDaa15HypoU6xG+OnehCfHSbbWaBuelpO5cFn7o=</c2pa:manifest></metadata></svg>

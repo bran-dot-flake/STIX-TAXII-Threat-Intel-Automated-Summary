@@ -1,96 +1,40 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="574" viewBox="0 0 1000 574" role="img" aria-labelledby="title desc" font-family="Arial,'Helvetica Neue',Helvetica,sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="364" viewBox="0 0 1200 364" role="img" aria-labelledby="title desc" font-family="Arial,'Helvetica Neue',Helvetica,sans-serif" xmlns:c2pa="http://c2pa.org/manifest">
 <title id="title">How a PARALLAX weekly brief gets published</title>
-<desc id="desc">A completed week of reports and CVE records forms an evidence package. The weekly brief uses reviewed text approved for that exact evidence, otherwise a fixed synthesis for a supported pattern, otherwise a digest assembled from source wording. The result is validated, published and archived. An optional OpenAI or Ollama draft is prepared from the sanitized evidence package and stays private until source-bound review. A source digest can publish while prose is pending or unavailable.</desc>
+<desc id="desc">One week of evidence becomes the first of these that fits: reviewed text, a fixed synthesis or a source digest. It is validated and published as the Weekly Brief. An OpenAI draft must pass review before it can be used as reviewed text.</desc>
 <defs><marker id="c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L9 5L1 9Z" fill="#5bd5ef"/></marker><marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L9 5L1 9Z" fill="#66738a"/></marker><marker id="w" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L9 5L1 9Z" fill="#f2bd75"/></marker><marker id="m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L9 5L1 9Z" fill="#6de0b4"/></marker><linearGradient id="bar"><stop offset="0" stop-color="#141c4e"/><stop offset=".6" stop-color="#315feb"/><stop offset="1" stop-color="#15c4df"/></linearGradient></defs>
-<rect width="1000" height="574" rx="12" fill="#080b12"/>
-<g transform="translate(0 -66)">
-<rect x="24" y="90" width="952" height="88" rx="10" fill="#10151f" stroke="#2a303c" stroke-width="1.5"/>
-<text x="44" y="118" font-size="15" fill="#f1f4f9" font-weight="700" text-anchor="start">One completed week</text>
-<text x="44" y="139" font-size="12.5" fill="#949ead" font-weight="400" text-anchor="start">Monday 08:00 UTC to Monday 08:00 UTC</text>
-<path d="M330 134H930" stroke="#66738a" stroke-width="2"/>
-<path d="M330 128v12" stroke="#66738a" stroke-width="2"/>
-<text x="330" y="163" font-size="12" fill="#949ead" font-weight="400" text-anchor="middle">Mon</text>
-<path d="M416 128v12" stroke="#66738a" stroke-width="2"/>
-<text x="416" y="163" font-size="12" fill="#949ead" font-weight="400" text-anchor="middle">Tue</text>
-<path d="M501 128v12" stroke="#66738a" stroke-width="2"/>
-<text x="501" y="163" font-size="12" fill="#949ead" font-weight="400" text-anchor="middle">Wed</text>
-<path d="M587 128v12" stroke="#66738a" stroke-width="2"/>
-<text x="587" y="163" font-size="12" fill="#949ead" font-weight="400" text-anchor="middle">Thu</text>
-<path d="M673 128v12" stroke="#66738a" stroke-width="2"/>
-<text x="673" y="163" font-size="12" fill="#949ead" font-weight="400" text-anchor="middle">Fri</text>
-<path d="M759 128v12" stroke="#66738a" stroke-width="2"/>
-<text x="759" y="163" font-size="12" fill="#949ead" font-weight="400" text-anchor="middle">Sat</text>
-<path d="M844 128v12" stroke="#66738a" stroke-width="2"/>
-<text x="844" y="163" font-size="12" fill="#949ead" font-weight="400" text-anchor="middle">Sun</text>
-<path d="M930 128v12" stroke="#66738a" stroke-width="2"/>
-<text x="930" y="163" font-size="12" fill="#949ead" font-weight="400" text-anchor="middle">Mon</text>
-<circle cx="352" cy="119" r="4.5" fill="#5bd5ef"/>
-<circle cx="398" cy="119" r="4.5" fill="#949ead"/>
-<circle cx="452" cy="119" r="4.5" fill="#5bd5ef"/>
-<circle cx="468" cy="107" r="4.5" fill="#5bd5ef"/>
-<circle cx="548" cy="119" r="4.5" fill="#949ead"/>
-<circle cx="610" cy="119" r="4.5" fill="#5bd5ef"/>
-<circle cx="690" cy="119" r="4.5" fill="#5bd5ef"/>
-<circle cx="690" cy="107" r="4.5" fill="#949ead"/>
-<circle cx="752" cy="119" r="4.5" fill="#949ead"/>
-<circle cx="838" cy="119" r="4.5" fill="#5bd5ef"/>
-<circle cx="894" cy="119" r="4.5" fill="#949ead"/>
-<text x="956" y="107" font-size="12" fill="#949ead" font-weight="400" text-anchor="end">reports + CVE records</text>
-<path d="M490 178V218" fill="none" stroke="#5bd5ef" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#c)"/>
-<text x="504" y="203" font-size="13" fill="#5bd5ef" font-weight="400" text-anchor="start">evidence package</text>
-<rect x="326" y="220" width="328" height="78" rx="10" fill="#10151f" stroke="#2a303c" stroke-width="1.5"/>
-<circle cx="362" cy="259" r="17" fill="#192130" stroke="#5bd5ef" stroke-width="1.5"/>
-<text x="362" y="265" font-size="16" fill="#5bd5ef" font-weight="700" text-anchor="middle">1</text>
-<text x="394" y="254" font-size="17" fill="#f1f4f9" font-weight="700" text-anchor="start">Reviewed text</text>
-<text x="394" y="277" font-size="13" fill="#949ead" font-weight="400" text-anchor="start">approved for this exact evidence</text>
-<rect x="326" y="346" width="328" height="78" rx="10" fill="#10151f" stroke="#2a303c" stroke-width="1.5"/>
-<circle cx="362" cy="385" r="17" fill="#192130" stroke="#5bd5ef" stroke-width="1.5"/>
-<text x="362" y="391" font-size="16" fill="#5bd5ef" font-weight="700" text-anchor="middle">2</text>
-<text x="394" y="380" font-size="17" fill="#f1f4f9" font-weight="700" text-anchor="start">Fixed synthesis</text>
-<text x="394" y="403" font-size="13" fill="#949ead" font-weight="400" text-anchor="start">a known, supported pattern</text>
-<rect x="326" y="472" width="328" height="78" rx="10" fill="#10151f" stroke="#5bd5ef" stroke-width="1.5"/>
-<circle cx="362" cy="511" r="17" fill="#192130" stroke="#5bd5ef" stroke-width="1.5"/>
-<text x="362" y="517" font-size="16" fill="#5bd5ef" font-weight="700" text-anchor="middle">3</text>
-<text x="394" y="506" font-size="17" fill="#f1f4f9" font-weight="700" text-anchor="start">Verified source digest</text>
-<text x="394" y="529" font-size="13" fill="#949ead" font-weight="400" text-anchor="start">recomputed from source fields</text>
-<path d="M490 298V344" fill="none" stroke="#5bd5ef" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#c)"/>
-<text x="504" y="327" font-size="13" fill="#949ead" font-weight="400" text-anchor="start">if none</text>
-<path d="M490 424V470" fill="none" stroke="#5bd5ef" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#c)"/>
-<text x="504" y="453" font-size="13" fill="#949ead" font-weight="400" text-anchor="start">if none</text>
-<path d="M654 259H694V511H654M654 385H694" fill="none" stroke="#5bd5ef" stroke-width="2.2" stroke-linejoin="round"/>
-<path d="M694 385H740" fill="none" stroke="#5bd5ef" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#c)"/>
-<rect x="742" y="220" width="234" height="330" rx="12" fill="#10151f" stroke="#5bd5ef" stroke-width="2"/>
-<g transform="translate(859 268) scale(1.2)" fill="none" stroke="#6de0b4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M0-18L15-12V0C15 9 8 15 0 18C-8 15-15 9-15 0V-12ZM-7 0L-2 5L8-6"/></g>
-<text x="859" y="314" font-size="17" fill="#f1f4f9" font-weight="700" text-anchor="middle">Validator</text>
-<text x="859" y="336" font-size="13" fill="#949ead" font-weight="400" text-anchor="middle">schema, dates, bindings</text>
-<path d="M859 350V382" fill="none" stroke="#5bd5ef" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#c)"/>
-<rect x="782" y="386" width="154" height="144" rx="8" fill="#0b0f18" stroke="#2a303c" stroke-width="1.5"/>
-<rect x="783" y="404" width="152" height="2.5" fill="url(#bar)"/>
-<g transform="translate(796 396) scale(0.2) translate(-32 -32)" fill="none" stroke="#5bd5ef" stroke-width="3.5"><ellipse cx="32" cy="32" rx="15" ry="29" transform="rotate(45 32 32)"/><ellipse cx="32" cy="32" rx="15" ry="29" transform="rotate(-45 32 32)"/><circle cx="32" cy="32" r="6" fill="#5bd5ef" stroke="none"/></g>
-<text x="808" y="400" font-size="8" fill="#f1f4f9" font-weight="700" text-anchor="start" letter-spacing="1">PARALLAX</text>
-<text x="796" y="427" font-size="13" fill="#f1f4f9" font-weight="700" text-anchor="start">Weekly Brief</text>
-<rect x="796" y="439" width="48" height="4" rx="2" fill="#5bd5ef"/>
-<rect x="796" y="451" width="126" height="4" rx="2" fill="#66738a"/>
-<rect x="796" y="461" width="116" height="4" rx="2" fill="#66738a"/>
-<rect x="796" y="471" width="122" height="4" rx="2" fill="#66738a"/>
-<rect x="796" y="481" width="90" height="4" rx="2" fill="#66738a"/>
-<rect x="796" y="495" width="40" height="4" rx="2" fill="#5bd5ef"/>
-<rect x="796" y="507" width="120" height="4" rx="2" fill="#66738a"/>
-<rect x="796" y="517" width="98" height="4" rx="2" fill="#66738a"/>
-<text x="859" y="572" font-size="13" fill="#c4cad5" font-weight="400" text-anchor="middle">published, then archived</text>
-<rect x="24" y="472" width="224" height="78" rx="10" fill="#0c1019" stroke="#f2bd75" stroke-width="1.5" stroke-dasharray="6 5"/>
-<g transform="translate(60 511) scale(0.9)" fill="none" stroke="#f2bd75" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="-11" y="-11" width="22" height="22" rx="3"/><rect x="-4" y="-4" width="8" height="8"/><path d="M-5-17V-11M5-17V-11M-5 11V17M5 11V17M-17-5H-11M-17 5H-11M11-5H17M11 5H17"/></g>
-<text x="90" y="506" font-size="15" fill="#f1f4f9" font-weight="700" text-anchor="start">Model draft</text>
-<text x="90" y="527" font-size="12.5" fill="#949ead" font-weight="400" text-anchor="start">OpenAI API / Ollama</text>
-<rect x="24" y="346" width="224" height="78" rx="10" fill="#10151f" stroke="#f2bd75" stroke-width="1.5"/>
-<g transform="translate(60 385) scale(0.9)" fill="none" stroke="#f2bd75" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="0" cy="-8" r="7"/><path d="M-13 16C-13-1 13-1 13 16"/></g>
-<text x="90" y="380" font-size="15" fill="#f1f4f9" font-weight="700" text-anchor="start">Source-bound review</text>
-<text x="90" y="401" font-size="12.5" fill="#949ead" font-weight="400" text-anchor="start">claim by claim</text>
-<path d="M490 448H278V511H250" fill="none" stroke="#f2bd75" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#w)" stroke-dasharray="6 5"/>
-<path d="M136 472V426" fill="none" stroke="#f2bd75" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#w)" stroke-dasharray="6 5"/>
-<path d="M136 346V259H324" fill="none" stroke="#f2bd75" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#w)" stroke-dasharray="6 5"/>
-<text x="146" y="248" font-size="13" fill="#f2bd75" font-weight="400" text-anchor="start">if approved</text>
-<text x="500" y="610" font-size="14" fill="#c4cad5" font-weight="400" text-anchor="middle">Model prose is never published without review. A quiet week keeps the last edition.</text>
-<text x="500" y="630" font-size="11" fill="#949ead" text-anchor="middle">Default factual workflow; reviewed mode skips fixed synthesis. Draft requests are budget-guarded.</text>
-</g>
-</svg>
+<rect width="1200" height="364" rx="12" fill="#080b12"/>
+<rect x="30" y="174" width="190" height="104" rx="12" fill="#10151f" stroke="#2a303c" stroke-width="2"/>
+<g transform="translate(125.0 212.0) scale(0.9)" fill="none" stroke="#5bd5ef" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="-16" y="-13" width="32" height="29" rx="3"/><path d="M-16-4H16M-8-18V-9M8-18V-9"/></g>
+<text x="125.0" y="261" font-size="19" fill="#f1f4f9" font-weight="700" text-anchor="middle">One week</text>
+<rect x="430" y="104" width="270" height="244" rx="14" fill="#0c1019" stroke="#2a303c" stroke-width="1.5"/>
+<rect x="444" y="118" width="242" height="64" rx="10" fill="#10151f" stroke="#2a303c" stroke-width="2"/>
+<circle cx="478" cy="150" r="16" fill="#192130" stroke="#5bd5ef" stroke-width="2"/>
+<text x="478" y="156" font-size="17" fill="#5bd5ef" font-weight="700" text-anchor="middle">1</text>
+<text x="508" y="157" font-size="19" fill="#f1f4f9" font-weight="700" text-anchor="start">Reviewed text</text>
+<rect x="444" y="194" width="242" height="64" rx="10" fill="#10151f" stroke="#2a303c" stroke-width="2"/>
+<circle cx="478" cy="226" r="16" fill="#192130" stroke="#5bd5ef" stroke-width="2"/>
+<text x="478" y="232" font-size="17" fill="#5bd5ef" font-weight="700" text-anchor="middle">2</text>
+<text x="508" y="233" font-size="19" fill="#f1f4f9" font-weight="700" text-anchor="start">Fixed synthesis</text>
+<rect x="444" y="270" width="242" height="64" rx="10" fill="#10151f" stroke="#2a303c" stroke-width="2"/>
+<circle cx="478" cy="302" r="16" fill="#192130" stroke="#5bd5ef" stroke-width="2"/>
+<text x="478" y="308" font-size="17" fill="#5bd5ef" font-weight="700" text-anchor="middle">3</text>
+<text x="508" y="309" font-size="19" fill="#f1f4f9" font-weight="700" text-anchor="start">Source digest</text>
+<path d="M220 226H426" fill="none" stroke="#5bd5ef" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#c)"/>
+<text x="324" y="212" font-size="17" fill="#949ead" font-weight="400" text-anchor="middle">first that fits</text>
+<rect x="270" y="16" width="190" height="58" rx="12" fill="#10151f" stroke="#f2bd75" stroke-width="2" stroke-dasharray="7 5"/>
+<g transform="translate(303 45) scale(0.85)" fill="none" stroke="#f2bd75" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="-11" y="-11" width="22" height="22" rx="3"/><rect x="-4" y="-4" width="8" height="8"/><path d="M-5-17V-11M5-17V-11M-5 11V17M5 11V17M-17-5H-11M-17 5H-11M11-5H17M11 5H17"/></g>
+<text x="330" y="52" font-size="19" fill="#f1f4f9" font-weight="700" text-anchor="start">OpenAI draft</text>
+<rect x="500" y="16" width="130" height="58" rx="12" fill="#10151f" stroke="#f2bd75" stroke-width="2"/>
+<g transform="translate(531 45) scale(0.8)" fill="none" stroke="#f2bd75" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="0" cy="-8" r="7"/><path d="M-13 16C-13-1 13-1 13 16"/></g>
+<text x="553" y="52" font-size="19" fill="#f1f4f9" font-weight="700" text-anchor="start">Review</text>
+<path d="M125 174V45H266" fill="none" stroke="#f2bd75" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#w)" stroke-dasharray="7 5"/>
+<path d="M460 45H496" fill="none" stroke="#f2bd75" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#w)"/>
+<path d="M565 74V100" fill="none" stroke="#f2bd75" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#w)"/>
+<path d="M700 226H756" fill="none" stroke="#5bd5ef" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#c)"/>
+<rect x="760" y="174" width="150" height="104" rx="12" fill="#10151f" stroke="#2a303c" stroke-width="2"/>
+<g transform="translate(835.0 212.0) scale(0.9)" fill="none" stroke="#6de0b4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M0-18L15-12V0C15 9 8 15 0 18C-8 15-15 9-15 0V-12ZM-7 0L-2 5L8-6"/></g>
+<text x="835.0" y="261" font-size="19" fill="#f1f4f9" font-weight="700" text-anchor="middle">Validate</text>
+<path d="M910 226H946" fill="none" stroke="#5bd5ef" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#c)"/>
+<g transform="translate(950 140) scale(0.9583 0.9867)"><rect x="0" y="0" width="240" height="150" rx="10" fill="#0b0f18" stroke="#5bd5ef" stroke-width="2"/><g transform="translate(22 22) scale(0.3) translate(-32 -32)" fill="none" stroke="#5bd5ef" stroke-width="3.5"><ellipse cx="32" cy="32" rx="15" ry="29" transform="rotate(45 32 32)"/><ellipse cx="32" cy="32" rx="15" ry="29" transform="rotate(-45 32 32)"/><circle cx="32" cy="32" r="6" fill="#5bd5ef" stroke="none"/></g><text x="40" y="27" font-size="15" fill="#f1f4f9" font-weight="700" text-anchor="start" letter-spacing="1.8">PARALLAX</text><rect x="1.5" y="42" width="237" height="3" fill="url(#bar)"/><rect x="16" y="62" width="84" height="9" rx="2.5" fill="#f1f4f9"/><rect x="16" y="80" width="100" height="5" rx="2.5" fill="#66738a"/><rect x="16" y="92" width="92" height="5" rx="2.5" fill="#66738a"/><rect x="16" y="104" width="104" height="5" rx="2.5" fill="#66738a"/><rect x="16" y="116" width="70" height="5" rx="2.5" fill="#66738a"/><rect x="136" y="62" width="52" height="6" rx="2.5" fill="#5bd5ef"/><rect x="136" y="78" width="88" height="5" rx="2.5" fill="#66738a"/><rect x="136" y="90" width="80" height="5" rx="2.5" fill="#66738a"/><rect x="136" y="102" width="86" height="5" rx="2.5" fill="#66738a"/><rect x="136" y="114" width="62" height="5" rx="2.5" fill="#66738a"/></g>
+<text x="1065" y="320" font-size="19" fill="#f1f4f9" font-weight="700" text-anchor="middle">Weekly Brief</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo1MGM1ZDgzNC02NjFkLTQ1Y2ItYjE4YS05N2FmZTg5MmNlZTcAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaN6hmFn4FK40uNiqyVmtkDkAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDpmNmVjOWRlMS00YTBmLTQ3ZmYtYmNiZC1lNDAzZjFiNDU2OWJscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNo/UWAzZ3g8Ay4gpMnGKqCUQAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggT5zb/cFciFf68p5y5q3QeN9PptI5w4vCjTlOpMTqL12kZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaDwLjXZuTBBJe5rShxSFZS8AAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIDQzA+0gT6YJYSChPmiYWkQV0bpAf8sug5LquYIMDFqNZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GRtdZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjUwYzVkODM0LTY2MWQtNDVjYi1iMThhLTk3YWZlODkyY2VlNy9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmJhZGVhOWRmLWIyYTktNDk0Yi1iNDA2LTllNjY4ZDczODAyNHJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCBPnNv9wVyIV/rynnLmrdB430+m0jnDi8KNOU6kxOovXaJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggCChRAWGo31ChZExsJdsW341tOK6ECZshDPNs9GKVcQaiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggm2hqjTBymDTDrsWaEfprw6xT/6Nrl9GUKGDr7cQ8D1l0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQB8MeraLZoQyGGN0RpEAnlp5leNXDcwB3iQS6ld+FKiT37ZC1WTYouxl0SYZFLDR/FDtd98hzq5n2b+AfGHcPsc=</c2pa:manifest></metadata></svg>
