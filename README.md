@@ -120,9 +120,7 @@ Only the original MITRE Enterprise source qualifies for catalog projection. Perm
 
 Daily collection refreshes news, search, vulnerabilities, source health and statistics before editorial composition. The active weekly workflow uses completed seven-day UTC windows; daily private reports are not promoted as new public articles. Accepted evidence windows cannot overlap and the same edition cannot be published twice. Quiet or failed runs preserve the last accepted article.
 
-An editorial evidence package is built from independently sanitized public inputs. Exact report URLs, CVE identities and verified Microsoft release identities support grouping; unrelated stories and differing publisher counts remain distinct. Source health, event versus reporting date, measured substantive content changes and cutoff time constrain the selection. Title-only notices cannot become new finished briefs, and a timestamp-only change does not reopen previously covered material.
-
-Previously covered source URLs need a measured substantive change to reenter a weekly brief. A rewritten RSS timestamp alone cannot make the same excerpt a new development.
+An editorial evidence package is built from independently sanitized public inputs. Exact report URLs, CVE identities and verified Microsoft release identities support grouping; unrelated stories and differing publisher counts remain distinct. Source health, event versus reporting date, measured substantive content changes and cutoff time constrain the selection. A verified digest may use an attributed report title when the packet does not support a fuller finding; it is distinct from reviewed model analysis. A timestamp-only change does not reopen previously covered material.
 
 Automatic factual composition first reuses reviewed plans or supported bounded synthesis. A verified source-grounded digest can supply a weekly edition if novel prose remains unapproved. Historical edition formats are kept readable and their original validators remain frozen for archive compatibility.
 
@@ -146,7 +144,7 @@ The public site keeps the weekly brief, daily reporting, searchable defanged ind
 
 ## Security boundaries
 
-This is a private defensive lab, not an internet-exposed intelligence service. The private interfaces bind to VM loopback and use SSH forwarding; database, cache, broker and S3 ports are not exposed in Compose.
+The MISP/OpenCTI lab stays private while the static observatory is public. Private interfaces bind to VM loopback and use SSH forwarding; database, cache, broker and S3 ports are not exposed in Compose.
 
 - **Untrusted input:** feeds, platform results and model responses are untrusted. Indicators remain defanged, Markdown/HTML is escaped and malicious indicator URLs are never fetched. No active probing, blocking or notifications are performed.
 - **Transport:** request and response sizes/times are bounded, TLS is verified, redirects and embedded URL credentials are rejected, and retries are limited to reads. Credentials are sent only to explicitly configured platform URLs; HTTP is limited to loopback or the isolated Compose bridge.
