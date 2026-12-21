@@ -1,60 +1,60 @@
 <p align="center"><img src="website/assets/parallax-mark.svg" width="56" alt="PARALLAX orbital mark"></p>
 <h1 align="center">PARALLAX</h1>
 <p align="center"><strong>Intelligence Observatory</strong></p>
-<p align="center"><strong>MISP · OpenCTI · STIX/TAXII · Ollama · GitHub Pages</strong></p>
+<p align="center"><strong>STIX/TAXII · MISP · OpenCTI · Python · OpenAI / Ollama · GitHub Pages</strong></p>
 <p align="center">
   <a href="https://cti.brandonchaney.dev/">Live Observatory ↗</a> ·
   <a href="#architecture">Architecture</a> ·
-  <a href="#implementation">Implementation</a> ·
-  <a href="#results">Results</a> ·
+  <a href="#weekly-brief">Weekly brief</a> ·
+  <a href="#the-observatory">Observatory</a> ·
   <a href="#methodology">Methodology</a> ·
   <a href="#operations">Operations</a>
 </p>
 
 ## Overview
 
-PARALLAX is a threat intelligence pipeline that collects public intelligence daily, integrates structured data into a private MISP/OpenCTI lab, and publishes a source-linked weekly executive briefing. It was built to explore how intelligence can be collected, correlated, validated and presented to security analysts without exposing private platform data or relying on unrestricted model-generated claims.
+PARALLAX collects public threat intelligence every day and publishes it as a static site: source-linked reporting, known exploited vulnerabilities, searchable indicators and a weekly executive brief.
 
-The public observatory stays available when the lab is offline. New intelligence refreshes when collection resumes; the last accepted weekly briefing remains visible.
+It was built around one question: **how do you publish intelligence automatically without leaking private data or printing claims a model made up?** The answer here is a narrow publication boundary and a rule that model-written prose is not published until it has been reviewed against its sources.
+
+A private MISP/OpenCTI lab runs alongside the public pipeline for platform integration and correlation. Its databases and reports stay on the lab VM.
 
 ## Architecture
 
-<p align="center"><img src="docs/images/architecture.svg" width="100%" alt="Private intelligence lab and independent public-source publication pipeline with validation before GitHub Pages."></p>
+<p align="center"><img src="docs/images/architecture.svg" width="100%" alt="A public exporter collects eight sources and publishes one validated snapshot to GitHub, while a separate MISP and OpenCTI lab stays private."></p>
 
-The Ubuntu lab and public observatory are separate. The lab maintains its own platform databases, versioned STIX objects and private reports. A separate exporter recollects approved public sources, checks evidence and markings, and writes only a validated snapshot to the `intel-data` branch. GitHub Actions validates that snapshot again, builds the static website and deploys it to GitHub Pages.
+**Public path.** An exporter fetches all eight sources itself, checks markings and keeps only approved fields. It writes a single `snapshot.json` to the `intel-data` branch. GitHub Actions validates that file again, builds the site and deploys it to GitHub Pages.
 
-## Implementation
+**Private lab.** Python normalizes CISA Known Exploited Vulnerabilities (KEV) and a bounded CIRCL OSINT sample into source-attributed MISP events. A connector carries indicators into OpenCTI and a CVE bridge covers standalone vulnerabilities. Values and source references are read back before synchronization counts as successful.
 
-### Collection and correlation
+**Catalog projection.** MITRE ATT&CK® objects collected over STIX 2.1/TAXII 2.1 are stored locally with their versions and relationships. Only eligible original ATT&CK catalog context passes from the lab side into the current public projection; platform databases, raw events and private reports remain local. No attribution is inferred from unrelated indicators.
 
-Python normalizes CISA Known Exploited Vulnerabilities (KEV) and a bounded CIRCL OSINT sample into source-attributed MISP events. An official MISP connector handles indicators and observables in OpenCTI; a CVE bridge covers standalone vulnerabilities. Exact values and source references are read back before the pipeline treats synchronization as successful.
+A systemd timer runs the job daily at 08:00 UTC, with up to five minutes of jitter. If the lab VM is off or a source cannot be refreshed, the site keeps the last published data and identifies delayed collections.
 
-STIX 2.1/TAXII 2.1 processing preserves original objects, versions, explicit relationships and resumable synchronization checkpoints. MITRE ATT&CK® provides catalog context; no actor or technique attribution is inferred from unrelated indicators.
+## Weekly brief
 
-### Analysis and reporting
+<p align="center"><img src="docs/images/weekly-brief.svg" width="100%" alt="A completed week of evidence becomes reviewed text, a fixed synthesis or a source digest, is validated, then published. Model drafts wait for review."></p>
 
-Official SANS ISC, Cisco Talos, Google Threat Intelligence, CERT-EU and UK NCSC feeds widen public reporting beyond vulnerability advisories. Completed seven-day UTC windows drive weekly editions. Evidence is grouped using explicit CVE, report and release identities, not merely overlapping names.
+Each edition covers one completed week, Monday 08:00 UTC to Monday 08:00 UTC. Related reports are grouped by explicit CVE, report and release identities, not by similar names. The pipeline then takes the first option that applies:
 
-Local Ollama can draft private reports and editorial prose. Reviewed plans and supported bounded synthesis produce accepted editions; a source-grounded fallback keeps the weekly pipeline moving when novel prose cannot be independently verified. Source links, publication dates and qualifications remain attached to the evidence.
+1. **Reviewed text** approved for that exact evidence.
+2. **Fixed synthesis** for a supported pattern.
+3. **Source digest** assembled from source wording.
 
-### Automation and publication
+When neither of the first two applies, a model (OpenAI in this deployment) can draft prose. The draft is held for claim-by-claim source review, and the digest publishes in the meantime. Daily data updates independently, and earlier editions stay in the archive. The heading shows the edition’s release week: **Dec 7–14 2026**, for example, covers the completed **Nov 30–Dec 7** evidence window, which remains visible in Supporting evidence. A quiet week or a run with no eligible evidence retains the last accepted edition.
 
-The systemd timer runs daily at 08:00 UTC with a short randomized delay. It manages only the lab's owned containers, separates platform activity from resource-limited CPU inference, and invokes independent public collection even after private-stage failures when publication is enabled.
+## The observatory
 
-Daily data publishes independently of the weekly brief. New weekly editions publish only when changed; prior editions remain in the archive. GitHub Actions builds the site from the isolated public branch, not the private database or report directories.
-
-## Results
-
-[Explore the live threat intelligence observatory ↗](https://cti.brandonchaney.dev/)
+[Explore the live site ↗](https://cti.brandonchaney.dev/)
 
 ![Weekly intelligence briefing, source-linked evidence, additional reports and trends](docs/images/dashboard-desktop.png)
 
-The dashboard includes:
-
-- Weekly executive briefing and historical editions
-- Daily intelligence, KEV trends and searchable vulnerabilities
+- Weekly brief with readable paragraphs, balanced desktop columns, source-linked findings and archived editions
+- Daily intelligence, searchable vulnerabilities and KEV catalog-addition trends with pointer-following details
 - [IOC Explorer](https://cti.brandonchaney.dev/#explorer) with type/source filters and source-linked records
 - [STIX relationships](https://cti.brandonchaney.dev/#graph) with documented MITRE ATT&CK relationships
+
+## Validation
 
 In the November 2026 lab acceptance pilot:
 
@@ -67,7 +67,7 @@ In the November 2026 lab acceptance pilot:
 
 The project also has automated Python, Node, infrastructure and responsive browser regression checks. These are historical acceptance results, not current collection totals or proof of production-scale operation. Feed coverage is bounded, source assertions are not independently proven ground truth, and mechanical checks cannot establish correctness of unrestricted model-generated prose.
 
-The key engineering takeaway is that successful collection, platform synchronization, and model output do not by themselves establish publishable intelligence. Source provenance, independent validation and a deliberately narrow publication boundary remain necessary.
+The main lesson: successful collection, platform synchronization and model output do not by themselves make intelligence publishable. Source provenance, independent validation and a narrow publication boundary are still needed.
 
 ## Methodology
 
@@ -83,9 +83,9 @@ The key engineering takeaway is that successful collection, platform synchroniza
 | MITRE ATT&CK® TAXII | Versioned catalog entities and explicit documented relationships, not daily attack telemetry |
 | SANS ISC, Cisco Talos, Google Threat Intelligence, CERT-EU and UK NCSC | Bounded official RSS research/advisory metadata for public editorial coverage |
 
-The research feeds are separate from private MISP/OpenCTI imports. Catalog additions, source publication/modification dates, first collection and incident dates are different clocks. CISA advisory counts are coverage observations, not a representative measure of global attacks. The site reports source health, collection dates and source-linked records.
+The research feeds are separate from private MISP/OpenCTI imports. Catalog additions, source publication/modification dates, first collection and incident dates are different clocks. CISA advisory counts are coverage observations, not a representative measure of global attacks. Source and collection dates stay attached to records. If a feed fails, the page identifies its last successful collection and retains eligible saved data; this is a freshness warning, not a local detection.
 
-Research projection retains titles, attribution, original HTTPS article links and short complete introductory sentences from the official RSS descriptions. It excludes full article bodies, embedded media, article scraping and promotional entries. For source rules and exact hosts/paths see [research.py](src/ti_brief/research.py). Source terms remain attached to the material: [SANS policy](https://isc.sans.edu/linkback.html) / [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), [Cisco terms](https://www.cisco.com/c/en/us/about/legal/terms-conditions.html), [Google terms](https://policies.google.com/terms), [CERT-EU legal notice](https://www.cert.europa.eu/legal-notice), [UK NCSC terms](https://www.ncsc.gov.uk/section/about-this-website/terms-and-conditions) and [MITRE terms](https://attack.mitre.org/resources/terms-of-use/). The website retains source and license disclosures. Do not assume the project relicenses third-party source material; reassess rights before expanding collection or reuse.
+Research projection retains titles, attribution, original HTTPS article links and short complete introductory sentences from the official RSS descriptions. It excludes full article bodies, embedded media, article scraping and promotional entries. For source rules and exact hosts/paths see [research.py](src/ti_brief/research.py). Source terms remain attached to the material: [SANS policy](https://isc.sans.edu/linkback.html) / [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), [Cisco terms](https://www.cisco.com/c/en/us/about/legal/terms-conditions.html), [Google terms](https://policies.google.com/terms), [CERT-EU legal notice](https://www.cert.europa.eu/legal-notice), [UK NCSC terms](https://www.ncsc.gov.uk/section/about-this-website/terms-and-conditions) and [MITRE terms](https://attack.mitre.org/resources/terms-of-use/). The website retains source and license disclosures. The current dashboard uses system fonts. Legacy Newsreader and Silkscreen assets retain their adjacent [Newsreader](website/assets/fonts/OFL-Newsreader.txt) and [Silkscreen](website/assets/fonts/OFL-Silkscreen.txt) SIL Open Font Licenses; they are not used by the active build. Do not assume the project relicenses third-party source material; reassess rights before expanding collection or reuse.
 
 ### Private intelligence and correlation
 
@@ -122,13 +122,15 @@ Daily collection refreshes news, search, vulnerabilities, source health and stat
 
 An editorial evidence package is built from independently sanitized public inputs. Exact report URLs, CVE identities and verified Microsoft release identities support grouping; unrelated stories and differing publisher counts remain distinct. Source health, event versus reporting date, measured substantive content changes and cutoff time constrain the selection. Title-only notices cannot become new finished briefs, and a timestamp-only change does not reopen previously covered material.
 
+Previously covered source URLs need a measured substantive change to reenter a weekly brief. A rewritten RSS timestamp alone cannot make the same excerpt a new development.
+
 Automatic factual composition first reuses reviewed plans or supported bounded synthesis. A verified source-grounded digest can supply a weekly edition if novel prose remains unapproved. Historical edition formats are kept readable and their original validators remain frozen for archive compatibility.
 
 ### Model grounding and independent review
 
-The optional Ollama writer receives sanitized evidence, not the raw lab state, and drafts private prose. An explicitly configured budget-guarded hosted writer is also supported. A draft is distinct from a publishable plan. Validation checks evidence IDs, source relevance, numbers, qualifiers, chronology, grouping and field shapes; matching words and a valid citation are not a general semantic proof.
+The optional writer receives sanitized evidence, not the raw lab state, and drafts private prose. This deployment selects the OpenAI API with a **10,000-token project reservation limit per UTC day**; the repository default remains local Ollama. Requests reserve counted input tokens plus the maximum output allowance before generation. This guard does not track the organization’s other API usage or guarantee free usage. A draft is distinct from a publishable plan. Validation checks evidence IDs, source relevance, numbers, qualifiers, chronology, grouping and field shapes; matching words and a valid citation are not a general semantic proof.
 
-Novel unrestricted prose remains private until independently source-reviewed. The registry [editorial_approvals.json](src/ti_brief/editorial_approvals.json) binds exact evidence and plan digests, claim hashes, review rationales and supporting source spans. The writer cannot create its own approval receipt. Every actual claim needs support, including negation, uncertainty, dates, attribution and editorial conclusions. Draft/cache files stay in ignored `data/editorial/`; a source-grounded fallback should not be labeled as model-generated success.
+Novel unrestricted prose remains private until independently source-reviewed. The registry [editorial_approvals.json](src/ti_brief/editorial_approvals.json) binds exact evidence and plan digests, claim hashes, review rationales and supporting source spans. The writer cannot create its own approval receipt. Every actual claim needs support, including negation, uncertainty, dates, attribution and editorial conclusions. One hosted attempt per weekly window is recorded before the request; an existing receipt or pending review leads to a verified source digest instead of another paid call. A failed generation keeps any existing token reservation. `--retry-draft` is an explicit override that can incur another charge. Draft/cache files stay in ignored `data/editorial/`; a source-grounded fallback is distinct from model-generated success.
 
 ### Publication boundary
 
@@ -138,18 +140,18 @@ The executable [snapshot validator](src/ti_brief/publication.py) is the authorit
 
 The [publisher](src/ti_brief/publish.py) only writes one validated `snapshot.json` to the isolated `intel-data` branch. It does not upload the working tree, private databases, credentials or model drafts. GitHub Pages checks out the public branch, validates it again, and copies only allowed website assets to the build. The static dashboard needs no private service or model at read time. An upload and a deployment are separate events.
 
-The public site contains weekly and daily views, searchable defanged indicators, vulnerability trends and a documented STIX relationship explorer. Relationship edges retain source and target semantics; catalog context does not establish collected-observation attribution. The archive preserves accepted weekly editions and their evidence. The KEV trend measures catalog additions, not attacks.
+The public site keeps the weekly brief, daily reporting, searchable defanged indicators, vulnerability trends and documented STIX relationships on one page. Methodology and source/license information open in short footer dialogs; old tool-page URLs redirect to the corresponding home view. Relationship edges retain source and target semantics; catalog context does not establish collected-observation attribution. The archive preserves accepted weekly editions and their evidence. The KEV trend measures catalog additions, not attacks.
 
 </details>
 
 ## Security boundaries
 
-This is a private defensive lab, not an internet-exposed intelligence service. The private interfaces bind to VM loopback and use SSH forwarding; database, cache, broker, S3 and Ollama ports are not exposed in Compose.
+This is a private defensive lab, not an internet-exposed intelligence service. The private interfaces bind to VM loopback and use SSH forwarding; database, cache, broker and S3 ports are not exposed in Compose.
 
 - **Untrusted input:** feeds, platform results and model responses are untrusted. Indicators remain defanged, Markdown/HTML is escaped and malicious indicator URLs are never fetched. No active probing, blocking or notifications are performed.
 - **Transport:** request and response sizes/times are bounded, TLS is verified, redirects and embedded URL credentials are rejected, and retries are limited to reads. Credentials are sent only to explicitly configured platform URLs; HTTP is limited to loopback or the isolated Compose bridge.
 - **Secrets and local state:** private `.env` (mode 0600; restrict ACLs on Windows), databases, reports, logs and assessments stay outside Git. Container administrators can inspect environment secrets. Bootstrap credentials should be replaced with dedicated least-privilege API accounts through a deliberate migration.
-- **Inference:** the model has no API keys, host environment, file access or execution tools. Unsupported private inference produces a marked degraded report; rejected novel editorial prose never self-approves. Locks prevent overlapping jobs and private report writes are atomic; the service uses umask 0077.
+- **Inference:** models get no API keys, host environment, file access or execution tools. The OpenAI writer receives only sanitized public evidence, with response storage disabled and request size and daily tokens capped. Unsupported private inference produces a marked degraded report; rejected novel editorial prose never self-approves. Locks prevent overlapping jobs and private report writes are atomic; the service uses umask 0077.
 - **Publication isolation:** only independently verified, allowlisted original-source projections reach the public branch. Never relax marking or evidence checks to repair a missing public report; add source-specific adapters and tests. Public source assertions still require analyst review.
 
 Raw STIX bundles, TAXII payloads, version history, cursors and private-feed metadata remain local. The source and marking restrictions are detailed in the methodology above. Do not run intelligence lookup/enrichment against third-party targets without authorization.
@@ -186,11 +188,11 @@ In PowerShell use the Windows virtual environment Python path and set `$env:PYTH
 <details>
 <summary>Full lab setup, scheduling, publishing and recovery procedures</summary>
 
-Run commands from the repository root. The existing deployment uses `/home/vboxuser/Threat-Intelligence-Platform` on Ubuntu. The live collector, private `.env`, named volumes, installed Ollama model and systemd units are outside Git. Do not reinitialize a working deployment to apply a documentation or website change.
+Run commands from the repository root. The existing deployment uses `/home/vboxuser/Threat-Intelligence-Platform` on Ubuntu. The live collector, private `.env`, named volumes, installed Ollama model, OpenAI API key and systemd units are outside Git. Do not reinitialize a working deployment to apply a documentation or website change.
 
 ### Requirements and safe setup
 
-- Python 3.11+; Docker Engine and Compose v2 for the full lab; a previously installed Ollama model bound to loopback.
+- Python 3.11+; Docker Engine and Compose v2 for the full lab; a previously installed Ollama model bound to loopback for the private report step.
 - Node 24 and Chrome/Playwright are development/test tools only. They are not required on the collector or public site.
 - The optional STIX/TAXII stages use the pinned dependencies in [requirements-stix.lock](requirements-stix.lock).
 - The measured lab was a roughly 10 GiB Ubuntu guest with three CPU threads, no swap and resource-limited containers. This is a small lab, not a production OpenCTI sizing recommendation. The combined container cap is 6,464 MiB plus a 1,024 MiB startup headroom gate; measure actual host/guest capacity and available disk before starting services.
@@ -215,7 +217,7 @@ python3 scripts/validate.py
 docker compose --env-file .env -f deploy/compose.json --profile misp --profile opencti --profile integration config --quiet
 ```
 
-The initializer refuses to overwrite `.env` and does not print secrets. Use [.env.example](.env.example) as the configuration reference; choose an existing model from `ollama list` and set `OLLAMA_MODEL`. Set `MISP_IMPORT_FROM_DATE` deliberately. The infrastructure is digest-pinned using [deploy/images.lock.json](deploy/images.lock.json); Compose parsing does not establish runtime compatibility. Never print expanded Compose configuration or credentials in shared logs.
+The initializer refuses to overwrite `.env` and does not print secrets. Use [.env.example](.env.example) as the configuration reference; choose an existing model from `ollama list` and set `OLLAMA_MODEL`, which the private report step and daily run still require. Set `MISP_IMPORT_FROM_DATE` deliberately. The infrastructure is digest-pinned using [deploy/images.lock.json](deploy/images.lock.json); Compose parsing does not establish runtime compatibility. Never print expanded Compose configuration or credentials in shared logs.
 
 ### Platform acceptance
 
@@ -330,9 +332,13 @@ PYTHONPATH=src python3 scripts/export_publication.py --publish-prepared --only-n
 
 These commands publish real data when authenticated; use only intentionally. `--publish --data-only` independently recollects and publishes sanitized evidence while retaining accepted editions. The editorial stage consumes the prepared snapshot; `--publish-prepared --only-new-weekly` publishes only when a weekly edition changes, and rejects a stale snapshot older than 24 hours. Running the exporter without `--publish` prepares local data without a GitHub write.
 
-Default weekly window: Monday 08:00 UTC through the following Monday 08:00 UTC (half-open). Configure `TI_WEEKLY_DAY` and `TI_WEEKLY_HOUR_UTC` if necessary; do not add another timer. `TI_WEEKLY_COMPOSITION=factual` is the default, while `reviewed` restores optional private prose drafting with independent review. `TI_NARRATIVE_ENABLED=false` skips the optional narrative stage. Local Ollama is the default writer; the explicitly selected hosted writer is optional and subject to private credentials and a local token budget. No hosted API call is enabled by the repository defaults.
+Default weekly window: Monday 08:00 UTC through the following Monday 08:00 UTC (half-open). Configure `TI_WEEKLY_DAY` and `TI_WEEKLY_HOUR_UTC` if necessary; do not add another timer.
 
-The publisher writes only `snapshot.json` to `intel-data` and dispatches [pages.yml](.github/workflows/pages.yml) on `main`. A failed Pages dispatch is distinct from a successful data commit. Check the [Actions runs](https://github.com/bran-dot-flake/STIX-TAXII-Threat-Intel-Automated-Summary/actions) for deployment failures. Never expose private databases or bypass validation to repair an update. The site custom domain is `cti.brandonchaney.dev`, with a CNAME to `bran-dot-flake.github.io` and GitHub Pages HTTPS configuration; the Actions build does not require a committed CNAME file.
+To draft with OpenAI, set `TI_EDITORIAL_PROVIDER=openai` and `OPENAI_API_KEY` in the private `.env`; `OPENAI_MODEL` and `OPENAI_DAILY_TOKEN_LIMIT` are also configurable. The repository default is still `ollama`, so no hosted call happens unless you select it.
+
+`TI_WEEKLY_COMPOSITION=factual` (default) asks for a draft only when neither reviewed text nor a supported synthesis applies; `reviewed` skips the fixed synthesis. `TI_NARRATIVE_ENABLED=false` skips the compose stage, including new source digests.
+
+The publisher writes only `snapshot.json` to `intel-data` and dispatches [pages.yml](.github/workflows/pages.yml) on `main`. A failed Pages dispatch is distinct from a successful data commit. Check the [Actions runs](https://github.com/bran-dot-flake/STIX-TAXII-Threat-Intel-Automated-Summary/actions) for deployment failures. Never expose private databases or bypass validation to repair an update. The site custom domain is `cti.brandonchaney.dev`, with a DNS CNAME to `bran-dot-flake.github.io` and GitHub Pages HTTPS configuration; the Actions build does not require a committed CNAME file.
 
 ### Backup, recovery and upgrades
 
