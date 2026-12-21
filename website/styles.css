@@ -70,12 +70,18 @@ footer .link { color: var(--muted); font: inherit; }
 .brief { border-bottom: 1px solid var(--line); padding: 0 0 18px; }
 .brief>.section-head { align-items: flex-start; flex-direction: column; gap: 5px; margin-bottom: 18px; }
 .brief>.section-head h1 { font-size: 28px; }
-.brief-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 32px; }
-.brief-grid h2 { color: var(--accent); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 12px; }
-.brief-grid article+article { border-top: 1px solid var(--line); padding-top: 13px; margin-top: 13px; }
-.brief-grid h3 { font-size: 21px; margin-bottom: 9px; }
-.brief-grid p { font-size: 14px; line-height: 1.65; }
-.check-heading { margin-top: 16px; }
+.brief-flow { column-count: 2; column-gap: 32px; column-fill: balance; }
+.brief-flow h2 { color: var(--accent); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 12px; }
+.brief-flow article+article { border-top: 1px solid var(--line); padding-top: 13px; margin-top: 13px; }
+.brief-flow h3 { font-size: 21px; margin-bottom: 9px; }
+.brief-flow p { font-size: 14px; line-height: 1.65; }
+.brief-flow h2,.brief-flow h3 { break-after: avoid; }
+.brief-developments article,.brief-finding,.brief-checks { break-inside: avoid; }
+.brief-flow p { orphans: 3; widows: 3; }
+.brief-impact,.brief-checks { margin-top: 18px; }
+.brief-finding+.brief-finding { margin-top: 16px; }
+.brief-reference { font-size: 12px; margin-bottom: 6px; }
+.brief-attribution { margin-left: 10px; color: var(--muted); font-size: 10px; font-weight: 400; letter-spacing: 0; }
 .supporting-evidence { margin-top: 17px; }
 .supporting-evidence>summary { color: var(--accent); font-size: 13px; }
 .evidence-groups { max-width: 900px; margin-top: 16px; }
@@ -269,6 +275,7 @@ dialog dd { margin: 0; overflow-wrap: anywhere; }
   #search-form { margin-left: auto; }
 }
 @media(max-width:900px) {
+  .brief-flow { column-count: 1; }
   .metric { padding: 0 12px; }
   .metric strong { font-size: 25px; }
   .catalog-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
@@ -285,7 +292,6 @@ dialog dd { margin: 0; overflow-wrap: anywhere; }
   nav { justify-content: flex-start; overflow-x: auto; }
   nav a { font-size: 11px; padding: 8px; flex: 0 0 auto; }
   .brief { padding-bottom: 18px; }
-  .brief-grid { grid-template-columns: 1fr; gap: 18px; }
   .graph-edges { grid-template-columns: 1fr; }
   .ioc-table th:first-child { width: 50%; }
   .ioc-table td,.ioc-table th { font-size: 11px; }
