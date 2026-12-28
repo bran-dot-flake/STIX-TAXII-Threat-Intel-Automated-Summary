@@ -5846,6 +5846,266 @@
   "editions": [
     {
       "version": 6,
+      "id": "9ac04083b44176d5aba322bb",
+      "publication_kind": "weekly",
+      "generated_at": "2026-12-28T08:08:11+00:00",
+      "published_at": "2026-12-28T08:08:39+00:00",
+      "revised_at": null,
+      "window_start": "2026-12-21T08:00:00+00:00",
+      "window_end": "2026-12-28T08:00:00+00:00",
+      "input_digest": "ff8bfc3f5e417cc060cb96f104bcc99ed53d4d981d55f4b35a9624d9c7be649b",
+      "input": {
+        "generated_at": "2026-12-28T08:08:11+00:00",
+        "sources": [
+          {
+            "id": "cisa-kev",
+            "status": "ok",
+            "attempted_at": "2026-12-28T08:08:11+00:00",
+            "last_success_at": "2026-12-28T08:08:11+00:00"
+          },
+          {
+            "id": "circl-osint",
+            "status": "ok",
+            "attempted_at": "2026-12-28T08:08:11+00:00",
+            "last_success_at": "2026-12-28T08:08:11+00:00"
+          },
+          {
+            "id": "cisa-advisories",
+            "status": "ok",
+            "attempted_at": "2026-12-28T08:08:11+00:00",
+            "last_success_at": "2026-12-28T08:08:11+00:00"
+          },
+          {
+            "id": "cert-eu",
+            "status": "ok",
+            "attempted_at": "2026-12-28T08:08:11+00:00",
+            "last_success_at": "2026-12-28T08:08:11+00:00"
+          },
+          {
+            "id": "ncsc-uk",
+            "status": "ok",
+            "attempted_at": "2026-12-28T08:08:11+00:00",
+            "last_success_at": "2026-12-28T08:08:11+00:00"
+          },
+          {
+            "id": "sans-isc",
+            "status": "ok",
+            "attempted_at": "2026-12-28T08:08:11+00:00",
+            "last_success_at": "2026-12-28T08:08:11+00:00"
+          },
+          {
+            "id": "cisco-talos",
+            "status": "ok",
+            "attempted_at": "2026-12-28T08:08:11+00:00",
+            "last_success_at": "2026-12-28T08:08:11+00:00"
+          },
+          {
+            "id": "google-gti",
+            "status": "ok",
+            "attempted_at": "2026-12-28T08:08:11+00:00",
+            "last_success_at": "2026-12-28T08:08:11+00:00"
+          }
+        ],
+        "records": [
+          {
+            "id": "cbb7a6469c1015b18b0d2dbd",
+            "source": "cisa-kev",
+            "source_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+            "kind": "vulnerability",
+            "value": "CVE-2026-156441",
+            "title": "Quantum CatDV Server Missing Authentication for Critical Function Vulnerability",
+            "description": "Quantum CatDV Server contains a missing authentication for critical function vulnerability that allows a remote unauthenticated attacker to create a user account, including an administrator account, and use the account to obtain authenticated access to the application.",
+            "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+            "published_at": "2026-12-23",
+            "first_seen": "2026-12-24T08:09:02+00:00",
+            "last_seen": "2026-12-28T08:08:11+00:00"
+          },
+          {
+            "id": "acb2df2eca85cdde56469e66",
+            "source": "cisa-kev",
+            "source_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+            "kind": "vulnerability",
+            "value": "CVE-2026-156442",
+            "title": "Quantum CatDV Server Improper Neutralization of Special Elements used in an SQL Command Vulnerability",
+            "description": "Quantum CatDV Server contains an improper neutralization of special elements used in an SQL command vulnerability that allows a highly privileged authenticated user to impact application confidentiality and integrity over the network.",
+            "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+            "published_at": "2026-12-23",
+            "first_seen": "2026-12-24T08:09:02+00:00",
+            "last_seen": "2026-12-28T08:08:11+00:00"
+          },
+          {
+            "id": "731083c12897f4db7eac695f",
+            "source": "cisa-kev",
+            "source_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+            "kind": "vulnerability",
+            "value": "CVE-2026-125615",
+            "title": "Six Apart Movable Type OS Command Injection Vulnerability",
+            "description": "Six Apart Movable Type contains an OS command injection vulnerability in mt-wizard.cgi that allows an unauthenticated remote attacker to execute arbitrary operating system commands by sending a specially crafted request.",
+            "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+            "published_at": "2026-12-23",
+            "first_seen": "2026-12-24T08:09:02+00:00",
+            "last_seen": "2026-12-28T08:08:11+00:00"
+          },
+          {
+            "id": "255ab6a6babf0863a2353985",
+            "source": "cisa-kev",
+            "source_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+            "kind": "vulnerability",
+            "value": "CVE-2026-144980",
+            "title": "Six Apart Movable Type Observable Discrepancy Vulnerability",
+            "description": "Six Apart Movable Type contains an observable discrepancy vulnerability in its Data API that allows a remote, unauthenticated attacker to obtain sensitive information through list endpoints.",
+            "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+            "published_at": "2026-12-23",
+            "first_seen": "2026-12-24T08:09:02+00:00",
+            "last_seen": "2026-12-28T08:08:11+00:00"
+          },
+          {
+            "id": "8fdbd0c19636e73c2d95d9f1",
+            "source": "cisa-kev",
+            "source_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+            "kind": "vulnerability",
+            "value": "CVE-2026-145459",
+            "title": "Apple iOS and iPadOS SQL Injection Vulnerability",
+            "description": "Apple iOS and iPadOS contain a SQL injection vulnerability in MobileBackup in which processing a maliciously crafted SQLite database during backup may lead to arbitrary code execution.",
+            "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+            "published_at": "2026-12-22",
+            "first_seen": "2026-12-23T08:10:13+00:00",
+            "last_seen": "2026-12-28T08:08:11+00:00"
+          },
+          {
+            "id": "8ab25dfcea58e4aabb5555b4",
+            "source": "cisa-kev",
+            "source_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+            "kind": "vulnerability",
+            "value": "CVE-2026-138442",
+            "title": "ServiceNow AI Platform Unsafe Reflection Vulnerability",
+            "description": "ServiceNow AI Platform contains a use of externally-controlled input to select classes or code (“unsafe reflection”) vulnerability that allows an unauthenticated remote attacker to bypass script sandbox restrictions and execute arbitrary code on an affected instance.",
+            "action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+            "published_at": "2026-12-22",
+            "first_seen": "2026-12-23T08:10:13+00:00",
+            "last_seen": "2026-12-28T08:08:11+00:00"
+          }
+        ],
+        "news": [],
+        "updates": [],
+        "context": [],
+        "publication_kind": "weekly",
+        "window_start": "2026-12-21T08:00:00+00:00",
+        "window_end": "2026-12-28T08:00:00+00:00",
+        "covered_story_ids": [],
+        "executive_version": 2
+      },
+      "topics": [
+        {
+          "id": "7b9bfc1ca1db105441c09737",
+          "evidence_ids": [
+            "255ab6a6babf0863a2353985",
+            "731083c12897f4db7eac695f",
+            "8ab25dfcea58e4aabb5555b4",
+            "8fdbd0c19636e73c2d95d9f1",
+            "acb2df2eca85cdde56469e66",
+            "cbb7a6469c1015b18b0d2dbd"
+          ],
+          "kind": "catalog",
+          "freshness": "catalog-added",
+          "published_at": "2026-12-23",
+          "context_ids": [],
+          "headline": "Known-exploited vulnerabilities to review"
+        }
+      ],
+      "headline": "Weekly exposure review",
+      "plan": {
+        "headline": "Weekly exposure review",
+        "overview": [
+          [
+            {
+              "text": "Selected CISA KEV additions cover 6 vulnerabilities affecting Quantum CatDV Server; Six Apart Movable Type; Apple iOS and iPadOS; ServiceNow AI Platform.",
+              "evidence_ids": [
+                "cbb7a6469c1015b18b0d2dbd",
+                "acb2df2eca85cdde56469e66",
+                "731083c12897f4db7eac695f",
+                "255ab6a6babf0863a2353985",
+                "8fdbd0c19636e73c2d95d9f1",
+                "8ab25dfcea58e4aabb5555b4"
+              ]
+            }
+          ],
+          [
+            {
+              "text": "CISA describes this exposure: Quantum CatDV Server contains a missing authentication for critical function vulnerability that allows a remote unauthenticated attacker to create a user account, including an administrator account, and use the account to obtain authenticated access to the application.",
+              "evidence_ids": [
+                "cbb7a6469c1015b18b0d2dbd"
+              ]
+            },
+            {
+              "text": "CISA describes this exposure: Quantum CatDV Server contains an improper neutralization of special elements used in an SQL command vulnerability that allows a highly privileged authenticated user to impact application confidentiality and integrity over the network.",
+              "evidence_ids": [
+                "acb2df2eca85cdde56469e66"
+              ]
+            },
+            {
+              "text": "CISA describes this exposure: Six Apart Movable Type contains an OS command injection vulnerability in mt-wizard.cgi that allows an unauthenticated remote attacker to execute arbitrary operating system commands by sending a specially crafted request.",
+              "evidence_ids": [
+                "731083c12897f4db7eac695f"
+              ]
+            },
+            {
+              "text": "CISA describes this exposure: Six Apart Movable Type contains an observable discrepancy vulnerability in its Data API that allows a remote, unauthenticated attacker to obtain sensitive information through list endpoints.",
+              "evidence_ids": [
+                "255ab6a6babf0863a2353985"
+              ]
+            },
+            {
+              "text": "CISA describes this exposure: Apple iOS and iPadOS contain a SQL injection vulnerability in MobileBackup in which processing a maliciously crafted SQLite database during backup may lead to arbitrary code execution.",
+              "evidence_ids": [
+                "8fdbd0c19636e73c2d95d9f1"
+              ]
+            },
+            {
+              "text": "CISA describes this exposure: ServiceNow AI Platform contains a use of externally-controlled input to select classes or code (“unsafe reflection”) vulnerability that allows an unauthenticated remote attacker to bypass script sandbox restrictions and execute arbitrary code on an affected instance.",
+              "evidence_ids": [
+                "8ab25dfcea58e4aabb5555b4"
+              ]
+            }
+          ]
+        ],
+        "topics": [
+          {
+            "topic_id": "7b9bfc1ca1db105441c09737",
+            "headline": "Known-exploited vulnerabilities to review",
+            "summary": {
+              "text": "6 selected catalog additions; check the listed products against your inventory.",
+              "evidence_ids": [
+                "255ab6a6babf0863a2353985",
+                "731083c12897f4db7eac695f",
+                "8ab25dfcea58e4aabb5555b4",
+                "8fdbd0c19636e73c2d95d9f1",
+                "acb2df2eca85cdde56469e66",
+                "cbb7a6469c1015b18b0d2dbd"
+              ]
+            }
+          }
+        ],
+        "checks": [
+          {
+            "text": "CISA calls for vendor-directed mitigations and assessment of each asset’s internet exposure.",
+            "evidence_ids": [
+              "cbb7a6469c1015b18b0d2dbd",
+              "acb2df2eca85cdde56469e66",
+              "731083c12897f4db7eac695f",
+              "255ab6a6babf0863a2353985",
+              "8fdbd0c19636e73c2d95d9f1",
+              "8ab25dfcea58e4aabb5555b4"
+            ]
+          }
+        ]
+      },
+      "mode": "source-grounded-weekly",
+      "approval_id": null,
+      "evidence_digest": "a188d6931b0bc94b20d52c2004331bbe2fbb5b17981f6976ec4642f6a23eb98c"
+    },
+    {
+      "version": 6,
       "id": "370f29a85f97dc5a2d9a31ec",
       "publication_kind": "weekly",
       "generated_at": "2026-12-21T08:06:59+00:00",
@@ -8304,8 +8564,8 @@
   ],
   "collection": {
     "checked_at": "2026-12-28T08:08:11+00:00",
-    "status": "ready",
-    "last_substantive_at": "2026-12-21T08:07:30+00:00",
+    "status": "published",
+    "last_substantive_at": "2026-12-28T08:08:39+00:00",
     "weekly_window_end": "2026-12-28T08:00:00+00:00"
   }
 }
